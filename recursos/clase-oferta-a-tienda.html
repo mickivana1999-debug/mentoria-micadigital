@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De la oferta a la tienda | Método</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#100b1c;--panel:#1c1430;--panel2:#241a3b;--line:#44305e;--text:#f6f0ff;--muted:#c0b2d2;--violet:#b59aff;--pink:#e7a5ee;--cyan:#86d9ff;--green:#9be2c4;--gold:#f4d18c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#382451 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.65 'DM Sans',sans-serif}.bar{height:3px;position:fixed;top:0;left:0;background:linear-gradient(90deg,var(--violet),var(--pink));z-index:9;width:0}
+nav{position:sticky;top:0;background:#100b1ce8;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff16;padding:13px 5%;z-index:8;display:flex;justify-content:space-between}.brand{font-weight:800;color:var(--violet);letter-spacing:.12em;font-size:.76rem}.navlinks{display:flex;gap:16px}.navlinks a{font-size:.78rem;color:var(--muted);text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}.hero{padding:85px 0 65px}.eyebrow,.num{color:var(--cyan);letter-spacing:.2em;font-size:.72rem;font-weight:800;text-transform:uppercase}.hero h1{font:800 clamp(2.6rem,7vw,5.2rem)/1.04 Manrope;margin:17px 0;letter-spacing:-.05em;background:linear-gradient(100deg,#fff,var(--violet),var(--pink));background-clip:text;color:transparent}.hero p,.lead{color:var(--muted);font-size:1.08rem;max-width:790px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}.chip{border:1px solid var(--line);border-radius:30px;padding:6px 12px;color:var(--violet);font-size:.8rem}
+section{padding:62px 0;border-top:1px solid #ffffff13}.num{display:block}.stitle{font:800 clamp(1.8rem,4vw,2.8rem)/1.15 Manrope;margin:10px 0 14px;letter-spacing:-.04em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:21px}.card h3{margin:0 0 8px;font:700 1.06rem Manrope}.card p,.card li{color:var(--muted);font-size:.93rem}.card .ico{font-size:1.5rem;margin-bottom:9px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}
+.call{margin:23px 0;padding:19px 22px;border:1px solid #a78bfa66;border-radius:15px;background:#a78bfa13;color:#e8ddff}.call strong{color:#fff}.warn{border-color:#f4d18c66;background:#f4d18c12;color:#f8e8c9}
+.steps{display:grid;gap:11px;margin-top:23px;counter-reset:s}.step{counter-increment:s;display:grid;grid-template-columns:42px 1fr;gap:13px;padding:17px;border:1px solid var(--line);background:#ffffff07;border-radius:15px}.step:before{content:counter(s,decimal-leading-zero);font:800 1.1rem Manrope;color:var(--violet)}.step h3{margin:0 0 4px}.step p{margin:0;color:var(--muted)}
+.prompt{white-space:pre-wrap;background:#0b0812;border:1px solid #574276;color:#e7ddf5;border-radius:14px;padding:20px;font:13px/1.6 ui-monospace,monospace;max-height:390px;overflow:auto}.copy{background:linear-gradient(100deg,var(--violet),var(--pink));color:#160e24;font-weight:800;border:0;border-radius:10px;padding:12px 17px;cursor:pointer;margin:10px 0}.codebox{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b0812;margin-top:22px}.codehead{padding:15px 18px;background:#211832;display:flex;justify-content:space-between;gap:10px;align-items:center}.codehead small{color:var(--muted)}textarea{width:100%;height:370px;background:#0b0812;color:#d9cfee;border:0;padding:18px;font:12px/1.5 ui-monospace,monospace;resize:vertical;outline:none}
+.checks{display:grid;gap:10px;margin-top:20px}.checks label{display:flex;gap:11px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#ffffff06;color:var(--muted)}input[type=checkbox]{accent-color:#b59aff;width:18px;height:18px;margin-top:3px}.progress{font:800 1.2rem Manrope;color:var(--violet);margin-top:14px}
+footer{padding:38px 0 55px;color:var(--muted);font-size:.84rem;border-top:1px solid #ffffff13}
+@media(max-width:760px){.navlinks{display:none}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero{padding:65px 0 48px}.wrap{padding:0 17px}}
+@media print{nav,.bar,.copy{display:none}body{background:#fff;color:#111}.hero h1{color:#34204f}.card,.step,.checks label{background:white;border:1px solid #ccc}.card p,.lead,.step p{color:#333}}
+</style></head><body>
+<div class="bar" id="bar"></div><nav><div class="brand">MÉTODO · DE LA OFERTA A LA TIENDA</div><div class="navlinks"><a href="#analisis">Analizar</a><a href="#producto">Producto</a><a href="#landing">Landing</a><a href="#imagenes">Imágenes</a><a href="#winnerfy">Winnerfy</a></div></nav>
+<header class="hero"><div class="wrap"><div class="eyebrow">Del producto elegido a una tienda lista para vender</div><h1>Construí tu producto y tu oferta con ChatGPT</h1><p>Ya elegiste 1 producto entre los 10 que investigaste. Ahora vas a convertir esa referencia en una propuesta propia, crear tu marca, adaptar una landing profesional, producir sus imágenes y publicarla en Winnerfy.</p><div class="chips"><span class="chip">Análisis estratégico</span><span class="chip">Oferta y bonos</span><span class="chip">Marca de nicho</span><span class="chip">Landing HTML</span><span class="chip">Winnerfy</span></div></div></header>
+
+<section id="analisis"><div class="wrap"><span class="num">01 · PRIMERO, PENSAR</span><h2 class="stitle">Desarmá la oferta que elegiste</h2><p class="lead">No le pidas a ChatGPT que invente algo sin contexto. Compartile el anuncio, la página de venta, capturas, textos y toda la información que hayas recopilado. Cuanto mejor sea el material de entrada, mejor será el análisis.</p><div class="grid">
+<div class="card"><div class="ico">🎯</div><h3>Cliente ideal</h3><p>¿A quién le habla? ¿Qué edad o contexto tiene? ¿Qué sabe, qué busca y qué objeciones puede tener?</p></div>
+<div class="card"><div class="ico">🔥</div><h3>Dolores y deseos</h3><p>¿Qué problema quiere resolver? ¿Qué le frustra hoy? ¿Qué resultado desea conseguir?</p></div>
+<div class="card"><div class="ico">🧭</div><h3>Transformación</h3><p>¿Desde qué situación parte y a qué situación quiere llegar? ¿Qué cambio concreto promete la oferta?</p></div>
+<div class="card"><div class="ico">💪</div><h3>Fortalezas</h3><p>Promesa, mecanismo, formato, claridad, presentación, precio, bonos y argumentos que hacen atractiva la oferta.</p></div>
+<div class="card"><div class="ico">🕳️</div><h3>Debilidades</h3><p>Qué falta, qué confunde, qué objeciones no responde, qué entregables no parecen suficientes y qué promesas son poco creíbles.</p></div>
+<div class="card"><div class="ico">✨</div><h3>Oportunidad de mejora</h3><p>Cómo hacerla más útil, clara, específica, atractiva y adecuada al mercado al que vas a vender.</p></div></div>
+<div class="call"><strong>Acción:</strong> pedile a ChatGPT que no se limite a darte la razón. Que justifique sus conclusiones, distinga hechos de hipótesis y te haga preguntas cuando falte información. No inventes resultados, testimonios ni datos de ventas.</div>
+<h3>Instrucción para iniciar el análisis en ChatGPT</h3><div class="prompt" id="analysisPrompt">Voy a desarrollar mi propio producto digital tomando como referencia esta oferta que encontré en el mercado.
+
+Quiero que actúes como estratega de producto digital, investigación de mercado y copywriting de respuesta directa.
+
+Analizá toda la información que te comparta: anuncios, página de venta, textos, capturas, precio, contenido y bonos.
+
+Necesito que identifiques:
+1. Qué vende exactamente y cómo lo entrega.
+2. Cuál es su cliente ideal y a quién le habla.
+3. Sus dolores, frustraciones, deseos y objeciones.
+4. La transformación que promete: situación actual y resultado deseado.
+5. Sus puntos fuertes y por qué la oferta puede resultar atractiva.
+6. Sus puntos débiles, vacíos y oportunidades de mejora.
+7. Cómo está estructurada la oferta: producto principal, bonos, garantía, precio, urgencia y mecanismo.
+8. Qué podríamos mejorar para crear una propuesta propia, más clara y valiosa para nuestro mercado.
+
+No copies literalmente la marca, los textos ni los materiales del competidor. No inventes información que no esté en las fuentes. Separá lo que observás de lo que estás suponiendo.
+
+Primero entregame el análisis. Después proponé mejoras concretas y preguntame lo necesario para definir mi versión.</div><button class="copy" onclick="copyEl('analysisPrompt',this)">Copiar instrucción de análisis</button>
+</div></section>
+
+<section id="producto"><div class="wrap"><span class="num">02 · CONSTRUIR LA PROPUESTA PROPIA</span><h2 class="stitle">Nombre, producto, bonos y marca</h2><p class="lead">Una vez que el análisis está claro y anotado en el chat, empezamos a tomar decisiones. No saltes directo al diseño: primero definí qué vas a vender y cómo se va a percibir su valor.</p>
+<div class="steps">
+<div class="step"><div><h3>Elegí un nombre que venda el resultado</h3><p>Evitemos nombres genéricos que solo describen el formato, como “Recetario saludable”. Buscá un nombre memorable, específico y orientado al deseo o al problema: por ejemplo, “Reset intestinal” puede comunicar mejor una propuesta concreta que “Recetario de comidas”. El nombre debe ser honesto y coherente con el contenido real.</p></div></div>
+<div class="step"><div><h3>Definí qué incluye el producto principal</h3><p>Temario, módulos, capítulos, guías, mapas, recursos, ejercicios, plantillas o procedimientos. Cada entregable tiene que ayudar a conseguir la transformación prometida.</p></div></div>
+<div class="step"><div><h3>Diseñá bonos que eliminen obstáculos</h3><p>Un buen bono no es relleno. Resuelve una dificultad secundaria, evita errores, ahorra tiempo o ayuda al cliente a avanzar más rápido hacia el resultado deseado.</p></div></div>
+<div class="step"><div><h3>Construí la oferta completa</h3><p>Producto principal + bonos relevantes + garantía realista + precio + condiciones de entrega. No agregues valor ficticio ni garantías que no puedas cumplir.</p></div></div>
+<div class="step"><div><h3>Creá una marca general del nicho</h3><p>El nombre de Instagram y Facebook debe representar el territorio o nicho, no quedar atado al primer producto. Así podés lanzar otros productos relacionados bajo la misma marca. Ejemplo: una marca de bienestar digestivo puede ofrecer después guías de alimentación, hábitos y recetas, sin llamarse igual que un ebook específico.</p></div></div>
+</div>
+<div class="call"><strong>Regla para los bonos:</strong> preguntate “¿qué podría impedir que mi cliente consiga el resultado?”. Cada bono debería resolver uno de esos obstáculos. Si no ayuda, no lo agregues.</div>
+<h3>Instrucción para construir el producto con ChatGPT</h3><div class="prompt" id="buildPrompt">Con base en el análisis anterior, ayudame a construir mi propia oferta digital. No quiero copiar al competidor: quiero mejorar y adaptar la propuesta.
+
+Trabajemos por etapas y no avances sin cerrar cada una:
+
+ETAPA 1 — POSICIONAMIENTO Y CLIENTE
+- Definí el cliente ideal, sus dolores, deseos, objeciones y transformación.
+- Redactá una propuesta de valor clara y diferenciada.
+
+ETAPA 2 — NOMBRE COMERCIAL
+- Proponé 15 nombres memorables, atractivos y orientados al resultado o deseo.
+- Evitá nombres genéricos que solo describan el formato, como “recetario”, “guía” o “ebook”.
+- Explicá brevemente qué comunica cada nombre y recomendá los 3 más fuertes.
+- No uses promesas engañosas ni resultados que el contenido no pueda sostener.
+
+ETAPA 3 — PRODUCTO PRINCIPAL
+- Diseñá el contenido completo: módulos, capítulos, recursos y entregables.
+- Asegurate de que cada parte ayude al cliente a avanzar hacia la transformación prometida.
+- No agregues contenido de relleno.
+
+ETAPA 4 — BONOS ESTRATÉGICOS
+- Proponé entre 3 y 7 bonos.
+- Cada bono debe resolver un obstáculo, evitar un error, ahorrar tiempo o acelerar un paso del proceso.
+- Para cada uno indicá: nombre atractivo, qué incluye, qué problema resuelve y por qué aumenta el valor percibido.
+- Evitá bonos que sean simplemente más contenido sin una función clara.
+
+ETAPA 5 — OFERTA
+- Organizá producto principal + bonos + garantía sugerida + mecanismo de entrega.
+- Señalá qué información falta definir (precio, condiciones, garantía, soporte).
+- No inventes testimonios, valoraciones ni cifras.
+
+ETAPA 6 — MARCA DEL NICHO
+- Proponé 20 nombres de marca para Instagram y Facebook.
+- Deben ser generales dentro del nicho, memorables y reutilizables para futuros productos relacionados.
+- No deben ser el nombre del producto ni depender de un único ebook.
+- Revisá coherencia, facilidad de escritura y pronunciación. No afirmes disponibilidad de usuario o dominio si no la verificaste.
+
+Haceme preguntas cuando falten datos. Quiero tomar decisiones antes de pasar a la siguiente etapa.</div><button class="copy" onclick="copyEl('buildPrompt',this)">Copiar instrucción para construir mi oferta</button>
+</div></section>
+
+<section id="landing"><div class="wrap"><span class="num">03 · ARMAR LA PÁGINA DE VENTA</span><h2 class="stitle">Adaptá la landing con tu oferta y tu branding</h2><p class="lead">Cuando ya tengas definidos el nombre del producto, la promesa, el contenido, los bonos y la marca, vas a usar el molde HTML de Winnerfy que está incluido más abajo.</p>
+<div class="grid">
+<div class="card"><div class="ico">🧱</div><h3>La estructura ya está resuelta</h3><p>El molde tiene una secuencia de venta: promesa, dolores, beneficios, presentación del producto, garantía, bonos, testimonios y galería, preguntas frecuentes, stack de valor y cierre.</p></div>
+<div class="card"><div class="ico">🎨</div><h3>Se adapta la identidad</h3><p>ChatGPT debe cambiar paleta, tipografías, textos, nombres, íconos y estilo visual para que coincidan con la marca del nicho y el producto.</p></div>
+<div class="card"><div class="ico">🧩</div><h3>Se conserva la arquitectura</h3><p>No queremos que ChatGPT invente otra landing ni desarme el funcionamiento. Tiene que adaptar el contenido y el diseño respetando la estructura y la lógica del código base.</p></div></div>
+<h3 style="margin-top:28px">Prompt para adaptar el código HTML</h3><p class="lead">Primero pegá este pedido en ChatGPT. Después, en el mismo mensaje, pegá el código HTML completo del molde que aparece al final de esta clase. También compartí el resumen final de tu producto y marca.</p>
+<div class="prompt" id="landingPrompt">Quiero que adaptes el código HTML que te voy a compartir a mi producto digital y a la identidad de mi marca.
+
+IMPORTANTE: este código es una landing funcional para Winnerfy. Quiero que uses SU ESTRUCTURA como base. No quiero que diseñes otra landing desde cero ni que elimines secciones porque sí.
+
+Primero analizá el código completo. Después adaptalo con estas reglas:
+
+1. PRODUCTO Y COPY
+- Reemplazá el producto de ejemplo por mi producto y su nombre definitivo.
+- Adaptá la promesa principal, subtítulo, dolores, beneficios y transformación al cliente ideal definido.
+- Reescribí los textos para que sean específicos, persuasivos y coherentes con el producto real.
+- Adaptá el contenido y los módulos del producto principal.
+- Incorporá los bonos elegidos, explicando qué problema resuelve cada uno.
+- Adaptá garantía, preguntas frecuentes, stack de valor y llamados a la acción.
+- No inventes testimonios, reseñas, valoraciones, cantidades de compradores ni resultados.
+
+2. BRANDING
+- Aplicá la identidad visual de mi marca del nicho: paleta de colores, tipografías, estilo, tono e iconografía.
+- Mantené coherencia visual entre todas las secciones.
+- La marca debe poder reutilizarse para otros productos del mismo nicho.
+
+3. ESTRUCTURA Y FUNCIONAMIENTO
+- Conservá el orden y la arquitectura de secciones del código original.
+- Conservá clases, estructura responsive, estilos y scripts funcionales, salvo los cambios estrictamente necesarios.
+- No rompas los botones de compra ni el atributo data-checkout.
+- Conservá las variables dinámicas de Winnerfy que ya existan en el código, como {{price}}, {{original_price}}, {{savings}}, {{rating}} y {{social_proof_count}}. No las reemplaces por cifras inventadas.
+- No inventes URLs de imágenes. Si todavía no tenemos una imagen, dejá claramente identificado el espacio que debemos completar.
+- No agregues integraciones, scripts externos ni funciones que no estén en el original sin explicarme por qué y pedirme autorización.
+
+4. ENTREGA
+- Devolveme el HTML COMPLETO, no fragmentos ni ejemplos.
+- No omitas CSS, HTML ni JavaScript.
+- No uses puntos suspensivos para abreviar el código.
+- Si no entra en una sola respuesta, dividilo en partes numeradas y avisame exactamente dónde continúa cada parte.
+- Antes de terminar, revisá que las etiquetas estén cerradas, que el código sea consistente y que los botones conserven su función.
+
+A continuación te comparto la ficha final de mi producto y marca, y después el código HTML original. Usá ambos como fuente de verdad. Si falta un dato, preguntame o dejá un marcador claro; no lo inventes.</div><button class="copy" onclick="copyEl('landingPrompt',this)">Copiar instrucción para adaptar la landing</button>
+</div></section>
+
+<section id="imagenes"><div class="wrap"><span class="num">04 · PRODUCCIÓN VISUAL</span><h2 class="stitle">Ahora creamos las imágenes de la landing</h2><p class="lead">No generes imágenes al azar. Primero revisá qué espacios visuales tiene el código y qué función cumple cada imagen. Después producí los recursos necesarios con una identidad consistente.</p>
+<div class="steps">
+<div class="step"><div><h3>Hacé un inventario de imágenes</h3><p>Pedile a ChatGPT que liste cada espacio de imagen del HTML: imagen principal, mockup del producto, imágenes de módulos, bonos, galería y cierre. Que indique proporción, formato y función.</p></div></div>
+<div class="step"><div><h3>Definí una dirección visual</h3><p>Usá el branding del nicho: paleta, tipografías, estilo fotográfico o ilustrativo, fondos, iluminación y nivel de realismo. Mantené la misma línea visual en todas las piezas.</p></div></div>
+<div class="step"><div><h3>Generá y revisá cada recurso</h3><p>Creá la imagen principal y después los mockups y recursos secundarios. Revisá ortografía, legibilidad en celular, coherencia con el producto real y que no se prometan entregables inexistentes.</p></div></div>
+<div class="step"><div><h3>Subí las imágenes y reemplazá las rutas</h3><p>Cuando las imágenes estén listas, subilas a un alojamiento que te proporcione URLs públicas. Reemplazá en el HTML los marcadores o rutas temporales por esas URLs verificadas.</p></div></div>
+</div>
+<div class="prompt" id="imagePrompt">Analizá el HTML final de mi landing y hacé un inventario de todas las imágenes que necesita.
+
+Para cada imagen indicá:
+- Sección donde aparece y objetivo comercial.
+- Qué debe mostrar exactamente.
+- Proporción recomendada y orientación.
+- Texto que debe aparecer, si corresponde.
+- Prompt detallado para generarla con la identidad visual de mi marca.
+
+Priorizá mobile-first: las imágenes y textos deben entenderse en pantalla de celular. No inventes productos, bonos, certificaciones, testimonios ni resultados. Primero entregame el inventario completo y después vamos generando las imágenes una por una.</div><button class="copy" onclick="copyEl('imagePrompt',this)">Copiar instrucción para planificar imágenes</button>
+<div class="call warn"><strong>Atención:</strong> el HTML no puede mostrar imágenes que estén solo en tu computadora. Necesitás subirlas a Winnerfy o a un alojamiento público compatible y pegar la URL real en cada espacio correspondiente.</div>
+</div></section>
+
+<section id="winnerfy"><div class="wrap"><span class="num">05 · PUBLICAR</span><h2 class="stitle">Instalá la landing en Winnerfy</h2><p class="lead">La etapa final es colocar el código completo en el espacio HTML de tu producto dentro de Winnerfy, configurar el checkout y probar la experiencia de compra.</p>
+<div class="steps">
+<div class="step"><div><h3>Revisá el HTML final</h3><p>Confirmá que el código esté completo, que no haya fragmentos omitidos y que las imágenes usen URLs públicas correctas.</p></div></div>
+<div class="step"><div><h3>Configurá los datos comerciales</h3><p>Definí precio, precio anterior si corresponde, garantía, entrega, variables dinámicas y el producto asociado al checkout. No uses precios ni datos de prueba.</p></div></div>
+<div class="step"><div><h3>Pegá el código en Winnerfy</h3><p>Entrá al editor de tu producto, ubicá el área de código o contenido HTML que corresponda y pegá el HTML completo. La ubicación exacta puede variar según la configuración de tu cuenta.</p></div></div>
+<div class="step"><div><h3>Probá antes de publicar</h3><p>Revisá versión móvil y escritorio, botones, enlaces, imágenes, FAQ, precio, checkout y entrega. Hacé una compra de prueba si Winnerfy ofrece ese modo.</p></div></div>
+</div>
+<div class="call"><strong>La clase termina cuando la tienda está publicada y probada.</strong> No alcanza con pegar el código: hay que verificar que la página se vea bien y que el proceso de compra funcione de punta a punta.</div>
+<h3>Checklist final</h3><div class="checks" id="finalChecks">
+<label><input type="checkbox"> Analicé la oferta elegida y definí qué voy a mejorar.</label>
+<label><input type="checkbox"> Elegí el nombre comercial y definí el contenido del producto.</label>
+<label><input type="checkbox"> Diseñé bonos que ayudan al cliente a avanzar hacia el resultado.</label>
+<label><input type="checkbox"> Creé un nombre de marca general y reutilizable dentro del nicho.</label>
+<label><input type="checkbox"> Adapté el HTML conservando estructura, variables y funcionamiento.</label>
+<label><input type="checkbox"> Generé las imágenes y reemplacé las URLs temporales por URLs públicas.</label>
+<label><input type="checkbox"> Configuré precio, checkout y entrega en Winnerfy.</label>
+<label><input type="checkbox"> Probé la landing en celular y computadora.</label>
+<label><input type="checkbox"> Verifiqué todos los botones y el proceso de compra.</label>
+</div><div class="progress" id="score">0 de 9 pasos completados</div>
+</div></section>
+
+<section id="molde"><div class="wrap"><span class="num">RECURSO DE TRABAJO · CÓDIGO BASE</span><h2 class="stitle">Molde HTML para adaptar en ChatGPT</h2><p class="lead">Este es el código de tienda que compartiste en el archivo “CODIGO TIENDA WINNERFY”. Copialo completo y pegalo después del prompt de adaptación. El ejemplo original es de un recetario de hamburguesas: ChatGPT debe reemplazar ese contenido por tu producto, pero conservar la arquitectura de la landing.</p><div class="call warn"><strong>Importante:</strong> no pegues solamente el prompt. Tenés que enviar también la ficha de tu producto y el código base completo. Si ChatGPT no puede procesarlo de una vez, pedile que lo trabaje por partes sin omitir líneas.</div>
+<div class="codebox"><div class="codehead"><div><strong>Código base HTML · Winnerfy</strong><br><small>Seleccioná todo y copiá el código completo</small></div><button class="copy" onclick="copyTemplate()">Copiar código completo</button></div><textarea id="template" spellcheck="false">&lt;!--
+  MOLDE GENÉRICO — landing de producto digital de bajo ticket
+  Genericizado a partir de una oferta propia real, para uso de alumnos.
+  Nicho de ejemplo: recetario de hamburguesas caseras (cambiá el contenido,
+  no la estructura).
+
+  VERSIÓN REORDENADA a pedido de Juampi (2026-08-26/27). Orden:
+  promesa → dolores → beneficios → presentación del producto (mockup +
+  título + precio + comparación + botón) → garantía → bonus → testimonios
+  (+ galería) → FAQ → stack de valor (segundo botón, con el stack
+  completo). Confirmado por Juampi el 27/08: el bloque &quot;presentación&quot;
+  SÍ lleva botón de compra — a esa altura (después de dolores y
+  beneficios) el caso ya está construido, no es el hero.
+
+  Los datos {{price}}, {{original_price}}, {{savings}}, {{rating}} y
+  {{social_proof_count}} siguen siendo variables: los completa vos o el
+  checkout, nunca un número inventado.
+--&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+.lp-lp{--lp-navy:#16233B;--lp-green:#1FA35A;--lp-green-dark:#178048;--lp-green-soft:#EAF8EF;--lp-yellow:#FFC93C;--lp-yellow-dark:#E6A800;--lp-red:#E8395B;--lp-ink:#20242C;--lp-ink-soft:#6B7280;--lp-border:#E7E9EE;--lp-bg-alt:#F6F7F9;--lp-star:#F5A623;font-family:&#x27;Nunito&#x27;,sans-serif;color:var(--lp-ink);line-height:1.5;background:#fff}
+.lp-lp *{box-sizing:border-box}
+.lp-lp img{max-width:100%;display:block}
+.lp-lp h1,.lp-lp h2,.lp-lp h3,.lp-lp h4{font-family:&#x27;Baloo 2&#x27;,sans-serif;color:var(--lp-navy);line-height:1.2;margin:0}
+.lp-lp p{margin:0}
+.lp-lp section{padding:24px 0 30px}
+.lp-lp .lp-alt{background:var(--lp-bg-alt)}
+.lp-lp .lp-wrap{max-width:600px;margin:0 auto;padding:0 18px}
+.lp-lp .lp-wrap-wide{max-width:1320px;margin:0 auto;padding:0 18px}
+.lp-lp .lp-center{text-align:center}
+.lp-lp .lp-hl{color:var(--lp-green-dark);font-weight:800;display:inline-block}
+.lp-lp .lp-hl-y{color:var(--lp-yellow)}
+.lp-lp .lp-eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--lp-green-soft);color:var(--lp-green-dark);font-weight:800;font-size:12px;letter-spacing:.3px;padding:6px 14px;border-radius:100px;text-transform:uppercase}
+.lp-lp .lp-eyebrow-dark{background:rgba(255,255,255,.12);color:#fff}
+.lp-lp .lp-eyebrow-dolor{background:#FCEAEE;color:#B0244A}
+.lp-lp .lp-underline{display:block;width:70px;height:4px;margin:16px auto 0;border-radius:100px;background:linear-gradient(90deg,var(--lp-yellow),var(--lp-green))}
+.lp-lp .lp-divider{display:flex;align-items:center;justify-content:center;gap:12px;max-width:600px;margin:0 auto 18px;padding:0 20px}
+.lp-lp .lp-divider::before,.lp-lp .lp-divider::after{content:&quot;&quot;;flex:1;height:2px;border-radius:999px}
+.lp-lp .lp-divider::before{background:linear-gradient(90deg,rgba(31,163,90,0),rgba(31,163,90,.38))}
+.lp-lp .lp-divider::after{background:linear-gradient(270deg,rgba(31,163,90,0),rgba(31,163,90,.38))}
+.lp-lp .lp-divider span{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:#fff;border:2px solid var(--lp-green-soft);box-shadow:0 4px 12px rgba(20,30,50,.10)}
+.lp-lp .lp-btn{display:flex;align-items:center;justify-content:center;gap:8px;font-family:&#x27;Baloo 2&#x27;,sans-serif;font-weight:700;font-size:17px;padding:16px;border-radius:12px;border:none;cursor:pointer;width:100%;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease,background .15s ease}
+.lp-lp .lp-btn-yellow{background:var(--lp-yellow);color:#000;box-shadow:0 6px 0 var(--lp-yellow-dark)}
+.lp-lp .lp-btn-yellow:active{transform:translateY(3px);box-shadow:0 3px 0 var(--lp-yellow-dark)}
+.lp-lp .lp-btn-green{background:var(--lp-green);color:#fff;font-family:&#x27;Nunito&#x27;,sans-serif;font-weight:800;font-size:16px;border-radius:10px}
+.lp-lp .lp-btn-green:hover{background:var(--lp-green-dark)}
+.lp-lp .lp-btn-note{text-align:center;font-size:12px;color:var(--lp-ink-soft);margin-top:10px}
+
+/* ===== SLOTS DE IMAGEN — mismo metodo que montar-una-landing-en-shopify-sin-app ===== */
+.lp-lp .lp-slot{position:relative;display:block;overflow:hidden;background:repeating-linear-gradient(45deg,#e3e6ec,#e3e6ec 10px,#eef0f4 10px,#eef0f4 20px);border-radius:inherit}
+.lp-lp .lp-slot img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.lp-lp .lp-slot img.is-vacio{opacity:0}
+.lp-lp .lp-slot-label{display:none;position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;text-align:center;padding:10px;font-family:&#x27;Nunito&#x27;,sans-serif;font-size:11px;font-weight:800;color:#5b6270;line-height:1.4;letter-spacing:.2px}
+.lp-lp .lp-slot img.is-vacio + .lp-slot-label{display:flex}
+
+/* ===== HERO ===== */
+.lp-lp .lp-hero{padding:30px 0 18px;text-align:center}
+.lp-lp .lp-hero h1{font-size:28px;margin:14px 0 12px}
+.lp-lp .lp-hero .lp-sub{font-size:15.5px;color:var(--lp-ink-soft);max-width:520px;margin:0 auto 22px}
+.lp-lp .lp-hero-visual{margin-bottom:20px;border-radius:18px;box-shadow:0 24px 48px rgba(20,30,50,.20)}
+.lp-lp .lp-hero-visual .lp-slot{aspect-ratio:1/1;border-radius:18px}
+
+/* ===== DOLORES (mismo formato de tarjeta que .lp-feature, tono dolor) ===== */
+.lp-lp .lp-dolores-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.lp-lp .lp-dolor{border:1px solid #F5C7D0;border-radius:14px;padding:18px;text-align:center;background:#FCEAEE;box-shadow:0 6px 16px rgba(176,36,74,.10)}
+.lp-lp .lp-dolor .lp-ic{font-size:26px;margin-bottom:8px}
+.lp-lp .lp-dolor h4{font-size:14px;margin-bottom:4px;font-weight:700;color:#B0244A}
+.lp-lp .lp-dolor p{font-size:12.5px;color:#7A2A3B}
+
+.lp-lp .lp-info{padding-top:0}
+.lp-lp .lp-info .lp-title{font-size:24px;margin:0 0 8px}
+.lp-lp .lp-info-visual{margin:0 0 20px;border-radius:16px;box-shadow:0 20px 40px rgba(20,30,50,.18)}
+.lp-lp .lp-info-visual .lp-slot{aspect-ratio:1/1;border-radius:16px}
+.lp-lp .lp-rating{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--lp-ink-soft);font-weight:700;margin-bottom:14px}
+.lp-lp .lp-stars{color:var(--lp-star);letter-spacing:1px}
+.lp-lp .lp-price-line{display:flex;align-items:baseline;gap:10px;margin-bottom:2px;flex-wrap:wrap}
+.lp-lp .lp-price-now{font-family:&#x27;Baloo 2&#x27;,sans-serif;font-size:30px;font-weight:800;color:var(--lp-ink)}
+.lp-lp .lp-price-old{font-size:16px;color:#B5B9C2;text-decoration:line-through}
+.lp-lp .lp-save-pill{background:var(--lp-red);color:#fff;font-weight:800;font-size:12px;padding:2px 9px;border-radius:6px}
+.lp-lp .lp-price-note{font-size:12.5px;color:var(--lp-ink-soft);margin-bottom:18px}
+.lp-lp .lp-quick{list-style:none;margin:0 0 20px;padding:0}
+.lp-lp .lp-quick li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--lp-navy);padding:7px 0}
+.lp-lp .lp-quick li span{flex:0 0 auto;font-size:18px;line-height:1}
+.lp-lp .lp-diff{border:2px solid var(--lp-navy);border-radius:12px;padding:16px;margin-bottom:16px}
+.lp-lp .lp-diff-title{text-align:center;font-family:&#x27;Baloo 2&#x27;,sans-serif;font-weight:700;font-size:13px;color:var(--lp-navy);margin-bottom:12px;letter-spacing:.3px}
+.lp-lp .lp-diff-cols{display:flex;gap:10px;align-items:center}
+.lp-lp .lp-diff-col{flex:1;border-radius:10px;padding:14px;text-align:center}
+.lp-lp .lp-diff-col.is-normal{background:var(--lp-bg-alt)}
+.lp-lp .lp-diff-col.is-offer{background:var(--lp-green-soft);border:1px solid #BEE9CC}
+.lp-lp .lp-diff-col .lp-lbl{font-size:11.5px;color:var(--lp-ink-soft);font-weight:700;margin-bottom:4px}
+.lp-lp .lp-diff-col .lp-amt{font-family:&#x27;Baloo 2&#x27;,sans-serif;font-weight:800;font-size:16px}
+.lp-lp .lp-diff-col.is-normal .lp-amt{color:#B5B9C2;text-decoration:line-through}
+.lp-lp .lp-diff-col.is-offer .lp-amt{color:var(--lp-green-dark)}
+.lp-lp .lp-diff-x{font-family:&#x27;Baloo 2&#x27;,sans-serif;font-weight:800;color:var(--lp-red);background:#FCEAEE;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.lp-lp .lp-diff-foot{background:var(--lp-bg-alt);border-radius:8px;padding:9px;text-align:center;font-size:12.5px;font-weight:700;margin-top:10px}
+.lp-lp .lp-diff-foot b{color:var(--lp-green-dark)}
+
+/* ===== ITEMS DEL PRODUCTO (11 modulos/recetas/capitulos) ===== */
+.lp-lp .lp-items-head{text-align:center;margin:0 auto 22px}
+.lp-lp .lp-items-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--lp-green),var(--lp-green-dark));color:#fff;font-weight:800;font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:7px 16px;border-radius:100px;box-shadow:0 8px 16px rgba(31,163,90,.28);margin-bottom:16px}
+.lp-lp .lp-items-title{font-size:27px}
+.lp-lp .lp-items-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.lp-lp .lp-item{display:flex;flex-direction:column;padding:14px 12px 18px;border:1px solid var(--lp-border);border-radius:18px;background:#fff;box-shadow:0 10px 26px rgba(20,30,50,.09)}
+.lp-lp .lp-item .lp-slot{aspect-ratio:1/1;margin:0 auto 14px;border-radius:12px;box-shadow:0 14px 28px rgba(20,30,50,.20)}
+.lp-lp .lp-item h3{font-size:15px;line-height:1.28;text-align:center;margin:0 0 8px}
+.lp-lp .lp-item p{font-size:12.5px;line-height:1.5;color:#444;text-align:center;margin:0}
+.lp-lp .lp-item.is-extra{border:2px dashed #BEE9CC;background:var(--lp-green-soft);position:relative}
+.lp-lp .lp-item.is-extra .lp-extra-tag{position:absolute;top:10px;right:10px;background:var(--lp-green-dark);color:#fff;font-family:&#x27;Nunito&#x27;,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 9px;border-radius:999px;z-index:2}
+.lp-lp .lp-item.is-extra h3{color:var(--lp-green-dark)}
+
+.lp-lp .lp-features-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.lp-lp .lp-feature{border:1px solid #BEE9CC;border-radius:14px;padding:18px;text-align:center;background:var(--lp-green-soft);box-shadow:0 6px 16px rgba(23,128,72,.10)}
+.lp-lp .lp-feature .lp-ic{font-size:26px;margin-bottom:8px}
+.lp-lp .lp-feature h4{font-size:14px;margin-bottom:4px;font-weight:700;color:var(--lp-green-dark)}
+.lp-lp .lp-feature p{font-size:12.5px;color:#4B7A5C}
+
+/* ===== OFERTA / STACK DE VALOR ===== */
+.lp-lp .lp-offer-box{background:var(--lp-navy);border-radius:20px;padding:28px 22px;color:#fff}
+.lp-lp .lp-offer-box h3{font-size:20px;margin:14px 0 16px;text-align:center;color:#fff}
+.lp-lp .lp-offer-visual{margin:0 0 22px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.40)}
+.lp-lp .lp-offer-visual .lp-slot{aspect-ratio:1/1;border-radius:16px;background:repeating-linear-gradient(45deg,#233252,#233252 10px,#1b2740 10px,#1b2740 20px)}
+.lp-lp .lp-offer-visual .lp-slot-label{color:#c7d1e3}
+.lp-lp .lp-stack-caption{font-family:&#x27;Baloo 2&#x27;,sans-serif;font-weight:700;font-size:13px;color:#fff;text-align:center;letter-spacing:.4px;text-transform:uppercase;margin:0 0 10px}
+.lp-lp .lp-stack{list-style:none;margin:0 0 16px;padding:0}
+.lp-lp .lp-stack li{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.15);color:#D7DEEA}
+.lp-lp .lp-stack li span:last-child{white-space:nowrap;margin-left:10px}
+.lp-lp .lp-stack li.is-bonus{color:#FFE9AE}
+.lp-lp .lp-stack .lp-inc{font-size:11px;font-weight:700;color:#9FB3CC}
+.lp-lp .lp-stack .lp-free{background:#1F8A4C;color:#fff;font-weight:700;font-size:11px;letter-spacing:.5px;padding:4px 10px;border-radius:999px;display:inline-block;line-height:1.4}
+.lp-lp .lp-stack-total{border-top:2px solid rgba(255,255,255,.2);margin-top:6px;padding-top:14px}
+.lp-lp .lp-stack-total .lp-row{display:flex;justify-content:space-between;font-size:14px;color:#B5BFCF}
+.lp-lp .lp-stack-total .lp-row.is-final{font-family:&#x27;Baloo 2&#x27;,sans-serif;font-size:24px;font-weight:800;color:var(--lp-yellow);margin-top:4px}
+.lp-lp .lp-stack-total .lp-old{text-decoration:line-through;color:#8894A8}
+.lp-lp .lp-offer-box .lp-btn-yellow{margin-top:18px}
+
+/* ===== BONUS ===== */
+.lp-lp .lp-bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;align-items:start}
+.lp-lp .lp-bonus{border:1px solid var(--lp-border);border-radius:14px;padding:14px;text-align:center;background:#fff;box-shadow:0 8px 20px rgba(20,30,50,.07)}
+.lp-lp .lp-bonus .lp-thumb{margin-bottom:12px;border-radius:10px;box-shadow:0 10px 20px rgba(20,30,50,.14)}
+.lp-lp .lp-bonus .lp-thumb .lp-slot{aspect-ratio:4/3;border-radius:10px}
+.lp-lp .lp-bonus .lp-name{font-size:12.5px;font-weight:700;color:var(--lp-navy);line-height:1.3}
+.lp-lp .lp-bonus .lp-free-tag{font-size:10.5px;color:var(--lp-green-dark);font-weight:800;text-transform:uppercase;margin-top:5px}
+.lp-lp .lp-bonus.is-wide{grid-column:1/-1;display:block;text-align:center;padding:16px}
+.lp-lp .lp-bonus.is-wide .lp-thumb{margin:0 0 14px}
+.lp-lp .lp-bonus.is-wide .lp-thumb .lp-slot{max-width:420px;aspect-ratio:16/10;margin:0 auto;border-radius:10px}
+.lp-lp .lp-bonus.is-wide .lp-name{font-size:16px}
+.lp-lp .lp-bonus.is-wide .lp-free-tag{margin-top:6px}
+
+/* ===== GALERIA ===== */
+.lp-lp .lp-gal-head{max-width:760px;margin:0 auto 20px;padding:0 20px;text-align:center}
+.lp-lp .lp-gal-eyebrow{display:inline-block;background:#FDECA8;color:var(--lp-navy);font-weight:800;font-size:12px;letter-spacing:1px;padding:7px 16px;border-radius:999px;margin-bottom:14px}
+.lp-lp .lp-gal-title{font-size:29px;margin:0 0 10px}
+.lp-lp .lp-gal-sub{color:var(--lp-ink-soft);font-size:16px;line-height:1.6}
+.lp-lp .lp-gal-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 18px 20px;scrollbar-width:none;justify-content:flex-start}
+.lp-lp .lp-gal-track::-webkit-scrollbar{display:none}
+.lp-lp .lp-gal-card{flex:0 0 auto;width:284px;scroll-snap-align:center;border:1px solid var(--lp-border);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(22,35,59,.12)}
+.lp-lp .lp-gal-card .lp-slot{aspect-ratio:9/16;border-radius:18px}
+.lp-lp .lp-gal-label{position:absolute;left:12px;bottom:12px;z-index:3;background:rgba(255,255,255,.94);color:var(--lp-navy);font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.lp-lp .lp-gal-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;color:var(--lp-ink-soft);font-size:14px;font-weight:700}
+.lp-lp .lp-gal-hint .lp-arrow-anim{display:inline-block;color:var(--lp-green);font-size:18px;animation:lp-nudge 1.4s ease-in-out infinite}
+@keyframes lp-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+
+/* ===== TESTIMONIOS ===== */
+.lp-lp .lp-testi-marquee{margin-top:24px}
+.lp-lp .lp-testi-track{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 10px;scrollbar-width:none}
+.lp-lp .lp-testi-track::-webkit-scrollbar{display:none}
+.lp-lp .lp-testi{flex:0 0 auto;width:252px;scroll-snap-align:start;background:#fff;border:1px solid var(--lp-border);border-radius:18px;padding:14px;box-shadow:0 10px 26px rgba(20,30,50,.08)}
+.lp-lp .lp-testi-photo{margin-bottom:12px}
+.lp-lp .lp-testi-photo .lp-slot{aspect-ratio:1/1;border-radius:14px}
+.lp-lp .lp-testi-name{font-size:14.5px;font-weight:800;color:var(--lp-navy);line-height:1.2;margin-bottom:5px}
+.lp-lp .lp-testi-verified{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--lp-ink-soft);margin-bottom:7px}
+.lp-lp .lp-testi-verified svg{width:14px;height:14px;flex:none;display:block}
+.lp-lp .lp-testi .lp-stars{font-size:15px;display:block;margin-bottom:8px}
+.lp-lp .lp-testi .lp-quote{font-size:13.5px;color:#333}
+
+/* ===== GARANTÍA ===== */
+.lp-lp .lp-guarantee{background:var(--lp-green-soft);border-radius:16px;padding:26px 22px;text-align:center}
+.lp-lp .lp-guarantee .lp-ic{font-size:28px;margin-bottom:6px}
+.lp-lp .lp-guarantee h4{color:var(--lp-green-dark);font-size:16px;margin-bottom:6px}
+.lp-lp .lp-guarantee p{font-size:13.5px;color:#4B7A5C}
+
+/* ===== FAQ ===== */
+.lp-lp .lp-faq-item{border:1px solid var(--lp-border);border-radius:12px;margin-bottom:9px;overflow:hidden;background:#fff}
+.lp-lp .lp-faq-q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;font-weight:700;font-size:15px;color:var(--lp-navy)}
+.lp-lp .lp-faq-q .lp-plus{color:var(--lp-green-dark);font-size:19px;transition:transform .2s ease;flex:none}
+.lp-lp .lp-faq-item.is-open .lp-plus{transform:rotate(45deg)}
+.lp-lp .lp-faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;font-size:14px;color:var(--lp-ink-soft);padding:0 18px}
+.lp-lp .lp-faq-item.is-open .lp-faq-a{max-height:340px;padding-bottom:16px}
+
+/* ===== CIERRE (cola del stack de valor) ===== */
+.lp-lp .lp-final{text-align:center;background:#fff;padding:24px 0 46px}
+.lp-lp .lp-final h2{font-size:27px;margin:14px 0 12px}
+.lp-lp .lp-final .lp-sub{font-size:15.5px;color:var(--lp-ink-soft);max-width:520px;margin:0 auto 22px}
+.lp-lp .lp-final-visual{margin-bottom:20px;border-radius:18px;box-shadow:0 24px 48px rgba(20,30,50,.20)}
+.lp-lp .lp-final-visual .lp-slot{aspect-ratio:1/1;border-radius:18px}
+
+.lp-lp button:focus-visible,.lp-lp .lp-faq-q:focus-visible{outline:3px solid var(--lp-green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lp-lp .lp-gal-hint .lp-arrow-anim{animation:none}}
+
+/* ═══════ TABLET ═══════ */
+@media (min-width:760px){
+.lp-lp section{padding:34px 0 42px}
+.lp-lp .lp-wrap,.lp-lp .lp-divider{max-width:820px}
+.lp-lp .lp-hero{padding:44px 0 24px}
+.lp-lp .lp-hero h1{font-size:40px}
+.lp-lp .lp-hero .lp-sub{font-size:17.5px;max-width:620px}
+.lp-lp .lp-dolores-grid{grid-template-columns:repeat(4,1fr);gap:18px}
+.lp-lp .lp-info .lp-title{font-size:28px}
+.lp-lp .lp-price-now{font-size:36px}
+.lp-lp .lp-items-title{font-size:34px}
+.lp-lp .lp-gal-title{font-size:36px}
+.lp-lp .lp-final h2{font-size:34px}
+.lp-lp .lp-final .lp-sub{font-size:17.5px;max-width:620px}
+.lp-lp .lp-items-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+.lp-lp .lp-item{padding:18px 16px 22px}
+.lp-lp .lp-item h3{font-size:17.5px}
+.lp-lp .lp-item p{font-size:14px}
+.lp-lp .lp-gal-card{width:330px}
+.lp-lp .lp-testi{width:288px}
+.lp-lp .lp-features-grid{grid-template-columns:repeat(4,1fr);gap:18px}
+.lp-lp .lp-bonus-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+.lp-lp .lp-bonus.is-wide .lp-thumb{max-width:340px}
+.lp-lp .lp-bonus.is-wide .lp-name{font-size:17px}
+.lp-lp .lp-offer-box{padding:38px 34px}
+.lp-lp .lp-offer-box h3{font-size:25px}
+.lp-lp .lp-stack li{font-size:15px}
+.lp-lp .lp-stack-total .lp-row.is-final{font-size:30px}
+.lp-lp .lp-btn{font-size:19px;padding:19px}
+}
+
+/* ═══════ ESCRITORIO ═══════ */
+@media (min-width:1100px){
+.lp-lp .lp-wrap,.lp-lp .lp-divider{max-width:920px}
+.lp-lp .lp-hero h1{font-size:48px}
+.lp-lp .lp-items-title{font-size:38px}
+.lp-lp .lp-gal-title{font-size:40px}
+.lp-lp .lp-final h2{font-size:38px}
+.lp-lp .lp-items-grid{grid-template-columns:repeat(4,1fr);gap:26px}
+.lp-lp .lp-gal-card{width:360px}
+.lp-lp .lp-testi{width:310px}
+.lp-lp .lp-gal-track,.lp-lp .lp-testi-track{justify-content:center;flex-wrap:nowrap}
+}
+
+.lp-tick{background:#000;overflow:hidden;position:relative;width:100%;padding:8px 0}
+.lp-tick-track{display:flex;width:max-content;column-gap:60px;animation:lp-tick-run 150s linear infinite}
+.lp-tick-item{color:#fff;font-family:&#x27;Nunito&#x27;,sans-serif;font-weight:800;font-size:11px;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;margin:0}
+.lp-tick:hover .lp-tick-track{animation-play-state:paused}
+@keyframes lp-tick-run{to{transform:translateX(calc(-50% - 30px))}}
+@media (prefers-reduced-motion:reduce){.lp-tick-track{animation:none}}
+@media (min-width:750px){.lp-tick{padding:11px 0}.lp-tick-track{column-gap:100px}.lp-tick-item{font-size:13px}}
+&lt;/style&gt;
+
+&lt;div class=&quot;lp-tick&quot; aria-label=&quot;Beneficios&quot;&gt;
+&lt;div class=&quot;lp-tick-track&quot; id=&quot;lpTickTrack&quot;&gt;
+&lt;p class=&quot;lp-tick-item&quot;&gt;⚡ Acceso inmediato vía mail 📩&lt;/p&gt;
+&lt;p class=&quot;lp-tick-item&quot;&gt;🍔 Técnica de restaurante en casa&lt;/p&gt;
+&lt;p class=&quot;lp-tick-item&quot;&gt;📖 Recetario completo de 11 capítulos&lt;/p&gt;
+&lt;p class=&quot;lp-tick-item&quot;&gt;🛡️ Garantía de 30 días&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(function(){var t=document.getElementById(&#x27;lpTickTrack&#x27;);if(!t)return;var b=t.innerHTML,s=&#x27;&#x27;;for(var i=0;i&lt;9;i++){s+=b;}t.innerHTML+=s;})();
+&lt;/script&gt;
+&lt;div class=&quot;lp-lp&quot;&gt;
+
+&lt;!-- ═══ 1. PROMESA — hero, cero precio y cero botón acá ═══ --&gt;
+&lt;section class=&quot;lp-hero&quot;&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;span class=&quot;lp-eyebrow&quot;&gt;★ 11 recetas + 8 bonus en 1 compra&lt;/span&gt;
+&lt;h1&gt;&lt;span class=&quot;lp-hl&quot;&gt;Hacé la hamburguesa perfecta en 15 minutos&lt;/span&gt;&lt;/h1&gt;
+&lt;p class=&quot;lp-sub&quot;&gt;Técnica de parrilla, punto de cocción y armado en capas como en una hamburguesería top. Lo que ningún combo de cadena te va a enseñar.&lt;/p&gt;
+&lt;div class=&quot;lp-hero-visual&quot;&gt;
+&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798367407_chatgpt-image-26-ago-2026-23-39-21.webp&quot; alt=&quot;Recetario de Hamburguesas Caseras&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798367407_chatgpt-image-26-ago-2026-23-39-21.webp&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-btn-note&quot;&gt;{{social_proof_count}} personas ya lo están usando&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══ 2. DOLORES — lo que te pasa hoy en la cocina, sin el Recetario ═══ --&gt;
+&lt;section class=&quot;lp-dolores lp-alt&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;😩&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;div class=&quot;lp-center&quot;&gt;
+&lt;span class=&quot;lp-eyebrow lp-eyebrow-dolor&quot;&gt;Lo que te pasa hoy&lt;/span&gt;
+&lt;h2 style=&quot;font-size:22px;margin-top:12px;&quot;&gt;¿Te suena &lt;span class=&quot;lp-hl&quot;&gt;alguno de estos&lt;/span&gt;?&lt;/h2&gt;
+&lt;span class=&quot;lp-underline&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-dolores-grid&quot;&gt;
+&lt;div class=&quot;lp-dolor&quot;&gt;&lt;div class=&quot;lp-ic&quot;&gt;🍔&lt;/div&gt;&lt;h4&gt;La carne se seca&lt;/h4&gt;&lt;p&gt;Aunque uses buena carne, te queda seca por dentro.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-dolor&quot;&gt;&lt;div class=&quot;lp-ic&quot;&gt;🥖&lt;/div&gt;&lt;h4&gt;El pan falla&lt;/h4&gt;&lt;p&gt;Se deshace o queda duro, y no sabés cuál usar.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-dolor&quot;&gt;&lt;div class=&quot;lp-ic&quot;&gt;🍟&lt;/div&gt;&lt;h4&gt;Las papas quedan blandas&lt;/h4&gt;&lt;p&gt;Nunca tan crocantes como las de afuera.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-dolor&quot;&gt;&lt;div class=&quot;lp-ic&quot;&gt;🥫&lt;/div&gt;&lt;h4&gt;Terminás con sachet&lt;/h4&gt;&lt;p&gt;Porque no tenés una salsa casera que funcione.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══ 3. BENEFICIOS — por qué funciona + qué incluye ═══ --&gt;
+&lt;section class=&quot;lp-features&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;✨&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;div class=&quot;lp-center&quot;&gt;
+&lt;span class=&quot;lp-eyebrow&quot;&gt;Por qué funciona&lt;/span&gt;
+&lt;h2 style=&quot;font-size:22px;margin-top:12px;&quot;&gt;¿Por qué este recetario es &lt;span class=&quot;lp-hl&quot;&gt;distinto&lt;/span&gt;?&lt;/h2&gt;
+&lt;span class=&quot;lp-underline&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-features-grid&quot;&gt;
+&lt;div class=&quot;lp-feature&quot;&gt;&lt;div class=&quot;lp-ic&quot;&gt;🍔&lt;/div&gt;&lt;h4&gt;11 recetas en 1 compra&lt;/h4&gt;&lt;p&gt;Clásicas, de pollo y vegetarianas en un solo pack.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-feature&quot;&gt;&lt;div class=&quot;lp-ic&quot;&gt;📸&lt;/div&gt;&lt;h4&gt;Paso a paso ilustrado&lt;/h4&gt;&lt;p&gt;Cada técnica explicada con fotos, no solo texto.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-feature&quot;&gt;&lt;div class=&quot;lp-ic&quot;&gt;📩&lt;/div&gt;&lt;h4&gt;Acceso inmediato&lt;/h4&gt;&lt;p&gt;Te llega por mail al instante, sin esperas.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-feature&quot;&gt;&lt;div class=&quot;lp-ic&quot;&gt;🛡️&lt;/div&gt;&lt;h4&gt;Garantía de 30 días&lt;/h4&gt;&lt;p&gt;Si no te sale, devolvemos el 100%.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;lp-items lp-alt&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;📖&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap-wide&quot;&gt;
+&lt;div class=&quot;lp-items-head&quot;&gt;
+&lt;span class=&quot;lp-items-badge&quot;&gt;📖 11 recetas · 1 recetario&lt;/span&gt;
+&lt;h2 class=&quot;lp-items-title&quot;&gt;Esto incluye el&lt;br&gt;Recetario de &lt;span class=&quot;lp-hl&quot;&gt;Hamburguesas Caseras&lt;/span&gt;&lt;/h2&gt;
+&lt;span class=&quot;lp-underline&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-items-grid&quot;&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797480795_hamb-item-01.webp&quot; alt=&quot;La clásica perfecta&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797480795_hamb-item-01.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;La hamburguesa clásica perfecta&lt;/h3&gt;&lt;p&gt;Carne, sal y punto de cocción, sin errores.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797479459_hamb-item-02.webp&quot; alt=&quot;Salsas caseras&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797479459_hamb-item-02.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Salsas caseras que cambian todo&lt;/h3&gt;&lt;p&gt;5 salsas que reemplazan cualquier sachet.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797478194_hamb-item-03.webp&quot; alt=&quot;El pan indicado&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797478194_hamb-item-03.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;El pan indicado para cada hamburguesa&lt;/h3&gt;&lt;p&gt;Brioche, papa o clásico: cuál usar y cuándo.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797476830_hamb-item-04.webp&quot; alt=&quot;Pollo crocante&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797476830_hamb-item-04.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Hamburguesas de pollo crocantes&lt;/h3&gt;&lt;p&gt;La técnica para que no quede seca por dentro.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797475666_hamb-item-05.webp&quot; alt=&quot;Opciones vegetarianas&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797475666_hamb-item-05.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Opciones vegetarianas sin sabor a &quot;sustituto&quot;&lt;/h3&gt;&lt;p&gt;Garbanzo, lentejas y hongos bien armados.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797505409_hamb-item-06.webp&quot; alt=&quot;El punto justo&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797505409_hamb-item-06.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;El punto justo de la carne&lt;/h3&gt;&lt;p&gt;Cómo saber si está jugosa sin cortarla.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797474492_hamb-item-07.webp&quot; alt=&quot;Armado en capas&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797474492_hamb-item-07.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Armado en capas: por qué el orden importa&lt;/h3&gt;&lt;p&gt;Lechuga, queso y salsa en el lugar correcto.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797504468_hamb-item-08.webp&quot; alt=&quot;Papas crocantes&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797504468_hamb-item-08.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Papas caseras que quedan crocantes&lt;/h3&gt;&lt;p&gt;El truco del doble fritado.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797472061_hamb-item-09.webp&quot; alt=&quot;A la parrilla&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797472061_hamb-item-09.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Hamburguesas a la parrilla&lt;/h3&gt;&lt;p&gt;Ajustes de tiempo y fuego para exteriores.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797503527_hamb-item-10.webp&quot; alt=&quot;Combos y guarniciones&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797503527_hamb-item-10.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Combos y guarniciones que suman&lt;/h3&gt;&lt;p&gt;Qué acompañar y en qué cantidad.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797502598_hamb-item-11.webp&quot; alt=&quot;Errores que arruinan todo&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797502598_hamb-item-11.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Los 5 errores que arruinan una hamburguesa casera&lt;/h3&gt;&lt;p&gt;Y cómo evitarlos desde la primera vez.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-item is-extra&quot;&gt;&lt;span class=&quot;lp-extra-tag&quot;&gt;🎁 Bonus&lt;/span&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797481958_hamb-bonus-extra.webp&quot; alt=&quot;Acceso de por vida&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797481958_hamb-bonus-extra.webp&lt;/span&gt;&lt;/span&gt;&lt;h3&gt;Acceso de por vida a las actualizaciones&lt;/h3&gt;&lt;p&gt;Cada receta nueva que sumemos, te llega sin pagar nada.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══ 4. PRESENTACIÓN DEL PRODUCTO — mockup, título, precio, comparación. SIN botón (ver nota arriba). ═══ --&gt;
+&lt;section class=&quot;lp-info&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;🛒&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;div class=&quot;lp-info-visual&quot;&gt;
+&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798311006_chatgpt-image-26-ago-2026-23-38-15.webp&quot; alt=&quot;Recetario de Hamburguesas Caseras completo&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798311006_chatgpt-image-26-ago-2026-23-38-15.webp&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;h2 class=&quot;lp-title&quot;&gt;Recetario de Hamburguesas Caseras 🍔 + 8 BONUS&lt;/h2&gt;
+&lt;div class=&quot;lp-rating&quot;&gt;&lt;span class=&quot;lp-stars&quot;&gt;★★★★★&lt;/span&gt; {{rating}}/5 · {{social_proof_count}} personas&lt;/div&gt;
+&lt;div class=&quot;lp-price-line&quot;&gt;
+&lt;span class=&quot;lp-price-now&quot;&gt;{{price}}&lt;/span&gt;
+&lt;span class=&quot;lp-price-old&quot;&gt;{{original_price}}&lt;/span&gt;
+&lt;span class=&quot;lp-save-pill&quot;&gt;Ahorrás {{savings}}&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-price-note&quot;&gt;Oferta por tiempo limitado&lt;/div&gt;
+&lt;ul class=&quot;lp-quick&quot;&gt;
+&lt;li&gt;&lt;span&gt;🍔&lt;/span&gt; 11 recetas paso a paso&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;📸&lt;/span&gt; Ilustrado con fotos&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;🎁&lt;/span&gt; 8 bonus de regalo&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;📧&lt;/span&gt; Entrega inmediata vía mail&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;🔄&lt;/span&gt; Acceso de por vida&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;🛡️&lt;/span&gt; Garantía de 30 días&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;lp-diff&quot;&gt;
+&lt;div class=&quot;lp-diff-title&quot;&gt;MIRÁ LA DIFERENCIA&lt;/div&gt;
+&lt;div class=&quot;lp-diff-cols&quot;&gt;
+&lt;div class=&quot;lp-diff-col is-normal&quot;&gt;
+&lt;div class=&quot;lp-lbl&quot;&gt;VALOR TOTAL&lt;/div&gt;
+&lt;div class=&quot;lp-amt&quot;&gt;{{original_price}}&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-diff-x&quot;&gt;→&lt;/div&gt;
+&lt;div class=&quot;lp-diff-col is-offer&quot;&gt;
+&lt;div class=&quot;lp-lbl&quot;&gt;HOY PAGÁS&lt;/div&gt;
+&lt;div class=&quot;lp-amt&quot;&gt;{{price}}&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-diff-foot&quot;&gt;Te llevás &lt;b&gt;19 productos&lt;/b&gt; por el precio de &lt;b&gt;1 sola compra&lt;/b&gt; 🔥&lt;/div&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; data-checkout class=&quot;lp-btn lp-btn-green&quot;&gt;Añadir al carrito&lt;/button&gt;
+&lt;div class=&quot;lp-btn-note&quot;&gt;📧 Entrega inmediata vía mail · Acceso de por vida&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══ 5. GARANTÍA ═══ --&gt;
+&lt;section class=&quot;lp-guarantee-section lp-alt&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;🛡️&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;div class=&quot;lp-guarantee&quot;&gt;
+&lt;div class=&quot;lp-ic&quot;&gt;🛡️&lt;/div&gt;
+&lt;h4&gt;Garantía de 30 días — sin riesgo&lt;/h4&gt;
+&lt;p&gt;Si no te sale la hamburguesa perfecta, te devolvemos el 100% dentro de los 30 días. Sin vueltas.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══ 6. BONUS (8) ═══ --&gt;
+&lt;section class=&quot;lp-bonuses&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;🎁&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;div class=&quot;lp-center&quot;&gt;
+&lt;span class=&quot;lp-eyebrow&quot;&gt;8 bonus exclusivos&lt;/span&gt;
+&lt;h2 style=&quot;font-size:22px;margin-top:12px;&quot;&gt;Todo lo que te llevás &lt;span class=&quot;lp-hl&quot;&gt;gratis&lt;/span&gt;&lt;/h2&gt;
+&lt;span class=&quot;lp-underline&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-bonus-grid&quot;&gt;
+&lt;div class=&quot;lp-bonus&quot;&gt;&lt;div class=&quot;lp-thumb&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797490768_hamb-b1.webp&quot; alt=&quot;100 combinaciones de toppings&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797490768_hamb-b1.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-name&quot;&gt;100 combinaciones de toppings para no repetir nunca&lt;/div&gt;&lt;div class=&quot;lp-free-tag&quot;&gt;Gratis&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-bonus&quot;&gt;&lt;div class=&quot;lp-thumb&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797489528_hamb-b2.webp&quot; alt=&quot;Guía del parrillero&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797489528_hamb-b2.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-name&quot;&gt;La guía del parrillero principiante&lt;/div&gt;&lt;div class=&quot;lp-free-tag&quot;&gt;Gratis&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-bonus&quot;&gt;&lt;div class=&quot;lp-thumb&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797488046_hamb-b3.webp&quot; alt=&quot;15 trucos de cocina&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797488046_hamb-b3.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-name&quot;&gt;15 trucos de cocina que todo el mundo debería saber&lt;/div&gt;&lt;div class=&quot;lp-free-tag&quot;&gt;Gratis&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-bonus&quot;&gt;&lt;div class=&quot;lp-thumb&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797486782_hamb-b4.webp&quot; alt=&quot;Noche de hamburguesas&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797486782_hamb-b4.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-name&quot;&gt;Ideas para armar una noche de hamburguesas en casa&lt;/div&gt;&lt;div class=&quot;lp-free-tag&quot;&gt;Gratis&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-bonus&quot;&gt;&lt;div class=&quot;lp-thumb&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797485616_hamb-b5.webp&quot; alt=&quot;Bebidas caseras&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797485616_hamb-b5.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-name&quot;&gt;Recetas de bebidas caseras para acompañar&lt;/div&gt;&lt;div class=&quot;lp-free-tag&quot;&gt;Gratis&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-bonus&quot;&gt;&lt;div class=&quot;lp-thumb&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797484434_hamb-b6.webp&quot; alt=&quot;Curiosidades de la comida callejera&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797484434_hamb-b6.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-name&quot;&gt;Anécdotas y datos curiosos de la comida callejera&lt;/div&gt;&lt;div class=&quot;lp-free-tag&quot;&gt;Gratis&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-bonus is-wide&quot;&gt;&lt;div class=&quot;lp-thumb&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797483098_hamb-b7-certificado.webp&quot; alt=&quot;Certificado de Maestro Hamburguesero&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797483098_hamb-b7-certificado.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;lp-name&quot;&gt;Certificado de Maestro Hamburguesero&lt;/div&gt;&lt;div class=&quot;lp-free-tag&quot;&gt;Gratis&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══ 7. TESTIMONIOS (galería de resultados + citas) ═══ --&gt;
+&lt;section class=&quot;lp-gallery lp-alt&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;📸&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap-wide&quot;&gt;
+&lt;div class=&quot;lp-gal-head&quot;&gt;
+&lt;span class=&quot;lp-gal-eyebrow&quot;&gt;RESULTADOS REALES ✨&lt;/span&gt;
+&lt;h2 class=&quot;lp-gal-title&quot;&gt;Mirá el &lt;span class=&quot;lp-hl&quot;&gt;resultado&lt;/span&gt;&lt;/h2&gt;
+&lt;p class=&quot;lp-gal-sub&quot;&gt;Una muestra de lo que vas a poder hacer en tu propia cocina.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-gal-track&quot;&gt;
+&lt;div class=&quot;lp-gal-card&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797501581_hamb-gal-01.webp&quot; alt=&quot;Clásica con queso&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797501581_hamb-gal-01.webp&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;lp-gal-label&quot;&gt;Clásica con queso&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-gal-card&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797497829_hamb-gal-02.webp&quot; alt=&quot;De pollo crocante&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797497829_hamb-gal-02.webp&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;lp-gal-label&quot;&gt;De pollo crocante&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-gal-card&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797500518_hamb-gal-03.webp&quot; alt=&quot;Vegetariana de garbanzo&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797500518_hamb-gal-03.webp&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;lp-gal-label&quot;&gt;Vegetariana de garbanzo&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-gal-card&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797499493_hamb-gal-04.webp&quot; alt=&quot;A la parrilla&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797499493_hamb-gal-04.webp&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;lp-gal-label&quot;&gt;A la parrilla&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-gal-card&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797498487_hamb-gal-05.webp&quot; alt=&quot;Con papas caseras&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797498487_hamb-gal-05.webp&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;lp-gal-label&quot;&gt;Con papas caseras&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-gal-card&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797496945_hamb-gal-06.webp&quot; alt=&quot;Doble carne&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797496945_hamb-gal-06.webp&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;lp-gal-label&quot;&gt;Doble carne&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-gal-hint&quot;&gt;&lt;span&gt;Deslizá para ver más&lt;/span&gt;&lt;span class=&quot;lp-arrow-anim&quot;&gt;→&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;lp-testimonios&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;💬&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;div class=&quot;lp-center&quot;&gt;
+&lt;span class=&quot;lp-eyebrow&quot;&gt;Lo que dicen los que ya lo probaron&lt;/span&gt;
+&lt;h2 style=&quot;font-size:22px;margin-top:12px;&quot;&gt;{{social_proof_count}} personas ya cocinan con el &lt;span class=&quot;lp-hl&quot;&gt;Recetario&lt;/span&gt;&lt;/h2&gt;
+&lt;span class=&quot;lp-underline&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-testi-marquee&quot;&gt;
+&lt;div class=&quot;lp-testi-track&quot;&gt;
+&lt;div class=&quot;lp-testi&quot;&gt;&lt;div class=&quot;lp-testi-photo&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798415057_acfa110a-38a5-438b-a09f-83fd38d1a441.webp&quot; alt=&quot;Nombre Apellido&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798415057_acfa110a-38a5-438b-a09f-83fd38d1a441.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-testi-name&quot;&gt;Nombre A.&lt;/div&gt;&lt;span class=&quot;lp-testi-verified&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;10&quot; fill=&quot;#178048&quot;/&gt;&lt;path d=&quot;M5.6 10.3l2.8 2.8 6-6.1&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2.2&quot;/&gt;&lt;/svg&gt;Opinión&lt;/span&gt;&lt;span class=&quot;lp-stars&quot;&gt;★★★★★&lt;/span&gt;&lt;p class=&quot;lp-quote&quot;&gt;&quot;Primera vez que me sale una hamburguesa que compite con la del restaurante de la esquina.&quot;&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-testi&quot;&gt;&lt;div class=&quot;lp-testi-photo&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798412524_6bc0a807-00f8-40d1-bba1-0e597182fcfc.webp&quot; alt=&quot;Nombre Apellido&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798412524_6bc0a807-00f8-40d1-bba1-0e597182fcfc.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-testi-name&quot;&gt;Nombre B.&lt;/div&gt;&lt;span class=&quot;lp-testi-verified&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;10&quot; fill=&quot;#178048&quot;/&gt;&lt;path d=&quot;M5.6 10.3l2.8 2.8 6-6.1&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2.2&quot;/&gt;&lt;/svg&gt;Opinión&lt;/span&gt;&lt;span class=&quot;lp-stars&quot;&gt;★★★★★&lt;/span&gt;&lt;p class=&quot;lp-quote&quot;&gt;&quot;El truco de las papas con doble fritado cambió todo. Ahora quedan crocantes de verdad.&quot;&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-testi&quot;&gt;&lt;div class=&quot;lp-testi-photo&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798418161_b7c093e2-0317-4001-be85-b8604efc4c71.webp&quot; alt=&quot;Nombre Apellido&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798418161_b7c093e2-0317-4001-be85-b8604efc4c71.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-testi-name&quot;&gt;Nombre C.&lt;/div&gt;&lt;span class=&quot;lp-testi-verified&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;10&quot; fill=&quot;#178048&quot;/&gt;&lt;path d=&quot;M5.6 10.3l2.8 2.8 6-6.1&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2.2&quot;/&gt;&lt;/svg&gt;Opinión&lt;/span&gt;&lt;span class=&quot;lp-stars&quot;&gt;★★★★★&lt;/span&gt;&lt;p class=&quot;lp-quote&quot;&gt;&quot;Dejé de pedir delivery los viernes. Hago esto en menos tiempo y sale mejor.&quot;&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-testi&quot;&gt;&lt;div class=&quot;lp-testi-photo&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798416640_54040131-6b11-42d6-9a7e-29a85b5131ad.webp&quot; alt=&quot;Nombre Apellido&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798416640_54040131-6b11-42d6-9a7e-29a85b5131ad.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-testi-name&quot;&gt;Nombre D.&lt;/div&gt;&lt;span class=&quot;lp-testi-verified&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;10&quot; fill=&quot;#178048&quot;/&gt;&lt;path d=&quot;M5.6 10.3l2.8 2.8 6-6.1&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2.2&quot;/&gt;&lt;/svg&gt;Opinión&lt;/span&gt;&lt;span class=&quot;lp-stars&quot;&gt;★★★★★&lt;/span&gt;&lt;p class=&quot;lp-quote&quot;&gt;&quot;La receta vegetariana me sorprendió — no sabe para nada a sustituto.&quot;&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-testi&quot;&gt;&lt;div class=&quot;lp-testi-photo&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798419736_7f363d3d-d439-4d33-9c18-179d2a13ed44.webp&quot; alt=&quot;Nombre Apellido&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798419736_7f363d3d-d439-4d33-9c18-179d2a13ed44.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-testi-name&quot;&gt;Nombre E.&lt;/div&gt;&lt;span class=&quot;lp-testi-verified&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;10&quot; fill=&quot;#178048&quot;/&gt;&lt;path d=&quot;M5.6 10.3l2.8 2.8 6-6.1&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2.2&quot;/&gt;&lt;/svg&gt;Opinión&lt;/span&gt;&lt;span class=&quot;lp-stars&quot;&gt;★★★★★&lt;/span&gt;&lt;p class=&quot;lp-quote&quot;&gt;&quot;Las salsas caseras son otro nivel. Ya no compro más sachet.&quot;&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-testi&quot;&gt;&lt;div class=&quot;lp-testi-photo&quot;&gt;&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798425276_e6ad6c61-ea52-4828-889d-fdacedc8518d.webp&quot; alt=&quot;Nombre Apellido&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798425276_e6ad6c61-ea52-4828-889d-fdacedc8518d.webp&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-testi-name&quot;&gt;Nombre F.&lt;/div&gt;&lt;span class=&quot;lp-testi-verified&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;10&quot; fill=&quot;#178048&quot;/&gt;&lt;path d=&quot;M5.6 10.3l2.8 2.8 6-6.1&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2.2&quot;/&gt;&lt;/svg&gt;Opinión&lt;/span&gt;&lt;span class=&quot;lp-stars&quot;&gt;★★★★★&lt;/span&gt;&lt;p class=&quot;lp-quote&quot;&gt;&quot;Lo imprimí y lo tengo en la cocina. Cada finde probamos una receta nueva.&quot;&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══ 8. PREGUNTAS FRECUENTES ═══ --&gt;
+&lt;section class=&quot;lp-faq lp-alt&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;❓&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;div class=&quot;lp-center&quot; style=&quot;margin-bottom:22px;&quot;&gt;
+&lt;span class=&quot;lp-eyebrow&quot;&gt;Preguntas frecuentes&lt;/span&gt;
+&lt;h2 style=&quot;font-size:22px;margin-top:12px;&quot;&gt;Dudas antes de &lt;span class=&quot;lp-hl&quot;&gt;empezar&lt;/span&gt;&lt;/h2&gt;
+&lt;span class=&quot;lp-underline&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-faq-item&quot;&gt;&lt;div class=&quot;lp-faq-q&quot; tabindex=&quot;0&quot;&gt;&lt;span&gt;¿Qué incluye exactamente el Recetario?&lt;/span&gt;&lt;span class=&quot;lp-plus&quot;&gt;+&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-faq-a&quot;&gt;Las 11 recetas (clásica, salsas, pan, pollo, vegetariana, punto de cocción, armado, papas, parrilla, combos y errores a evitar) más los 8 bonus gratis, todo en un solo pago.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-faq-item&quot;&gt;&lt;div class=&quot;lp-faq-q&quot; tabindex=&quot;0&quot;&gt;&lt;span&gt;¿Cómo lo recibo?&lt;/span&gt;&lt;span class=&quot;lp-plus&quot;&gt;+&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-faq-a&quot;&gt;Apenas comprás, te llega un mail con las 11 recetas y los 8 bonus en PDF, al instante. Los imprimís en casa o los leés en pantalla.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-faq-item&quot;&gt;&lt;div class=&quot;lp-faq-q&quot; tabindex=&quot;0&quot;&gt;&lt;span&gt;¿Es físico o digital?&lt;/span&gt;&lt;span class=&quot;lp-plus&quot;&gt;+&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-faq-a&quot;&gt;Es 100% digital, en formato PDF. No hay envío ni costo de flete — accedés al instante desde cualquier dispositivo.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-faq-item&quot;&gt;&lt;div class=&quot;lp-faq-q&quot; tabindex=&quot;0&quot;&gt;&lt;span&gt;¿Necesito experiencia en cocina?&lt;/span&gt;&lt;span class=&quot;lp-plus&quot;&gt;+&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-faq-a&quot;&gt;No, está pensado para arrancar de cero. Cada paso está explicado sin tecnicismos.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-faq-item&quot;&gt;&lt;div class=&quot;lp-faq-q&quot; tabindex=&quot;0&quot;&gt;&lt;span&gt;Compré y no me llegó el mail&lt;/span&gt;&lt;span class=&quot;lp-plus&quot;&gt;+&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-faq-a&quot;&gt;Revisá la carpeta de spam o promociones. Si no está ahí, respondé el correo de la compra y te reenviamos el acceso el mismo día.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-faq-item&quot;&gt;&lt;div class=&quot;lp-faq-q&quot; tabindex=&quot;0&quot;&gt;&lt;span&gt;¿Y si no me convence?&lt;/span&gt;&lt;span class=&quot;lp-plus&quot;&gt;+&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lp-faq-a&quot;&gt;Tenés 30 días de garantía. Si no queda conforme, te devolvemos el 100% de tu dinero, sin vueltas.&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══ 9. STACK DE VALOR — único botón de compra de toda la página ═══ --&gt;
+&lt;section class=&quot;lp-offer&quot;&gt;
+&lt;div class=&quot;lp-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;🎯&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;div class=&quot;lp-offer-box&quot;&gt;
+&lt;div class=&quot;lp-offer-visual&quot;&gt;
+&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798308784_chatgpt-image-26-ago-2026-23-35-40.webp&quot; alt=&quot;Recetario de Hamburguesas Caseras completo&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787798308784_chatgpt-image-26-ago-2026-23-35-40.webp&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;lp-center&quot;&gt;&lt;span class=&quot;lp-eyebrow lp-eyebrow-dark&quot;&gt;Oferta de lanzamiento&lt;/span&gt;&lt;/div&gt;
+&lt;h3&gt;El Recetario &lt;span class=&quot;lp-hl-y&quot;&gt;Completo&lt;/span&gt; — Hamburguesas Caseras&lt;/h3&gt;
+&lt;div class=&quot;lp-stack-caption&quot;&gt;Todo lo que incluye&lt;/div&gt;
+&lt;ul class=&quot;lp-stack&quot;&gt;
+&lt;li&gt;&lt;span&gt;La clásica perfecta&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;Salsas caseras&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;El pan indicado&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;Pollo crocante&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;Opciones vegetarianas&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;El punto justo de la carne&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;Armado en capas&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;Papas crocantes&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;A la parrilla&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;Combos y guarniciones&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span&gt;Los 5 errores a evitar&lt;/span&gt;&lt;span class=&quot;lp-inc&quot;&gt;INCLUIDO&lt;/span&gt;&lt;/li&gt;
+&lt;li class=&quot;is-bonus&quot;&gt;&lt;span&gt;🎁 100 combinaciones de toppings&lt;/span&gt;&lt;span class=&quot;lp-free&quot;&gt;GRATIS&lt;/span&gt;&lt;/li&gt;
+&lt;li class=&quot;is-bonus&quot;&gt;&lt;span&gt;🎁 Guía del parrillero&lt;/span&gt;&lt;span class=&quot;lp-free&quot;&gt;GRATIS&lt;/span&gt;&lt;/li&gt;
+&lt;li class=&quot;is-bonus&quot;&gt;&lt;span&gt;🎁 15 trucos de cocina&lt;/span&gt;&lt;span class=&quot;lp-free&quot;&gt;GRATIS&lt;/span&gt;&lt;/li&gt;
+&lt;li class=&quot;is-bonus&quot;&gt;&lt;span&gt;🎁 Noche de hamburguesas en casa&lt;/span&gt;&lt;span class=&quot;lp-free&quot;&gt;GRATIS&lt;/span&gt;&lt;/li&gt;
+&lt;li class=&quot;is-bonus&quot;&gt;&lt;span&gt;🎁 Bebidas caseras&lt;/span&gt;&lt;span class=&quot;lp-free&quot;&gt;GRATIS&lt;/span&gt;&lt;/li&gt;
+&lt;li class=&quot;is-bonus&quot;&gt;&lt;span&gt;🎁 Curiosidades de comida callejera&lt;/span&gt;&lt;span class=&quot;lp-free&quot;&gt;GRATIS&lt;/span&gt;&lt;/li&gt;
+&lt;li class=&quot;is-bonus&quot;&gt;&lt;span&gt;🎁 Certificado de Maestro Hamburguesero&lt;/span&gt;&lt;span class=&quot;lp-free&quot;&gt;GRATIS&lt;/span&gt;&lt;/li&gt;
+&lt;li class=&quot;is-bonus&quot;&gt;&lt;span&gt;🎁 Acceso de por vida a actualizaciones&lt;/span&gt;&lt;span class=&quot;lp-free&quot;&gt;GRATIS&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;lp-stack-total&quot;&gt;
+&lt;div class=&quot;lp-row&quot;&gt;&lt;span&gt;Valor total&lt;/span&gt;&lt;span class=&quot;lp-old&quot;&gt;{{original_price}}&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lp-row is-final&quot;&gt;&lt;span&gt;Hoy pagás&lt;/span&gt;&lt;span&gt;{{price}}&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; data-checkout class=&quot;lp-btn lp-btn-yellow&quot;&gt;Quiero el Recetario Completo&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;lp-final&quot;&gt;
+&lt;div class=&quot;lp-wrap&quot;&gt;
+&lt;span class=&quot;lp-eyebrow&quot;&gt;★ 11 recetas + 8 bonus en 1 compra&lt;/span&gt;
+&lt;h2&gt;Dejá de pedir delivery. Hacé la &lt;span class=&quot;lp-hl&quot;&gt;mejor hamburguesa&lt;/span&gt; de tu casa.&lt;/h2&gt;
+&lt;p class=&quot;lp-sub&quot;&gt;11 recetas de técnica y sabor, paso a paso — para que la próxima hamburguesa casera te salga mejor que la del local de la esquina.&lt;/p&gt;
+&lt;div class=&quot;lp-final-visual&quot;&gt;
+&lt;span class=&quot;lp-slot&quot;&gt;&lt;img loading=&quot;lazy&quot; src=&quot;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797492143_hamb-final.webp&quot; alt=&quot;Recetario de Hamburguesas Caseras completo&quot; onerror=&quot;this.classList.add(&#x27;is-vacio&#x27;)&quot;&gt;&lt;span class=&quot;lp-slot-label&quot;&gt;https://aekpgsbqjzqntlbucbts.supabase.co/storage/v1/object/public/store-resources/d637459d-8add-4b17-b9d0-5747962cc762/1787797492143_hamb-final.webp&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; data-checkout class=&quot;lp-btn lp-btn-yellow&quot;&gt;Quiero el Recetario Completo&lt;/button&gt;
+&lt;div class=&quot;lp-btn-note&quot;&gt;{{social_proof_count}} personas ya cocinan con el Recetario · 📧 Entrega inmediata vía mail&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+(function(){
+var items = document.querySelectorAll(&#x27;.lp-lp .lp-faq-item&#x27;);
+function toggle(it){var o=it.classList.contains(&#x27;is-open&#x27;);Array.prototype.forEach.call(items,function(i){i.classList.remove(&#x27;is-open&#x27;);});if(!o){it.classList.add(&#x27;is-open&#x27;);}}
+Array.prototype.forEach.call(items,function(it){
+var q=it.querySelector(&#x27;.lp-faq-q&#x27;); if(!q) return;
+q.addEventListener(&#x27;click&#x27;,function(){toggle(it);});
+q.addEventListener(&#x27;keydown&#x27;,function(e){if(e.key===&#x27;Enter&#x27;||e.key===&#x27; &#x27;){e.preventDefault();toggle(it);}});
+});
+})();
+&lt;/script&gt;</textarea></div>
+</div></section>
+<footer><div class="wrap"><strong>De la oferta a la tienda</strong><p>Primero estrategia. Después producto y marca. Luego landing, imágenes, integración y pruebas. No inviertas tiempo en diseñar una página para una oferta que todavía no está definida.</p></div></footer>
+<script>
+function copyEl(id,b){const t=document.getElementById(id).innerText;navigator.clipboard.writeText(t).then(()=>{let old=b.textContent;b.textContent='Copiado ✓';setTimeout(()=>b.textContent=old,1300)}).catch(()=>alert('Seleccioná y copiá el texto manualmente.'))}
+function copyTemplate(){const t=document.getElementById('template');t.select();t.setSelectionRange(0,t.value.length);navigator.clipboard.writeText(t.value).then(()=>alert('Código completo copiado. Pegalo en ChatGPT después del prompt.')).catch(()=>alert('El código está seleccionado. Presioná Ctrl+C para copiarlo.'))}
+const bar=document.getElementById('bar');window.addEventListener('scroll',()=>{let d=document.documentElement;bar.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'});
+const checks=[...document.querySelectorAll('#finalChecks input')];function score(){document.getElementById('score').textContent=checks.filter(x=>x.checked).length+' de 9 pasos completados'}checks.forEach(x=>x.addEventListener('change',score));
+</script></body></html>
