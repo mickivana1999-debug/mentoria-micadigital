@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testeo y métricas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and very clear: for someone who never opened Meta
+   IDEA a casting of ads: each one gets the same small money and only the ones that sell stay
+   PICTURE five ad-cards whose spend meters fill and then turn off, keep going, or win
+   COLOUR white ground, lila fields (#c9b6f5), deep violet ink (#2b1d4a), traffic-light green / amber / red only for decisions
+   TYPE Fraunces 700 for titles + Nunito Sans for text
+   LAYOUT title across the top, the casting board full width beneath; phone: title, board, sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16101f);--ink:light-dark(#2b1d4a,#efe9fb);--soft:light-dark(#5d4f78,#bfb2da);--lila:light-dark(#c9b6f5,#3a2a5c);--lila2:light-dark(#efe8fd,#211833);--violet:light-dark(#5b3aa6,#b79cf5);--line:light-dark(#ddd2f6,#3b2f52);--ok:light-dark(#1f8a55,#5fd39a);--okbg:light-dark(#e3f6ec,#173326);--mid:light-dark(#a86a00,#f0b64d);--midbg:light-dark(#fff3d9,#3a2c10);--no:light-dark(#c2362f,#ff7f78);--nobg:light-dark(#fde6e4,#3d1a18);--card:light-dark(#ffffff,#1e1630)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(30px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lila{background:var(--lila2)}
+.top{background:var(--lila);padding-bottom:clamp(30px,4vw,52px)}
+.lead{font-size:19px;color:var(--ink);max-width:62ch;margin-top:14px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.nav a{background:var(--card);color:var(--ink);text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;border:1px solid var(--line)}
+.nav a:hover,.nav a:focus-visible{background:var(--violet);color:var(--bg);outline:none}
+.board{margin-top:26px;background:var(--card);border-radius:22px;padding:clamp(16px,2.4vw,26px);box-shadow:0 1px 0 var(--line)}
+.camp{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:10px}
+.camp b{font-size:18px}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;background:var(--lila2);color:var(--violet);white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,12em);gap:8px 16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.who{font-weight:800;line-height:1.25}
+.who small{display:block;font-weight:600;color:var(--soft);font-size:14px}
+.meter{position:relative;height:16px;border-radius:999px;background:var(--lila2);overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:var(--violet);transition:width 2.6s cubic-bezier(.3,.7,.3,1),background .4s}
+.meter .cut{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--no);left:80%}
+.state{font-weight:800;font-size:15px;border-radius:12px;padding:6px 10px;text-align:center;line-height:1.25}
+.s-no{background:var(--nobg);color:var(--no)}
+.s-mid{background:var(--midbg);color:var(--mid)}
+.s-ok{background:var(--okbg);color:var(--ok)}
+.legend{font-size:14px;color:var(--soft);margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.box p:last-child{margin-bottom:0}
+.tree{display:grid;gap:10px}
+.lvl{border-radius:16px;padding:14px 18px;background:var(--card);border:1px solid var(--line)}
+.lvl b{display:block;font-size:18px}
+.lvl span{color:var(--soft);font-size:15px}
+.lvl.c{background:var(--violet);color:var(--bg);border:0}
+.lvl.c span{color:inherit;opacity:.85}
+.kids{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.kid{border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px;text-align:center;font-size:14px;line-height:1.3}
+.kid b{display:block;font-size:15px}
+.kid em{display:block;font-style:normal;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;color:var(--soft)}
+.why{counter-reset:w;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.why li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.why b{display:block;font-size:18px;margin-bottom:2px}
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.step{border-radius:18px;padding:18px;background:var(--card);border:1px solid var(--line)}
+.step .big{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,4.4vw,48px);font-weight:700;line-height:1;white-space:nowrap}
+.step.r{background:var(--nobg);border-color:transparent}
+.step.r .big{color:var(--no)}
+.step.g{background:var(--okbg);border-color:transparent}
+.step.g .big{color:var(--ok)}
+.note{font-size:15px;color:var(--soft)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3vw,36px);align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.form .full{grid-column:1/-1}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;font:inherit;font-weight:700;font-size:15px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0 12px}
+.seg button[aria-pressed=true]{background:var(--violet);color:var(--bg);border-color:var(--violet)}
+.verdict{border-radius:22px;padding:clamp(18px,2.6vw,28px);position:sticky;top:16px}
+.verdict .v{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,4.4vw,46px);font-weight:700;line-height:1.05;margin:4px 0 10px}
+.verdict ul{margin:10px 0 0;padding-left:20px}
+.verdict li{margin-bottom:4px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:14px}
+.nums div{background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:14px;padding:10px 12px}
+.nums small{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+.nums b{font-size:22px;white-space:nowrap}
+.zone{display:flex;height:46px;border-radius:14px;overflow:hidden;margin:16px 0 6px;font-weight:800;font-size:14px}
+.zone div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;line-height:1.15}
+.zone .a{background:var(--okbg);color:var(--ok)}
+.zone .b{background:var(--midbg);color:var(--mid)}
+.zone .c{background:var(--nobg);color:var(--no);flex:0 0 22%}
+.zlab{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:800}
+td b{white-space:nowrap}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px}
+.gloss .box h3{font-size:19px}
+.gloss .ok{display:inline-block;margin-top:4px;font-weight:800;color:var(--ok);font-size:15px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.check li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.check input{width:24px;height:24px;min-height:0;flex:none;margin-top:3px;accent-color:#5b3aa6}
+.bad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:12px}
+.bad .box{border-left:0}
+.bad b{color:var(--no)}
+.foot{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.grid2,.tool{grid-template-columns:minmax(0,1fr)}.verdict{position:static}.grid3,.rule{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) minmax(0,9.5em)}.row .meter{grid-column:1/-1;grid-row:2}.kids{grid-template-columns:repeat(2,minmax(0,1fr))}.kids .kid:last-child{grid-column:1/-1}.form{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:800;color:var(--soft);text-align:left}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>La campaña de testeo: encontrá tu anuncio ganador gastando poco</h1>
+<p class="lead">Probás varios anuncios con poca plata cada uno, apagás los que no venden y te quedás con el que vende barato. Ese es el que después escalás con más presupuesto.</p>
+<nav class="nav" aria-label="Secciones">
+<a href="#estructura">La estructura</a><a href="#regla">La regla de los 8</a><a href="#semaforo">Semáforo de tu anuncio</a><a href="#ganador">Cuándo es ganador</a><a href="#numeros">Tus números</a><a href="#metricas">Las métricas</a><a href="#roto">Dónde se rompe</a><a href="#errores">Errores</a><a href="#rutina">Rutina diaria</a>
+</nav>
+
+<div class="board" aria-label="Ejemplo de una tanda de testeo">
+<div class="camp"><b>Campaña de testeo · objetivo Ventas</b><span class="pill">5 conjuntos · USD 5 por día cada uno</span></div>
+<div id="cast"></div>
+<p class="legend">Ejemplo de una tanda. La barra es la plata que gastó cada anuncio; la rayita roja marca USD 8, el corte sin venta.</p>
+</div>
+</div>
+</header>
+
+<section class="band" id="estructura">
+<div class="wrap grid2">
+<div>
+<h2>Cómo se arma la campaña de testeo</h2>
+<p>Pensalo como un casting: cada anuncio es una persona que se presenta. A todos les das el mismo tiempo en el escenario (la misma plata) y te quedás con el que convence al público, o sea, el que vende.</p>
+<p>En Meta hay tres niveles, uno adentro del otro:</p>
+<div class="tree">
+<div class="lvl c"><b>1 · Campaña</b><span>Objetivo: Ventas. Es la caja grande. Acá NO va el presupuesto.</span></div>
+<div class="lvl"><b>2 · Conjuntos de anuncios</b><span>Acá va el presupuesto: USD 5 por día en cada conjunto, todos iguales. Se llama «presupuesto en el conjunto» (ABO).</span></div>
+<div class="kids">
+<div class="kid"><b>Conjunto 1</b>USD 5/día<em>Anuncio A</em></div>
+<div class="kid"><b>Conjunto 2</b>USD 5/día<em>Anuncio B</em></div>
+<div class="kid"><b>Conjunto 3</b>USD 5/día<em>Anuncio C</em></div>
+<div class="kid"><b>Conjunto 4</b>USD 5/día<em>Anuncio D</em></div>
+<div class="kid"><b>Conjunto 5</b>USD 5/día<em>Anuncio E</em></div>
+</div>
+<div class="lvl"><b>3 · Anuncio</b><span>Un solo anuncio adentro de cada conjunto. Es el video o la imagen que ve la gente.</span></div>
+</div>
+</div>
+<div>
+<h2>Por qué se hace así</h2>
+<ol class="why">
+<li><b>Presupuesto en el conjunto</b>Así cada anuncio recibe la misma plata y la comparación es justa. Si el presupuesto lo maneja la campaña, Meta le da casi todo a uno y de los otros no sabés nada.</li>
+<li><b>Un anuncio por conjunto</b>Si ponés tres anuncios juntos, Meta reparte como quiere y cuando llega una venta no sabés cuál de los tres la trajo.</li>
+<li><b>USD 5 por día</b>Probar barato. Si un anuncio no sirve, perdiste poco. Con 5 anuncios son USD 25 por día en total.</li>
+<li><b>Objetivo Ventas</b>Le decís a Meta «buscame gente que compre», no gente que solo mire o haga clic.</li>
+<li><b>Le enseñás a Meta a vender barato</b>Como cortás rápido lo que no vende y dejás lo que vende a buen costo, Meta va aprendiendo que querés ventas baratas.</li>
+<li><b>Lo que gana se escala en otro lado</b>Al testeo no se le sube el presupuesto. El ganador se pasa a una campaña de escala; el testeo sigue probando anuncios nuevos.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band lila" id="regla">
+<div class="wrap">
+<h2>La regla de los 8 dólares</h2>
+<p>Un anuncio se juzga por <b>la plata que gastó</b>, no por las horas ni por los días. Con poca plata gastada cualquier decisión es al azar.</p>
+<div class="rule">
+<div class="step"><div class="big">USD 0 a 5</div><h3>No tocás nada</h3><p>Todavía no hay información. Ni lo mires con ansiedad: dejalo gastar.</p></div>
+<div class="step r"><div class="big">USD 8</div><h3>Sin venta, lo apagás</h3><p>Si llegó a 8 dólares y no vendió nada, se apaga. Sin pena: ese anuncio no era.</p></div>
+<div class="step g"><div class="big">Vendió</div><h3>Lo dejás prendido</h3><p>Si vendió, sigue. Ahora mirás cuánto te costó cada venta (más abajo, en «Tus números»).</p></div>
+</div>
+<div class="grid2">
+<div class="box"><h3>Si vendés fuera de Argentina</h3><p>Sumale 2 dólares: el corte pasa a <b>USD 10</b> sin venta. Los clientes de afuera tardan un poco más y el clic cuesta distinto.</p></div>
+<div class="box"><h3>Si querés cuidar todavía más la plata</h3><p>Entre los USD 5 y 8 podés mirar el <b>CTR de enlace</b>. Si está por debajo de 1,5 % en video (1 % en imagen), el anuncio no frena el scroll y lo podés apagar antes. Si hay <b>2 pagos iniciados o más</b>, hay gente con ganas de comprar: esperá a los 8.</p></div>
+</div>
+<p class="note" style="margin-top:14px">De dónde sale: Matías Bonardo usa la regla 6-8-10 (a los 6 mira el CTR, a los 8 los carritos, a los 10 la venta). Para arrancar, esta mentoría la simplifica: hasta 8 dólares sin venta, se apaga. Los montos están en dólares; si tu cuenta está en pesos, pasalos al cambio del día.</p>
+</div>
+</section>
+
+<section class="band" id="semaforo">
+<div class="wrap">
+<h2>El semáforo de tu anuncio</h2>
+<p>Cargá los números de UN anuncio (los últimos 4 días, del Administrador de anuncios) y te dice qué hacer. Los valores de ejemplo ya están cargados.</p>
+<div class="tool">
+<div class="form">
+<label class="full">¿Dónde vendés?
+<div class="seg" id="mk"><button type="button" data-v="ar" aria-pressed="true">Argentina</button><button type="button" data-v="out" aria-pressed="false">Fuera de Argentina</button></div></label>
+<label class="full">Formato
+<div class="seg" id="fm"><button type="button" data-v="video" aria-pressed="true">Video</button><button type="button" data-v="img" aria-pressed="false">Imagen</button></div></label>
+<label>Importe gastado (USD)<input id="g" type="number" min="0" step="0.1" value="6.4" inputmode="decimal"></label>
+<label>Compras<input id="v" type="number" min="0" step="1" value="1" inputmode="numeric"></label>
+<label>CTR de enlace (%)<input id="ctr" type="number" min="0" step="0.1" value="2.1" inputmode="decimal"></label>
+<label>Pagos iniciados<input id="pi" type="number" min="0" step="1" value="3" inputmode="numeric"></label>
+<label>Días seguidos con venta<input id="d" type="number" min="0" step="1" value="1" inputmode="numeric"></label>
+<label>Ticket (USD) <small class="note">lo cobrás por venta</small><input id="t2" type="number" min="0" step="0.5" value="13" inputmode="decimal"></label>
+<p class="note full">Las compras las confirmás en Winnerfy: si Meta dice que hubo una venta y en Winnerfy no aparece, cuenta como sin venta.</p>
+</div>
+<div class="verdict" id="out" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section class="band lila" id="ganador">
+<div class="wrap grid2">
+<div>
+<h2>Cuándo un anuncio es ganador</h2>
+<p>Un anuncio que vendió una vez puede ser suerte. Ganador es el que vende de forma pareja y barata. Tiene que cumplir todo junto:</p>
+<ul class="check">
+<li><input type="checkbox" id="w1" aria-label="Tres días seguidos"><span><b>3 días seguidos con al menos 1 venta cada día.</b> Ejemplo: vendió lunes, martes y miércoles. Un solo día bueno no alcanza.</span></li>
+<li><input type="checkbox" id="w2" aria-label="Costo por compra"><span><b>Costo por compra de la mitad del precio o menos.</b> Producto de USD 13 → cada venta te cuesta USD 6,50 o menos.</span></li>
+<li><input type="checkbox" id="w3" aria-label="ROAS"><span><b>ROAS de 2 o más.</b> Por cada dólar que pusiste volvieron 2. Es lo mismo que el punto anterior, mirado del otro lado.</span></li>
+<li><input type="checkbox" id="w4" aria-label="Buenas métricas"><span><b>Buenas métricas</b>: CTR de enlace de 1,5 % o más en video y frecuencia por debajo de 1,2.</span></li>
+</ul>
+<p class="note" id="wmsg" style="margin-top:10px">Tildá los que cumple tu anuncio.</p>
+</div>
+<div>
+<h2>Y cuando lo encontrás</h2>
+<div class="box" style="margin-bottom:12px"><h3>No le subas la plata en el testeo</h3><p>El ganador se lleva a una campaña de escala aparte, con más presupuesto. En el testeo queda igual, y seguís probando anuncios nuevos al lado.</p></div>
+<div class="box" style="margin-bottom:12px"><h3>Hacé más del mismo ángulo</h3><p>Si el anuncio que habla de «ganar plata extra» vende, hacé más anuncios sobre eso: otro gancho, otra imagen, otro formato. Un ganador solo se cansa; con hermanos dura más.</p></div>
+<div class="box"><h3>Antes de escalar, la frecuencia</h3><p>La frecuencia es cuántas veces vio tu anuncio la misma persona. Si sube a más de 1,2-1,3, el anuncio se está cansando: le baja el clic y le sube el costo. Se arregla con anuncios nuevos, sí o sí.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="numeros">
+<div class="wrap tool">
+<div>
+<h2>Tus números: cuánto podés pagar por venta</h2>
+<p>Antes de decidir nada tenés que saber tu <b>break even</b>: lo máximo que podés pagar por una venta sin perder plata. Si una venta te cuesta más que eso, cada venta te hace perder.</p>
+<div class="form">
+<label>Precio del producto (USD)<input id="p" type="number" min="0" step="0.5" value="13" inputmode="decimal"></label>
+<label>Comisiones (%) <small class="note">pasarela + plataforma</small><input id="c" type="number" min="0" max="60" step="0.5" value="7" inputmode="decimal"></label>
+<label>Order bump (USD)<input id="b" type="number" min="0" step="0.5" value="0" inputmode="decimal"></label>
+<label>% que lo compra<input id="bp" type="number" min="0" max="100" step="1" value="0" inputmode="numeric"></label>
+<label>Post-compra (USD)<input id="u" type="number" min="0" step="0.5" value="0" inputmode="decimal"></label>
+<label>% que lo compra<input id="up" type="number" min="0" max="100" step="1" value="0" inputmode="numeric"></label>
+</div>
+<p class="note" style="margin-top:12px">Ticket promedio = precio + bump × % que lo toma + post-compra × % que lo toma. Más o menos 3 de cada 10 compradores se llevan el post-compra.</p>
+</div>
+<div class="box verdict" id="calc" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="band lila" id="metricas">
+<div class="wrap">
+<h2>Las métricas, en criollo</h2>
+<p>Primero se mira siempre el <b>costo por compra (CPA)</b> y el <b>ROAS</b>. Si vendés y el costo está bien, no mirás nada más: seguís. Las otras sirven para encontrar el problema cuando no vendés, y para mejorar el próximo anuncio.</p>
+<div class="gloss" id="gl"></div>
+</div>
+</section>
+
+<section class="band" id="roto">
+<div class="wrap">
+<h2>Si no vende: encontrá dónde se rompe</h2>
+<p>El camino de una venta tiene pasos. Buscá el primer paso que está fuera de lo normal y arreglá solo ese. Mirá siempre 4 días, nunca un día solo.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Paso</th><th>Qué mirás</th><th>Normal</th><th>Revisá si</th></tr></thead>
+<tbody id="fun"></tbody>
+</table></div>
+<h3 style="margin-top:28px">Los 4 problemas más comunes</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Si ves esto</th><th>Qué pasa</th><th>Qué tocás</th></tr></thead>
+<tbody id="bot"></tbody>
+</table></div>
+<p class="note" style="margin-top:12px">El más común es el tercero: el anuncio promete una cosa y la página muestra otra. Arreglá el primer pantallazo (título, promesa y foto del producto) antes de sumar bonus o reseñas.</p>
+</div>
+</section>
+
+<section class="band lila" id="errores">
+<div class="wrap">
+<h2>Errores que cuestan plata</h2>
+<div class="bad" id="bad"></div>
+</div>
+</section>
+
+<section class="band" id="rutina">
+<div class="wrap grid2">
+<div>
+<h2>Tu rutina de cada día</h2>
+<p>Una vez por día, siempre a la misma hora. Diez minutos.</p>
+<ul class="check" id="rt"></ul>
+<button type="button" id="rr" class="seg" style="margin-top:12px;font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer">Desmarcar todo</button>
+</div>
+<div>
+<h2>Las 3 opciones frente a cada anuncio</h2>
+<div class="box s-no" style="margin-bottom:10px;border:0"><h3>Apagar</h3><p>Llegó a 8 dólares sin vender, o cada venta te cuesta más que tu break even.</p></div>
+<div class="box s-mid" style="margin-bottom:10px;border:0"><h3>Dejar que se optimice</h3><p>Vende, pero el costo por venta está entre la mitad del precio y tu break even. No lo tocás y le das tiempo.</p></div>
+<div class="box s-ok" style="border:0"><h3>Escalar</h3><p>3 días seguidos con venta, costo por venta de la mitad del precio o menos y ROAS de 2 o más.</p></div>
+<p class="note" style="margin-top:12px">Deciden los números, no el miedo ni la esperanza.</p>
+</div>
+</div>
+</section>
+
+<footer class="band lila">
+<div class="wrap foot">
+<p>Mentoría Mica Digital · Clase de testeo y métricas. Basado en la clase «Ser rentable y escalar» de Matías Bonardo (Escala MB) y en el criterio de testeo de Mica. Los anuncios de la tanda de arriba son un ejemplo.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const usd=n=>'USD '+(Math.round(n*100)/100).toLocaleString('es-AR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const pct=n=>(Math.round(n*10)/10).toLocaleString('es-AR')+' %';
+
+const cast=[
+{n:'Conjunto 1',a:'Anuncio A · video',g:8,s:'no',t:'Apagado: USD 8 sin venta'},
+{n:'Conjunto 2',a:'Anuncio B · video',g:6.2,s:'mid',t:'Vendió 1: sigue'},
+{n:'Conjunto 3',a:'Anuncio C · imagen',g:5.4,s:'no',t:'Apagado: CTR 0,6 %'},
+{n:'Conjunto 4',a:'Anuncio D · video',g:10,s:'ok',t:'Ganador: 3 días con venta'},
+{n:'Conjunto 5',a:'Anuncio E · imagen',g:8,s:'no',t:'Apagado: USD 8 sin venta'}];
+const max=10;
+$('cast').innerHTML=cast.map((c,i)=>`<div class="row"><div class="who">${c.n}<small>${c.a}</small></div><div class="meter" aria-hidden="true"><i data-w="${c.g/max*100}"></i><span class="cut"></span></div><div class="state s-${c.s}">${c.t}</div></div>`).join('');
+requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('#cast .meter i').forEach((el,i)=>{el.style.width=el.dataset.w+'%';const s=cast[i].s;el.style.background=s==='no'?'var(--no)':s==='ok'?'var(--ok)':'var(--violet)'})}));
+
+const gl=[
+['Importe gastado','La plata que ya gastó el anuncio. Es lo que te dice si ya podés decidir.','Antes de USD 5, no decidas'],
+['Impresiones','Cuántas veces apareció tu anuncio en pantalla.','Solo es un conteo'],
+['CPM','Lo que pagás para que tu anuncio aparezca 1.000 veces. En una cuenta nueva sale caro al principio y después baja.','Sano: USD 5 a 12'],
+['CTR de enlace','De cada 100 personas que ven el anuncio, cuántas hacen clic para ir a tu página. Dice si el anuncio frena el scroll. Mirá el «de enlace», no el «todos».','Sano: 1,5 % o más en video, 1 % en imagen'],
+['CPC','Lo que te cuesta cada clic hacia tu página.','Sano: hasta USD 0,40'],
+['Visitas a la página','Cuántos de los que hicieron clic llegaron de verdad a tu página. Si faltan muchos, la página carga lento.','Sano: 70 % de los clics o más'],
+['Pagos iniciados','Gente que apretó comprar y llegó al checkout. Uno puede ser suerte; dos ya es gente con ganas.','Sano: 10 % de las visitas'],
+['Compras','Las ventas. Lo único de lo que vivís. Confirmalas en Winnerfy.','Lo que importa'],
+['CPA o costo por compra','Gasto dividido compras: cuánto te costó cada venta. Es la métrica número uno.','Ideal: la mitad del precio o menos'],
+['ROAS','Lo que vendiste dividido lo que gastaste. ROAS 2 = por cada dólar volvieron 2.','Para escalar: 2 o más'],
+['Frecuencia','Cuántas veces vio tu anuncio la misma persona. Si sube mucho, el anuncio se cansó.','Sana: hasta 1,2 (1,3 se acepta)'],
+['Break even','Lo máximo que podés pagar por venta sin perder plata. Se calcula con tu precio menos comisiones.','Calculalo arriba']];
+$('gl').innerHTML=gl.map(g=>`<div class="box"><h3>${g[0]}</h3><p>${g[1]}</p><span class="ok">${g[2]}</span></div>`).join('');
+
+const fun=[
+['Ven tu anuncio','CPM','USD 5 a 12','Pasa de USD 15'],
+['Hacen clic','CTR de enlace','1,5 % a 3 % en video · 1 % en imagen','Baja de 1,5 % en video'],
+['Hacen clic','CPC','Hasta USD 0,40','Pasa de USD 0,50'],
+['Llegan a la página','Visitas ÷ clics','70 % o más','Menos del 70 %'],
+['Inician el pago','Pagos iniciados ÷ visitas','Alrededor del 10 %','Muy por debajo del 10 %'],
+['Te compran','Compras ÷ pagos iniciados','50 % es excelente','20-30 % por 3 o 4 días'],
+['Toda la página','Compras ÷ visitas','2 % o más','Menos del 2 % por 2 o 3 días']];
+$('fun').innerHTML=fun.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+const bot=[
+['CTR bajo (menos de 1,5 %)','El anuncio no llama la atención','El gancho: los primeros 3 segundos. Si en el segundo 1 no pasa nada, la persona se va'],
+['Muchos clics y pocas visitas (menos del 70 %)','La página carga lento','Imágenes livianas (WebP) y una página más liviana. Es lo más fácil de arreglar'],
+['Buen CTR y cero pagos iniciados','El anuncio y la página no dicen lo mismo','Que lo que promete el anuncio esté en el primer pantallazo de la página'],
+['Pagos iniciados que no se completan (30 % o menos)','El checkout no cierra','Hacé una compra vos para probar el pago; revisá el botón y el valor que se percibe']];
+$('bot').innerHTML=bot.map(r=>`<tr><td><b style="white-space:normal">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const bad=[
+['Decidir por un día','Un día malo no es una tendencia. Mirá siempre los últimos 4 días: si hoy es 26, del 22 al 26.'],
+['Apagar antes de tiempo','Con USD 2 gastados no sabés nada. Hasta los 5 no se toca.'],
+['Varios anuncios en un conjunto','Meta le da la plata a uno solo y no sabés cuál vendió. Uno por conjunto.'],
+['Subirle la plata al testeo','El testeo es para probar. Lo que gana se escala en otra campaña.'],
+['Apagar un anuncio que vende por el CTR','Si vende a buen costo, el CTR no importa. El CTR sirve para mejorar el próximo anuncio.'],
+['Tocar el anuncio que corre','Cambiarle el texto, el link o meterle otro anuncio al lado lo hace empezar de cero. Lo nuevo va en un conjunto nuevo.'],
+['Creerle solo a Meta','Meta a veces cuenta ventas que no existen. La venta real es la que cobraste en Winnerfy.'],
+['Asustarte con el CPM de una cuenta nueva','Al principio Meta cobra más caro. Se acomoda con los días; no juzgues el anuncio por eso.'],
+['Cambiar la página y la campaña a la vez','Si cambiás las dos cosas juntas no sabés cuál movió el número. Una por vez.'],
+['Quedarte con un solo ganador','Todo anuncio se cansa. Siempre tené anuncios nuevos probándose en el testeo.']];
+$('bad').innerHTML=bad.map(b=>`<div class="box"><b>${b[0]}</b><p style="margin:4px 0 0">${b[1]}</p></div>`).join('');
+
+const rt=['Abrí el Administrador de anuncios con los últimos 4 días.','Anotá las ventas reales de Winnerfy de esos días.','Apagá todo anuncio que llegó a USD 8 sin venta (10 si vendés afuera).','Lo que vendió: calculá su costo por venta contra tu break even.','Marcá los que ya llevan 3 días seguidos con venta: candidatos a escalar.','Si no vende nada en ningún lado: buscá el paso roto en la tabla.','Cargá anuncios nuevos para reemplazar a los que apagaste.'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('rutinaTesteo')||'{}')}catch(e){}
+$('rt').innerHTML=rt.map((r,i)=>`<li><input type="checkbox" id="r${i}" ${saved[i]?'checked':''}><label for="r${i}">${r}</label></li>`).join('');
+$('rt').addEventListener('change',e=>{saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem('rutinaTesteo',JSON.stringify(saved))}catch(x){}});
+$('rr').addEventListener('click',()=>{saved={};document.querySelectorAll('#rt input').forEach(c=>c.checked=false);try{localStorage.removeItem('rutinaTesteo')}catch(x){}});
+
+const wbox=['w1','w2','w3','w4'];
+const wmsg=()=>{const n=wbox.filter(id=>$(id).checked).length;$('wmsg').textContent=n===4?'Cumple todo: es ganador. Pasalo a escala.':n===0?'Tildá los que cumple tu anuncio.':`Cumple ${n} de 4. Todavía no es ganador: dejalo correr.`};
+wbox.forEach(id=>$(id).addEventListener('change',wmsg));
+
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+function calc(){
+const p=num('p'),c=Math.min(num('c'),99)/100;
+const tp=p+num('b')*num('bp')/100+num('u')*num('up')/100;
+const be=tp*(1-c),sc=tp/2,rbe=c<1?1/(1-c):0;
+$('calc').innerHTML=`<h3>Tu ticket promedio: ${usd(tp)}</h3>
+<div class="nums"><div><small>Break even (máximo por venta)</small><b>${usd(be)}</b></div><div><small>Para escalar, cada venta a</small><b>${usd(sc)} o menos</b></div><div><small>ROAS de break even</small><b>${rbe.toFixed(2).replace('.',',')}</b></div><div><small>ROAS para escalar</small><b>2 o más</b></div></div>
+<div class="zone" role="img" aria-label="Zonas del costo por compra"><div class="a" style="flex:0 0 ${be>0?Math.min(sc/be,1)*78:39}%">Escalar</div><div class="b" style="flex:1">Optimizar</div><div class="c">Apagar</div></div>
+<div class="zlab"><span>USD 0</span><span>${usd(sc)}</span><span>${usd(be)}</span></div>
+<p style="margin-top:14px">Si cada venta te cuesta <b>${usd(sc)} o menos</b>, ganás bien y podés escalar. Entre ${usd(sc)} y ${usd(be)}, ganás poco: dejalo optimizar. Si pasa de <b>${usd(be)}</b>, cada venta te hace perder plata: se apaga.</p>
+<p class="note">Si estás justo en el break even, la salida es subir el ticket con un order bump o un post-compra: el costo por venta es el mismo y te queda más.</p>`;
+if(document.activeElement!==$('t2'))$('t2').value=Math.round(tp*100)/100;
+judge();
+}
+['p','c','b','bp','u','up'].forEach(id=>$(id).addEventListener('input',calc));
+
+const st={mk:'ar',fm:'video'};
+['mk','fm'].forEach(g=>$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[g]=b.dataset.v;$(g).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));judge()}));
+['g','v','ctr','pi','d','t2'].forEach(id=>$(id).addEventListener('input',judge));
+
+function judge(){
+const g=num('g'),v=Math.floor(num('v')),ctr=num('ctr'),pi=Math.floor(num('pi')),d=Math.floor(num('d')),t=num('t2');
+const cut=st.mk==='ar'?8:10,early=cut-3,minctr=st.fm==='video'?1.5:1;
+const c=Math.min(num('c'),99)/100,be=t*(1-c),sc=t/2;
+let k,title,why=[];
+if(v===0){
+ if(g>=cut){k='no';title='Apagalo';why.push(`Gastó ${usd(g)} sin vender y el corte es ${usd(cut)}.`,'Pasalo a la lista de apagados y cargá un anuncio nuevo en su lugar.')}
+ else if(g<early){k='mid';title='Esperá, no lo toques';why.push(`Gastó ${usd(g)}. Con menos de ${usd(early)} todavía no hay información para decidir.`)}
+ else if(ctr<minctr){k='no';title='Podés apagarlo ya';why.push(`El CTR de enlace es ${pct(ctr)} y en ${st.fm==='video'?'video':'imagen'} el mínimo es ${pct(minctr)}: el anuncio no frena el scroll.`,`Si preferís esperar, el corte final es a los ${usd(cut)}.`)}
+ else if(pi>=2){k='mid';title='Esperá: hay gente con ganas';why.push(`${pi} pagos iniciados: hay intención de compra.`,`Dejalo llegar a ${usd(cut)}. Si no vende, se apaga.`)}
+ else{k='mid';title='Esperá hasta los '+cut;why.push(`Va ${usd(g)} sin venta. El clic está bien (${pct(ctr)}).`,`Si llega a ${usd(cut)} sin vender, se apaga.`)}
+}else{
+ const cpa=g/v,roas=t>0?v*t/g:0;
+ why.push(`Cada venta te costó ${usd(cpa)} y el ROAS es ${roas.toFixed(2).replace('.',',')}.`);
+ if(cpa>=be){k='no';title='Apagalo: pierde plata';why.push(`Tu break even es ${usd(be)}. Con cada venta perdés.`)}
+ else if(cpa<=sc&&d>=3){k='ok';title='¡Ganador! Candidato a escalar';why.push(`${d} días seguidos con venta y cada venta a la mitad del precio o menos.`,'Revisá que la frecuencia esté en 1,2 o menos y pasalo a la campaña de escala.')}
+ else if(cpa<=sc){k='ok';title='Va muy bien: dejalo correr';why.push(`Lleva ${d} ${d===1?'día':'días'} con venta. Le ${3-d===1?'falta 1 día':'faltan '+Math.max(3-d,1)+' días'} seguidos con venta para ser ganador.`,'No lo toques ni le subas la plata.')}
+ else{k='mid';title='Dejalo optimizar';why.push(`Gana poco: está entre ${usd(sc)} (para escalar) y ${usd(be)} (break even).`,'No lo toques. Si en los próximos días pasa el break even, se apaga.')}
+}
+const bg=k==='ok'?'var(--okbg)':k==='no'?'var(--nobg)':'var(--midbg)',fg=k==='ok'?'var(--ok)':k==='no'?'var(--no)':'var(--mid)';
+$('out').style.background=bg;
+$('out').innerHTML=`<span class="pill" style="background:var(--card);color:${fg}">${k==='ok'?'Verde':k==='no'?'Rojo':'Amarillo'}</span><div class="v" style="color:${fg}">${title}</div><ul>${why.map(w=>`<li>${w}</li>`).join('')}</ul>
+<div class="nums"><div><small>Corte sin venta</small><b>${usd(cut)}</b></div><div><small>Break even</small><b>${usd(be)}</b></div><div><small>Para escalar</small><b>${usd(sc)}</b></div></div>`;
+}
+calc();
+}
+</script>
+</body>
+</html>
