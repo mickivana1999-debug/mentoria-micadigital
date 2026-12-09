@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -12,14 +12,14 @@
 :root{
   --bg:#F8F6FC; --surface:#FFFFFF; --ink:#26222E; --muted:#6E6780; --line:#E9E4F2;
   --lila:#6A55A6; --lila-ink:#57438F; --on-lila:#FFFFFF; --soft:#EFEAF9; --pastel:#C9BBEB; --ok:#3E7F62;
+  --nuevo:#B4405A; --nuevo-bg:#FCE8EE;
   --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --r:16px;
+  --shadow:0 1px 2px rgba(38,34,46,.04), 0 8px 24px -12px rgba(38,34,46,.12);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#16131C; --surface:#201C28; --ink:#F2EFF7; --muted:#B4ADC4; --line:#332D3F;
-  --lila:#C6B6EE; --lila-ink:#D8CCF5; --on-lila:#1B1624; --soft:#2A2435; --pastel:#8E7CC4; --ok:#7CC6A2; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#16131C; --surface:#201C28; --ink:#F2EFF7; --muted:#B4ADC4; --line:#332D3F;
-  --lila:#C6B6EE; --lila-ink:#D8CCF5; --on-lila:#1B1624; --soft:#2A2435; --pastel:#8E7CC4; --ok:#7CC6A2; color-scheme:dark}
+  --lila:#C6B6EE; --lila-ink:#D8CCF5; --on-lila:#1B1624; --soft:#2A2435; --pastel:#8E7CC4; --ok:#7CC6A2;
+  --nuevo:#F3A3B8; --nuevo-bg:#3A2230; --shadow:none; color-scheme:dark}}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--lila-ink)}
 :focus-visible{outline:2px solid var(--lila);outline-offset:2px;border-radius:8px}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:16px}
-h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:0}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
 /* Botones */
@@ -38,6 +38,7 @@ h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height
 .btn.ghost{background:transparent;color:var(--lila-ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.ghost:hover{background:var(--soft);filter:none}
 .btn.done{background:var(--soft);color:var(--ok)}
+.btn.sm{padding:9px 16px;font-size:14px}
 
 /* Entrada con clave */
 .gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:var(--bg)}
@@ -51,62 +52,97 @@ h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height
 /* Cabecera */
 .top{background:var(--surface);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:16px}
-.brand{margin-right:auto;display:flex;align-items:baseline;gap:10px}
+.brand{margin-right:auto;display:flex;align-items:baseline;gap:10px;background:none;border:0;padding:0}
 .brand b{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.01em}
 .brand small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .prog{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bar{width:150px;max-width:38vw;height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--pastel);border-radius:9px;transition:width .5s}
+.bar i{display:block;height:100%;width:0;background:var(--lila);border-radius:9px;transition:width .5s}
 .tabs-band{background:var(--surface);border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tab{border:0;background:none;padding:13px 14px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--lila)}
 
-/* Clases */
-main{padding-block:32px 64px}
-.hello{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+/* Aviso */
+.aviso{margin-top:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--pastel);box-shadow:var(--shadow);position:relative}
+.aviso .pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--nuevo-bg);color:var(--nuevo);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.aviso .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--nuevo);animation:late 1.6s infinite}
+@keyframes late{50%{opacity:.25}}
+.aviso-txt{flex:1;min-width:240px}
+.aviso-txt b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25}
+.aviso-txt span{display:block;color:var(--muted);font-size:14.5px;margin-top:4px;max-width:70ch}
+.aviso-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:18px;line-height:1}
+.aviso-x:hover{background:var(--soft);color:var(--ink)}
+.aviso .actions{padding-right:24px}
+
+main{padding-block:28px 64px}
+
+/* Inicio: bienvenida + seguir */
+.hello{margin-bottom:22px}
 .hello h1{font-size:clamp(28px,4vw,38px)}
 .hello h1 em{font-style:italic;color:var(--lila-ink)}
 .hello p{margin:6px 0 0;color:var(--muted)}
-.clases{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.seguir{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:36px}
+.seguir .mini{flex:none;width:112px;aspect-ratio:16/10;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:30px}
+.seguir-txt{flex:1;min-width:200px}
+.seguir-txt b{display:block;font-weight:600;font-size:16px;line-height:1.35;margin-top:2px}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-t h2{font-size:24px}
+.sec-t span{color:var(--muted);font-size:14px}
+
+/* Tarjetas de módulo */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.modcard{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;box-shadow:var(--shadow);transition:transform .15s, border-color .15s}
+.modcard:hover{transform:translateY(-2px);border-color:var(--pastel)}
+.cover{position:relative;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:14px 16px;color:#fff;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
+.cover .num{font-family:var(--serif);font-size:44px;line-height:1;position:relative;z-index:1}
+.cover .lbl{position:absolute;left:16px;top:14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.9;z-index:1}
+.badge{position:absolute;right:12px;top:12px;z-index:2;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--nuevo)}
+.badge.pronto{color:#6E6780}
+.badge.listo{color:#3E7F62}
+.modbody{display:flex;flex-direction:column;gap:6px;padding:16px 16px 18px;flex:1}
+.modbody h3{font-size:19px}
+.modbody p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+.modmeta{font-size:12.5px;color:var(--muted);margin-top:6px}
+.mprog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mprog .bar{flex:1;width:auto;max-width:none}
+
+/* Vista de módulo */
+.crumb{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;color:var(--muted);font-size:14px;font-weight:500;margin-bottom:10px}
+.crumb:hover{color:var(--ink)}
+.curso{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:start}
+.lista{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:sticky;top:16px;box-shadow:var(--shadow)}
+.lista-h{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.lista-h h2{font-size:20px}
+.lista ul{list-style:none;margin:0;padding:8px;max-height:calc(100vh - 220px);overflow:auto}
+.cl{width:100%;display:flex;align-items:flex-start;gap:12px;padding:10px 10px;border:0;background:none;border-radius:10px;text-align:left;font-size:14px;line-height:1.4;color:var(--ink)}
+.cl:hover{background:var(--soft)}
+.cl[aria-current="true"]{background:var(--soft);font-weight:600}
+.cl .chk{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.5px solid var(--pastel);display:grid;place-items:center;font-size:11px;color:var(--on-lila)}
+.cl.vista .chk{background:var(--lila);border-color:var(--lila)}
+.cl .ct{flex:1;min-width:0}
+.cl .tag{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.cl.pronto{color:var(--muted)}
 .player{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--soft);border:1px solid var(--line)}
 .player iframe{width:100%;height:100%;border:0;display:block}
 .player video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
 .soon{height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
 .soon b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;color:var(--ink);margin-bottom:4px}
 .meta{padding:22px 2px 0}
-.meta h2{font-size:clamp(24px,3vw,30px);margin:6px 0 10px}
-.meta .desc{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.meta h1{font-size:clamp(24px,3vw,30px);margin:6px 0 10px}
+.meta .desc{color:var(--muted);margin:0 0 20px;max-width:65ch}
 .dl{margin:0 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.dl h3{margin:0 0 8px;font-size:14px;font-weight:600}
+.dl h3{margin:0 0 8px;font-family:var(--sans);font-size:14px;font-weight:600}
 .dl a{display:block;font-size:15px;padding:4px 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
-
-/* Temario */
-.temario{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:sticky;top:16px}
-.temario-h{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
-.mod{border-bottom:1px solid var(--line)}
-.mod:last-child{border-bottom:0}
-.mod-h{width:100%;display:flex;align-items:center;gap:12px;padding:14px 18px;border:0;background:none;text-align:left}
-.mod-h:hover{background:var(--soft)}
-.mod-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--lila-ink);font-size:13px;font-weight:600}
-.mod.full .mod-n{background:var(--pastel);color:var(--on-lila)}
-.mod-t{flex:1;min-width:0;font-size:14px;font-weight:500;line-height:1.35}
-.mod-s{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.mod ul{list-style:none;margin:0;padding:0 10px 10px}
-.cl{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 48px;border:0;background:none;border-radius:10px;text-align:left;font-size:14px;color:var(--muted);position:relative}
-.cl:hover{background:var(--soft);color:var(--ink)}
-.cl[aria-current="true"]{background:var(--soft);color:var(--ink);font-weight:500}
-.cl::before{content:"";position:absolute;left:24px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--pastel)}
-.cl.vista::before{background:var(--pastel)}
-.cl .tag{margin-left:auto;flex:none;white-space:nowrap;font-size:11px;color:var(--muted)}
 
 /* Recursos y ayuda */
 .sec-h{max-width:620px;margin-bottom:28px}
 .sec-h h1{font-size:clamp(28px,4vw,36px);margin:6px 0 8px}
 .sec-h p{margin:0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;gap:6px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:inherit;transition:border-color .15s}
+.card{display:flex;flex-direction:column;gap:6px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:inherit;transition:border-color .15s;box-shadow:var(--shadow)}
 .card:hover{border-color:var(--pastel)}
 .card .eyebrow{font-size:11px}
 .card b{font-weight:600}
@@ -128,13 +164,16 @@ main{padding-block:32px 64px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:30}
 
 @media (max-width:900px){
-  .clases{grid-template-columns:1fr}
-  .temario{position:static}
+  .curso{grid-template-columns:1fr}
+  .lista{position:static;order:2}
+  .lista ul{max-height:none}
 }
 @media (max-width:520px){
-  main{padding-block:22px 48px}
+  main{padding-block:20px 48px}
   .bar{width:90px}
   .actions .btn{flex:1}
+  .seguir .mini{width:84px;font-size:24px}
+  .seguir .btn{width:100%}
 }
 </style>
 </head>
@@ -152,7 +191,7 @@ main{padding-block:32px 64px}
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><b id="marca"></b><small>Mentoría</small></div>
+    <button class="brand" type="button" id="home"><b id="marca"></b><small>Mentoría</small></button>
     <div class="prog" aria-live="polite">
       <div class="bar" aria-hidden="true"><i id="prog-bar"></i></div>
       <span id="prog-txt"></span>
@@ -161,40 +200,53 @@ main{padding-block:32px 64px}
 </header>
 <nav class="tabs-band" aria-label="Secciones">
   <div class="wrap tabs" role="tablist">
-    <button class="tab" role="tab" data-view="clases" aria-selected="true">Clases</button>
+    <button class="tab" role="tab" data-view="clases" aria-selected="true">Aula</button>
     <button class="tab" role="tab" data-view="recursos" aria-selected="false">Recursos</button>
     <button class="tab" role="tab" data-view="bonos" aria-selected="false">Bonos</button>
     <button class="tab" role="tab" data-view="ayuda" aria-selected="false">Ayuda</button>
   </div>
 </nav>
 
+<div class="wrap" id="avisos"></div>
+
 <main class="wrap">
   <section class="view" id="v-clases">
-    <div class="hello">
-      <div>
+    <div id="inicio">
+      <div class="hello">
         <h1 id="hello-t"></h1>
         <p>Cada módulo termina con algo hecho. Avanzá a tu ritmo.</p>
       </div>
-      <button class="btn ghost" id="resume" type="button">Seguir donde quedé</button>
+      <div class="seguir" id="seguir"></div>
+      <div class="sec-t"><h2>Tus módulos</h2><span id="mods-n"></span></div>
+      <div class="mods" id="mods"></div>
     </div>
-    <div class="clases">
-      <div>
-        <div class="player" id="player"></div>
-        <div class="meta">
-          <div class="eyebrow" id="l-eyebrow"></div>
-          <h2 id="l-title"></h2>
-          <p class="desc" id="l-desc"></p>
-          <div class="dl" id="l-dl" hidden><h3>Material de esta clase</h3><div id="l-dl-list"></div></div>
-          <div class="actions">
-            <button class="btn" id="mark" type="button">Marcar como vista</button>
-            <button class="btn ghost" id="next" type="button">Siguiente clase →</button>
+
+    <div id="modulo" hidden>
+      <button class="crumb" type="button" id="volver">← Todos los módulos</button>
+      <div class="curso">
+        <aside class="lista" aria-label="Clases del módulo">
+          <div class="lista-h">
+            <div class="eyebrow" id="lm-eyebrow"></div>
+            <h2 id="lm-title"></h2>
+            <div class="mprog"><div class="bar" aria-hidden="true"><i id="lm-bar"></i></div><span id="lm-txt"></span></div>
+          </div>
+          <ul id="lm-list"></ul>
+        </aside>
+        <div>
+          <div class="player" id="player"></div>
+          <div class="meta">
+            <div class="eyebrow" id="l-eyebrow"></div>
+            <h1 id="l-title"></h1>
+            <p class="desc" id="l-desc"></p>
+            <div class="dl" id="l-dl" hidden><h3>Material de esta clase</h3><div id="l-dl-list"></div></div>
+            <div class="actions">
+              <button class="btn ghost" id="prev" type="button">← Anterior</button>
+              <button class="btn" id="mark" type="button">Marcar como vista</button>
+              <button class="btn ghost" id="next" type="button">Siguiente →</button>
+            </div>
           </div>
         </div>
       </div>
-      <aside class="temario" aria-label="Temario">
-        <div class="temario-h">Temario</div>
-        <div id="temario"></div>
-      </aside>
     </div>
   </section>
 
@@ -232,6 +284,9 @@ main{padding-block:32px 64px}
    CONFIGURACIÓN · lo único que hay que tocar
    - video: link de Loom (o YouTube / Vimeo / Drive). Vacío = «se está grabando».
    - material: [{t:'Nombre', link:'https://...'}] descargables de la clase.
+   - módulo: d = una línea de qué trae · nuevo:true = cartel «Nuevo» en la tarjeta.
+   - AVISOS: el cartel de arriba. Cada uno con su id; si la alumna lo cierra no le vuelve a aparecer.
+     Para un aviso nuevo, agregalo PRIMERO en la lista con otro id.
    ========================================================= */
 var CONFIG = {
   MARCA: 'Mica Digital',
@@ -241,18 +296,24 @@ var CONFIG = {
   CHECKOUT_1A1: 'https://landingmetodo7dias.winnerfy.app/checkout/mentoria-personalizada-1-1'   // vacío = no se muestra el bloque 1:1
 };
 
+var AVISOS = [
+  {id:'aviso-impultienda', etiqueta:'Módulo nuevo', t:'Sumamos Impultienda, otra plataforma para tu tienda',
+   d:'Yo también la empecé a usar, así que te la voy a mostrar paso a paso. Podés seguir con Winnerfy o pasarte a Impultienda: elegí la que más te guste usar. Las dos te sirven para vender.',
+   ir:'imp-que-es', boton:'Ir a la clase nueva'}
+];
+
 var MODULOS = [
-  {t:'Bienvenida y mentalidad', clases:[
+  {t:'Bienvenida y mentalidad', d:'Tus metas, tu rutina y cómo aprovechar la mentoría.', clases:[
     {t:'Propósito y metas para emprender', d:'La bienvenida a la mentoría, cómo verla y aprovecharla, y tus metas: a dónde vas, para cuándo y por qué. Tené a mano el PDF de metas.', id:'m1c1', video:'https://www.loom.com/share/0c9cd88a430a4bf79166a872ab8bb67f', min:17, material:[{t:'Tus metas y tu plan de acción (PDF)', link:'recursos/metas.pdf'}]},
     {t:'Rutina, hábitos y tiempo efectivo para vender', d:'Tu rutina y tus hábitos, desde dónde hacer este negocio y el paso a paso completo de lo que vas a construir.', id:'m1c2', video:'https://www.loom.com/share/0c54a34208304686a1139671081f5107', min:10, material:[{t:'Tu rutina y tus hábitos (PDF)', link:'recursos/rutina.pdf'}]}
   ]},
-  {t:'Buscar el producto ganador y modelarlo', clases:[
+  {t:'Buscar el producto ganador y modelarlo', d:'Qué es un producto digital y cómo encontrar ofertas que ya se están vendiendo.', clases:[
     {t:'De cero a tu primer producto digital', d:'Qué es un infoproducto y las tres piezas del negocio: la oferta, el tráfico y la conversión.', id:'m2-cero', video:'https://www.loom.com/share/008df2bb99224a2ca0c134a788f465b3', min:21, material:[{t:'Clase interactiva: de cero a tu primera oferta', link:'recursos/clase-de-cero.html'}]},
     {t:'Cómo usar las IA en tu negocio digital', d:'ChatGPT y Claude: para qué sirve cada una y cómo usarlas en tu negocio.', id:'m2-ia', video:'https://www.loom.com/share/95f10472a6c549b9a304a33966825599', min:12, material:[{t:'Clase interactiva: ChatGPT y Claude', link:'recursos/clase-ia.html'}]},
     {t:'Cómo encontrar ofertas ganadoras en Meta Ads', d:'Paso a paso para buscar en la Biblioteca de Anuncios las ofertas que ya se están vendiendo.', id:'m2-oferta', video:'https://www.loom.com/share/9d1274f4228447d7a902be2eb65d2131', min:18, material:[{t:'Clase interactiva: criterios para elegir una oferta ganadora', link:'recursos/clase-oferta-ganadora.html'}, {t:'Guía: tu producto ganador, con las palabras clave (PDF)', link:'recursos/producto-ganador.pdf'}]},
     {t:'Dónde vender y a qué precio', d:'Por qué validar primero en Argentina, cuándo y cómo salir afuera (Whop, LLC y Stripe) y qué precio ponerle para validar.', id:'m2c3', video:'https://www.loom.com/share/efbd975148944f7ab0f1cd6c7c83950f', min:8, material:[{t:'Guía: tu producto ganador · dónde lanzarlo (PDF)', link:'recursos/producto-ganador.pdf'}]}
   ]},
-  {t:'Creá tu producto', clases:[
+  {t:'Creá tu producto', d:'De la referencia que ya vende a tu propio producto, tu oferta y tu landing.', clases:[
     {id:'prod-captura', t:'Cómo capturar una página completa', d:'Cómo sacar la captura entera de una landing con una extensión de Chrome, para analizarla y modelarla.', video:'https://www.loom.com/share/1e831053523444789a66c52296298532', min:2},
     {id:'prod-a2', t:'Cómo modelar una oferta ganadora: libros sensoriales', d:'Con un producto real armamos juntas la oferta para vender libros sensoriales: de la referencia que ya vende a tu propia oferta, sin copiar.', video:'https://www.loom.com/share/1a6545493feb4a269c5a7aa0d7c11fbd', min:17, material:[{t:'Guía: la landing que vende (PDF)', link:'recursos/landing.pdf'}]},
     {id:'prod-ebook', t:'Cómo crear ebooks para validar una oferta', d:'Cómo armar rápido el ebook de tu oferta para salir a validar, sin perder semanas en crearlo perfecto.', video:'https://www.loom.com/share/723f81e1209f4494ac85663d5b9491c4', min:15},
@@ -260,14 +321,23 @@ var MODULOS = [
     {id:'prod-pagina-ganadora', t:'Página ganadora y estructura de oferta', d:'Cómo es una página que vende y cómo se arma la estructura de tu oferta.', video:'https://www.loom.com/share/db56900b32c0494584146c5d93bc57fb', min:11, material:[{t:'Guía: la landing que vende (PDF)', link:'recursos/landing.pdf'}]},
     {id:'prod-b', t:'Estructura de una landing que vende', d:'Recorremos juntas la guía: las 5 preguntas de tu oferta, el primer pantallazo, los 11 bloques en orden y lo que reviso siempre. Tené el PDF abierto.', video:'https://www.loom.com/share/3f75a9ef2f9546b480485948dff09177', min:9, material:[{t:'Guía: la landing que vende (PDF)', link:'recursos/landing.pdf'}, {t:'Ejemplos de landings que convierten (Drive)', link:'https://drive.google.com/drive/folders/1ZILQ_ZpvnapzG1dyDbQ1s4iMu30ZHJoS?usp=drive_link'}]}
   ]},
-  {t:'Tu tienda en Winnerfy', clases:[
+  {t:'Tu tienda en Winnerfy', d:'Tu tienda, el cobro, el dominio y los carritos abandonados.', clases:[
     {id:'w-gmail', t:'Crear tu cuenta de Gmail y Drive', d:'El mail del negocio y el Drive donde vas a guardar tu producto y armar el link de entrega.', video:'https://www.loom.com/share/5c26eec6b5bb457dad5716e30379b462', min:5, material:[{t:'Clase interactiva: Instagram y Facebook', link:'recursos/clase-instagram-facebook.html'}]},
     {t:'Cómo crear tu tienda en Winnerfy', d:'Tu cuenta, tu producto con su precio, Mercado Pago en modo negocio, el checkout, el píxel y cómo cobrar afuera. Tené el checklist abierto al lado.', id:'m3c1', video:'https://www.loom.com/share/e21dc3003bec4368982223536025ab11', min:13, material:[{t:'Checklist: tu tienda en Winnerfy (PDF)', link:'recursos/winnerfy.pdf'}, {t:'Clase interactiva: de la oferta a la tienda (prompts + molde HTML)', link:'recursos/clase-oferta-a-tienda.html'}]},
     {id:'w-dominio', t:'Cómo comprar un dominio para tu tienda', d:'Qué dominio elegir y cómo comprarlo para que tu tienda tenga nombre propio.', video:'https://www.loom.com/share/e8d8c212cd754556b16e0c8d5d5ac531', min:4},
     {id:'w-dominio-conectar', t:'Cómo comprar y conectar tu dominio', d:'Conectar el dominio a tu tienda paso a paso para que quede funcionando.', video:'https://www.loom.com/share/a7d2b6dc6cfe4e8daf829e2022bcbd3b', min:5},
     {id:'w-carritos', t:'Carritos abandonados y recuperación por email', d:'Cómo recuperar las ventas de quienes llegaron al checkout y no terminaron de pagar.', video:'https://www.loom.com/share/42ea9f5f9d9249e3831a402af716b529', min:3}
   ]},
-  {t:'Facebook e Instagram', clases:[
+  {t:'Tu tienda en Impultienda', nuevo:true, d:'La otra plataforma para armar tu tienda. Usá la que más te guste: las dos te sirven para vender.', clases:[
+    {id:'imp-que-es', t:'Qué es Impultienda y cuál elegir', d:'Qué es Impultienda, en qué se diferencia de Winnerfy y cómo elegir la plataforma que más te guste usar.', video:''},
+    {id:'imp-tienda', t:'Cómo crear tu tienda en Impultienda', d:'Tu cuenta, tu tienda y tu primer producto con su precio.', video:''},
+    {id:'imp-cobros', t:'Cómo conectar tus cobros', d:'Conectar el medio de pago para empezar a cobrar.', video:''},
+    {id:'imp-entrega', t:'Cómo cargar tu producto y la entrega', d:'Subir el archivo o el link que recibe tu clienta apenas compra.', video:''},
+    {id:'imp-landing', t:'Tu landing en Impultienda', d:'Cómo poner tu página de venta en la tienda.', video:''},
+    {id:'imp-dominio-pixel', t:'Dominio propio y píxel de Meta', d:'Conectar tu dominio y el píxel para medir las ventas de tus anuncios.', video:''},
+    {id:'imp-bump', t:'Order bump y oferta después de la compra', d:'Cómo sumar ofertas extra para que cada venta te deje más.', video:''}
+  ]},
+  {t:'Facebook e Instagram', d:'Tus cuentas, el portfolio comercial, la cuenta publicitaria y el píxel.', clases:[
     {id:'ig-pagina', t:'Crear tu página de Instagram', d:'La cuenta de Instagram de tu negocio, paso a paso.', video:'https://www.loom.com/share/2a94270a8f124058a7d8a5230cfc355c', min:1, material:[{t:'Clase interactiva: Instagram y Facebook', link:'recursos/clase-instagram-facebook.html'}]},
     {id:'ig-cel-cuenta', t:'Desde el celu: crear tu cuenta de Instagram', d:'Grabación de pantalla del celular: cómo crear la cuenta nueva de Instagram del negocio, paso a paso.', video:'recursos/video-ig-crear-cuenta.mp4', min:2, material:[{t:'Clase interactiva: Instagram y Facebook', link:'recursos/clase-instagram-facebook.html'}]},
     {id:'ig-perfil', t:'Cómo armar el perfil y las publicaciones de Instagram', d:'Foto, nombre, descripción y las primeras publicaciones para que tu cuenta se vea confiable.', video:'https://www.loom.com/share/27fab2e6261c41d29f0544e2af6b8ca3', min:6, material:[{t:'Clase interactiva: Instagram y Facebook', link:'recursos/clase-instagram-facebook.html'}]},
@@ -282,7 +352,7 @@ var MODULOS = [
     {id:'fb-config', t:'Cómo crear el píxel de Facebook', d:'El píxel mide las ventas de tu tienda para que Meta encuentre más compradoras.', video:'https://www.loom.com/share/fe2c2311da4b406ea1cade424c13c430', min:5},
     {id:'fb-verificar-dominio', t:'Cómo verificar tu dominio en Meta y Winnerfy', d:'Cómo verificar el dominio de tu tienda en Meta y dejarlo conectado en Winnerfy, paso a paso.', video:'https://www.loom.com/share/95e373dcd9184da88e41649a1a4fc447', min:10}
   ]},
-  {t:'Cómo crear anuncios', clases:[
+  {t:'Cómo crear anuncios', d:'Creativos, formatos, ángulos, guiones con IA y edición en CapCut.', clases:[
     {id:'an-intro', t:'Introducción a creativos y anuncios digitales', d:'Qué es un creativo, qué es un anuncio y cómo trabajan juntos para que tu oferta venda.', video:'https://www.loom.com/share/ccf1d2e5038747beb2fc16466a22b328', min:4, material:[{t:'Clase interactiva: el laboratorio de creativos', link:'recursos/clase-creativos.html'}]},
     {id:'an-ganadores', t:'Cómo crear creativos ganadores para anuncios', d:'Formatos, enfoques y guiones para armar creativos que frenan el scroll y llevan al clic. Tené abierta la clase interactiva.', video:'https://www.loom.com/share/8d0788e63e4a451b96431b67e7adf75e', min:8, material:[{t:'Clase interactiva: el laboratorio de creativos', link:'recursos/clase-creativos.html'}]},
     {id:'an-formatos', t:'Formatos de anuncios y ángulos de venta', d:'Los formatos de anuncio que podés usar y los ángulos de venta para combinarlos según a quién le hablás. Tené abierta la clase interactiva.', video:'https://www.loom.com/share/f05fa4c04c4640cbb56a963d59a33fcf', min:11, material:[{t:'Clase interactiva: el laboratorio de creativos', link:'recursos/clase-creativos.html'}]},
@@ -295,21 +365,21 @@ var MODULOS = [
     {id:'an-capcut', t:'Cómo crear creativos en CapCut paso a paso', d:'Cómo editar tus creativos en CapCut: armar el video con tus clips y tu voz en off, sumar textos y dejarlo listo para subir a tus anuncios.', video:'https://www.loom.com/share/198e38daef794b3ea35cf0573c34c05a', min:21},
     {id:'an-capcut-logo-musica', t:'Cómo agregar logo y música en CapCut', d:'Cómo sumarle tu logo y la música de fondo a tus creativos en CapCut para dejarlos terminados.', video:'https://www.loom.com/share/1f6d7be55dd64e27aa5df48ea81fa20d', min:25}
   ]},
-  {t:'Campañas de testeo', clases:[
+  {t:'Campañas de testeo', d:'Cómo testear sin perder plata, armar tu campaña de ventas y leer tus métricas.', clases:[
     {id:'test-meta', t:'Cómo testear campañas en Meta sin perder dinero', d:'Cómo armar tu campaña de testeo paso a paso, cuándo apagar un anuncio y cómo reconocer al ganador. Tené abierta la clase interactiva.', video:'https://www.loom.com/share/2b17bd1756164ff9aac2c7a7322455cf', min:25, material:[{t:'Clase interactiva: testeo y métricas', link:'recursos/clase-testeo.html'}]},
     {id:'test-trafico', t:'Cómo crear tu primera campaña de tráfico en Facebook', d:'Cómo armar tu primera campaña de tráfico en el Administrador de anuncios, paso a paso, para empezar a llevar gente a tu página.', video:'https://www.loom.com/share/95f8dabc02dd44f8917c18afdf66ad97', min:19},
     {id:'test-ventas-conjuntos', t:'Campaña de ventas: estructura de conjuntos', d:'Cómo armar tu campaña de ventas y repartir los conjuntos de anuncios, paso a paso. Tené abierta la clase interactiva.', video:'https://www.loom.com/share/dcba732ac8664d21818cf05c5f2a222c', min:15, material:[{t:'Clase interactiva: testeo y métricas', link:'recursos/clase-testeo.html'}]},
     {id:'test-metricas-1', t:'Cómo personalizar métricas en campañas de ventas (parte 1)', d:'Cómo armar las columnas del Administrador de anuncios para ver de un vistazo las métricas que importan en tu campaña de ventas. Tené abierta la clase interactiva.', video:'https://www.loom.com/share/495945e6f2414e4788c4459c8efb3c5a', min:21, material:[{t:'Clase interactiva: testeo y métricas', link:'recursos/clase-testeo.html'}]},
     {id:'test-metricas-2', t:'Cómo personalizar métricas en campañas de ventas (parte 2)', d:'Seguimos con las columnas: cómo crear tus propias métricas personalizadas en Meta para leer tu campaña de ventas sin hacer cuentas a mano. Tené abierta la clase interactiva.', video:'https://www.loom.com/share/e700ee6283804a76ac5ce6747ddf4253', min:15, material:[{t:'Clase interactiva: testeo y métricas', link:'recursos/clase-testeo.html'}]}
   ]},
-  {t:'Campañas de escala', clases:[
+  {t:'Campañas de escala', d:'Qué mirar para escalar lo que ya vende.', clases:[
     {id:'escala-metricas', t:'Métricas para escalar anuncios en Meta', d:'Qué métricas mirar para saber si un anuncio está listo para escalar y cómo leerlas antes de subir el presupuesto. Tené abierta la clase interactiva.', video:'https://www.loom.com/share/a1333d917c7a499c9e5ee075adab7cdd', min:23, material:[{t:'Clase interactiva: testeo y métricas', link:'recursos/clase-testeo.html'}]},
     {t:'Escalar lo que funciona', d:'Qué hacer cuando un anuncio vende, para vender más.', video:''}
   ]},
-  {t:'Métricas', clases:[
+  {t:'Métricas', d:'Qué números mirar y qué decidir con cada uno.', clases:[
     {t:'Leer tus métricas', d:'Qué números mirar y qué decisión tomar con cada uno.', video:''}
   ]},
-  {t:'Cómo usar la IA', clases:[
+  {t:'Cómo usar la IA', d:'ChatGPT y Claude en el día a día de tu negocio.', clases:[
     {id:'ia-uso', t:'Cómo usar ChatGPT y Claude', d:'Cómo trabajar con ChatGPT y Claude en el día a día de tu negocio, paso a paso.', video:'https://www.loom.com/share/383766c501654240a91bebc5145141f5', min:6, material:[{t:'Clase interactiva: ChatGPT y Claude', link:'recursos/clase-ia.html'}]}
   ]}
 ];
@@ -326,9 +396,9 @@ var RECURSOS = [
   {tipo:'Interactiva · Instagram y Facebook', t:'Instagram y Facebook para tu negocio', d:'Gmail y Drive del negocio, tu perfil de Instagram, las 3 publicaciones para atraer tráfico orgánico y checklist.', link:'recursos/clase-instagram-facebook.html'},
   {tipo:'Drive · Creá tu producto', t:'Ejemplos de landings que convierten', d:'Landings completas en PDF de productos que se venden, para mirar la estructura y modelar la tuya.', link:'https://drive.google.com/drive/folders/1ZILQ_ZpvnapzG1dyDbQ1s4iMu30ZHJoS?usp=drive_link'},
   {tipo:'Interactiva · Instagram y Facebook', t:'ManyChat gratis: palabra clave por DM', d:'Cómo hacer que quien comenta una palabra reciba tu regalo por mensaje privado, con generador de mensajes y checklist.', link:'recursos/clase-manychat.html'},
-  {tipo:'PDF · Módulo 4', t:'Tu tienda en Winnerfy', d:'Checklist de cuenta, producto, Mercado Pago, checkout y píxel, con los precios para validar.', link:'recursos/winnerfy.pdf'},
-  {tipo:'Interactiva · Módulo 4', t:'De la oferta a la tienda', d:'Analizá la oferta elegida, armá producto, bonos y marca con ChatGPT, adaptá el molde HTML de la landing, sus imágenes y publicala en Winnerfy.', link:'recursos/clase-oferta-a-tienda.html'},
-  {tipo:'Interactiva · Módulo 6', t:'El laboratorio de creativos', d:'Los 20 formatos, 10 enfoques de venta, niveles de consciencia, estructuras de guion, herramientas de IA, prompt maestro, constructor de brief y checklist.', link:'recursos/clase-creativos.html'},
+  {tipo:'PDF · Tu tienda en Winnerfy', t:'Tu tienda en Winnerfy', d:'Checklist de cuenta, producto, Mercado Pago, checkout y píxel, con los precios para validar.', link:'recursos/winnerfy.pdf'},
+  {tipo:'Interactiva · Tu tienda en Winnerfy', t:'De la oferta a la tienda', d:'Analizá la oferta elegida, armá producto, bonos y marca con ChatGPT, adaptá el molde HTML de la landing, sus imágenes y publicala en Winnerfy.', link:'recursos/clase-oferta-a-tienda.html'},
+  {tipo:'Interactiva · Cómo crear anuncios', t:'El laboratorio de creativos', d:'Los 20 formatos, 10 enfoques de venta, niveles de consciencia, estructuras de guion, herramientas de IA, prompt maestro, constructor de brief y checklist.', link:'recursos/clase-creativos.html'},
   {tipo:'Interactiva · Campañas de testeo', t:'Testeo y métricas', d:'La estructura de testeo, la regla de los 8 dólares, el semáforo para cada anuncio, la calculadora de break even, cuándo un anuncio es ganador y tu rutina diaria.', link:'recursos/clase-testeo.html'}
 ];
 
@@ -341,14 +411,24 @@ var BONOS = [
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var KEY = 'mentoria-mica-v1';
+  var PORTADAS = [
+    ['#8E7CC4','#5B4795'], ['#E39BB3','#B0587A'], ['#F0B48A','#C7744A'], ['#7FC4AE','#3E8A74'],
+    ['#8DB4E2','#4A74AE'], ['#B9A3E3','#7A5FB8'], ['#E8A0A0','#B25E6A'], ['#9CCB8F','#5A8F4C']
+  ];
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
 
-  var state = load(); state.vistas = state.vistas || {};
+  var state = load(); state.vistas = state.vistas || {}; state.avisos = state.avisos || {};
   var todas = [];
   MODULOS.forEach(function(m, mi){ m.n = mi + 1; m.clases.forEach(function(c, ci){ c.id = c.id || ('m' + m.n + 'c' + (ci + 1)); c.n = m.n + '.' + (ci + 1); c.mod = m; todas.push(c); }); });
   var cur = null;
+
+  function porId(id){ return todas.filter(function(c){ return c.id === id; })[0]; }
+  function portada(m){ var p = PORTADAS[(m.n - 1) % PORTADAS.length]; return 'background:linear-gradient(135deg,' + p[0] + ',' + p[1] + ')'; }
+  function dos(n){ return (n < 10 ? '0' : '') + n; }
+  function duracion(min){ if (!min) return ''; var h = Math.floor(min / 60), r = min % 60; return h ? h + ' h' + (r ? ' ' + r + ' min' : '') : r + ' min'; }
+  function vistasDe(m){ return m.clases.filter(function(c){ return state.vistas[c.id]; }).length; }
 
   function embed(url){
     var m;
@@ -366,23 +446,61 @@ var BONOS = [
     $('prog-txt').textContent = v + ' de ' + todas.length + ' clases';
   }
 
-  function temario(){
-    $('temario').innerHTML = MODULOS.map(function(m){
-      var vistas = m.clases.filter(function(c){ return state.vistas[c.id]; }).length;
-      var full = vistas === m.clases.length;
-      var abierto = cur && cur.mod === m;
-      return '<div class="mod' + (full ? ' full' : '') + '"><button class="mod-h" type="button" data-mod="' + m.n + '" aria-expanded="' + abierto + '">' +
-        '<span class="mod-n">' + (full ? '✓' : m.n) + '</span><span class="mod-t">' + esc(m.t) + '</span>' +
-        '<span class="mod-s">' + vistas + '/' + m.clases.length + '</span></button>' +
-        '<ul' + (abierto ? '' : ' hidden') + '>' + m.clases.map(function(c){
-          return '<li><button class="cl' + (state.vistas[c.id] ? ' vista' : '') + '" type="button" data-id="' + c.id + '" aria-current="' + (c === cur) + '">' +
-            esc(c.t) + '<span class="tag">' + (c.video ? (c.min ? c.min + ' min' : '') : 'Pronto') + '</span>' + '</button></li>';
-        }).join('') + '</ul></div>';
+  /* ---- Avisos ---- */
+  function avisos(){
+    var a = AVISOS.filter(function(x){ return !state.avisos[x.id]; })[0];
+    if (!a){ $('avisos').innerHTML = ''; return; }
+    $('avisos').innerHTML = '<div class="aviso" role="status">' +
+      '<span class="pill">' + esc(a.etiqueta || 'Aviso nuevo') + '</span>' +
+      '<div class="aviso-txt"><b>' + esc(a.t) + '</b><span>' + esc(a.d) + '</span></div>' +
+      (a.ir ? '<div class="actions"><button class="btn sm" type="button" data-aviso-ir="' + esc(a.ir) + '">' + esc(a.boton || 'Ir a la clase nueva') + ' →</button></div>' : '') +
+      '<button class="aviso-x" type="button" data-aviso-x="' + esc(a.id) + '" aria-label="Cerrar aviso">×</button></div>';
+  }
+
+  /* ---- Inicio: tarjetas de módulos ---- */
+  function inicio(){
+    var hay = Object.keys(state.vistas).length;
+    $('hello-t').innerHTML = hay ? 'Hola de <em>nuevo</em>' : 'Te doy la <em>bienvenida</em>';
+    var s = siguientePendiente();
+    $('seguir').innerHTML = '<div class="mini" style="' + portada(s.mod) + '">' + dos(s.mod.n) + '</div>' +
+      '<div class="seguir-txt"><div class="eyebrow">' + (hay ? 'Seguí donde quedaste' : 'Empezá por acá') + ' · Módulo ' + s.mod.n + '</div><b>' + esc(s.t) + '</b></div>' +
+      '<button class="btn" type="button" data-abrir="' + s.id + '">' + (hay ? 'Seguir' : 'Empezar') + ' →</button>';
+    $('mods-n').textContent = MODULOS.length + ' módulos · ' + todas.length + ' clases';
+    $('mods').innerHTML = MODULOS.map(function(m){
+      var v = vistasDe(m), tot = m.clases.length, pct = Math.round(v / tot * 100);
+      var conVideo = m.clases.filter(function(c){ return c.video; });
+      var min = conVideo.reduce(function(a, c){ return a + (c.min || 0); }, 0);
+      var badge = m.nuevo ? '<span class="badge">Nuevo</span>'
+        : v === tot ? '<span class="badge listo">✓ Completo</span>'
+        : !conVideo.length ? '<span class="badge pronto">Pronto</span>' : '';
+      var meta = tot + (tot === 1 ? ' clase' : ' clases') + (min ? ' · ' + duracion(min) : '') +
+        (conVideo.length && conVideo.length < tot ? ' · ' + (tot - conVideo.length) + ' por grabar' : '');
+      return '<button class="modcard" type="button" data-mod="' + m.n + '">' +
+        '<div class="cover" style="' + portada(m) + '"><span class="lbl">Módulo</span><span class="num">' + dos(m.n) + '</span>' + badge + '</div>' +
+        '<div class="modbody"><h3>' + esc(m.t) + '</h3><p>' + esc(m.d || '') + '</p>' +
+        '<div class="modmeta">' + meta + '</div>' +
+        '<div class="mprog"><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><span>' + pct + ' %</span></div></div></button>';
+    }).join('');
+  }
+
+  /* ---- Vista de módulo ---- */
+  function lista(){
+    var m = cur.mod, v = vistasDe(m), tot = m.clases.length;
+    $('lm-eyebrow').textContent = 'Módulo ' + m.n;
+    $('lm-title').textContent = m.t;
+    $('lm-bar').style.width = (v / tot * 100) + '%';
+    $('lm-txt').textContent = v + ' de ' + tot;
+    $('lm-list').innerHTML = m.clases.map(function(c){
+      var vista = state.vistas[c.id];
+      return '<li><button class="cl' + (vista ? ' vista' : '') + (c.video ? '' : ' pronto') + '" type="button" data-abrir="' + c.id + '" aria-current="' + (c === cur) + '">' +
+        '<span class="chk">' + (vista ? '✓' : '') + '</span><span class="ct">' + esc(c.t) +
+        '<span class="tag">' + (c.video ? (c.min ? c.min + ' min' : 'Video') : 'Se está grabando') + '</span></span></button></li>';
     }).join('');
   }
 
   function abrir(c, scroll){
     cur = c; state.ultima = c.id; save();
+    $('inicio').hidden = true; $('modulo').hidden = false;
     $('player').innerHTML = !c.video
       ? '<div class="soon"><div><b>Esta clase se está grabando</b>Muy pronto la vas a ver acá.</div></div>'
       : /\.mp4(\?|$)/i.test(c.video)
@@ -397,14 +515,26 @@ var BONOS = [
     var vista = !!state.vistas[c.id];
     $('mark').textContent = vista ? '✓ Vista' : 'Marcar como vista';
     $('mark').classList.toggle('done', vista);
-    $('next').hidden = todas.indexOf(c) === todas.length - 1;
-    temario(); progreso();
-    if (scroll) $('player').scrollIntoView({behavior:'smooth', block:'start'});
+    $('mark').hidden = !c.video;
+    var i = todas.indexOf(c);
+    $('prev').hidden = i === 0;
+    $('next').hidden = i === todas.length - 1;
+    lista(); progreso();
+    if (location.hash !== '#clase=' + c.id) history.pushState(null, '', '#clase=' + c.id);
+    if (scroll) window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function irInicio(push){
+    cur = null;
+    $('modulo').hidden = true; $('inicio').hidden = false;
+    inicio(); progreso();
+    if (push && location.hash) history.pushState(null, '', location.pathname + location.search);
+    window.scrollTo({top:0});
   }
 
   function siguientePendiente(){
-    for (var i = 0; i < todas.length; i++) if (!state.vistas[todas[i].id]) return todas[i];
-    return todas[todas.length - 1];
+    for (var i = 0; i < todas.length; i++) if (!state.vistas[todas[i].id] && todas[i].video) return todas[i];
+    return todas[0];
   }
 
   function recursos(){
@@ -449,28 +579,35 @@ var BONOS = [
     document.querySelectorAll('.view').forEach(function(s){ s.hidden = s.id !== 'v-' + v; });
   }
 
-  function iniciar(){
-    $('marca').textContent = CONFIG.MARCA;
-    $('hello-t').innerHTML = Object.keys(state.vistas).length ? 'Hola de <em>nuevo</em>' : 'Te doy la <em>bienvenida</em>';
-    recursos(); ayuda();
-    var ult = todas.filter(function(c){ return c.id === state.ultima; })[0];
-    abrir(ult || todas[0]);
+  function ruta(){
+    var m = location.hash.match(/^#clase=(.+)$/), c = m && porId(decodeURIComponent(m[1]));
+    ver('clases');
+    if (c) abrir(c); else irInicio(false);
   }
 
   document.addEventListener('click', function(e){
     var t = e.target.closest('button'); if (!t) return;
-    if (t.classList.contains('tab')) ver(t.dataset.view);
-    else if (t.classList.contains('mod-h')){ var ul = t.nextElementSibling; ul.hidden = !ul.hidden; t.setAttribute('aria-expanded', !ul.hidden); }
-    else if (t.classList.contains('cl')) abrir(todas.filter(function(c){ return c.id === t.dataset.id; })[0], true);
+    if (t.classList.contains('tab')){ ver(t.dataset.view); if (t.dataset.view === 'clases' && cur) irInicio(true); }
+    else if (t.id === 'home' || t.id === 'volver'){ ver('clases'); irInicio(true); }
+    else if (t.dataset.mod){
+      var m = MODULOS[t.dataset.mod - 1];
+      var c = m.clases.filter(function(x){ return !state.vistas[x.id] && x.video; })[0] || m.clases[0];
+      abrir(c, true);
+    }
+    else if (t.dataset.abrir){ ver('clases'); abrir(porId(t.dataset.abrir), true); }
+    else if (t.dataset.avisoIr){ AVISOS.forEach(function(a){ if (a.ir === t.dataset.avisoIr) state.avisos[a.id] = 1; }); save(); avisos(); ver('clases'); abrir(porId(t.dataset.avisoIr), true); }
+    else if (t.dataset.avisoX){ state.avisos[t.dataset.avisoX] = 1; save(); avisos(); }
     else if (t.id === 'mark'){
       if (state.vistas[cur.id]) delete state.vistas[cur.id]; else { state.vistas[cur.id] = 1; toast('¡Clase vista!'); }
       save(); abrir(cur);
     }
     else if (t.id === 'next') abrir(todas[todas.indexOf(cur) + 1], true);
-    else if (t.id === 'resume'){ ver('clases'); abrir(siguientePendiente(), true); }
+    else if (t.id === 'prev') abrir(todas[todas.indexOf(cur) - 1], true);
   });
+  window.addEventListener('popstate', ruta);
 
   $('gate-logo').textContent = CONFIG.MARCA;
+  $('marca').textContent = CONFIG.MARCA;
   if (CONFIG.CLAVE && state.clave !== CONFIG.CLAVE){
     $('gate').hidden = false;
     $('gate-form').addEventListener('submit', function(e){
@@ -479,7 +616,7 @@ var BONOS = [
       else $('gate-err').textContent = 'Esa clave no es. Copiala tal cual del mail.';
     });
   }
-  iniciar();
+  recursos(); ayuda(); avisos(); ruta();
 })();
 </script>
 </body>
