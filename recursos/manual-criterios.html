@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de criterios</title>
+<meta name="claude:search" content="Manual de criterios para anuncios de Meta, landings y escalado de productos digitales. Trae una calculadora de break even con las tres zonas del CPA, la regla 6-8-10 de testeo, las condiciones para escalar y surfear, un revisor del embudo que marca el paso fuera de rango, los 15 bloques de una landing y palabras clave para la Biblioteca de anuncios. Página lila con titulares serif, tablas y checklists.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday work: un manual de cabecera para leer y usar al lado del Administrador de anuncios
+   IDEA el cuaderno de criterios de la mentoría: misma tinta lila, reglas claras, números que deciden
+   PICTURE la calculadora de break even con la barra de las tres zonas del CPA, viva arriba de todo
+   COLOUR blanco, tinta casi negra, lila #6A55A6 de la mentoría; verde, ámbar y rojo solo para las zonas
+   TYPE Fraunces para titulares + Inter para texto
+   LAYOUT compu: título y reglas a la izquierda, calculadora a la derecha; celu: título, calculadora, reglas */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#15121b);--soft:light-dark(#f4f0fb,#211c2b);--line:light-dark(#e6e0f0,#342d40);
+  --ink:light-dark(#221e2a,#f1edf7);--muted:light-dark(#655e74,#b5adc6);
+  --lila:light-dark(#6a55a6,#c4b3ef);--lila-ink:light-dark(#53408c,#d8ccf6);--on-lila:light-dark(#fff,#1b1624);
+  --ok:light-dark(#2f7a57,#7fd0a6);--ok-bg:light-dark(#e3f3ea,#1d3328);
+  --warn:light-dark(#9a6200,#f2c26b);--warn-bg:light-dark(#fbf0d9,#3a2e16);
+  --bad:light-dark(#b2324d,#f39aae);--bad-bg:light-dark(#fbe4e9,#3d1f27);
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:72ch}
+li{margin-bottom:6px}
+a{color:var(--lila-ink)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.band.tint{background:var(--soft)}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+.nowrap{white-space:nowrap}
+/* encabezado */
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);padding-block:clamp(28px,4vw,52px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted)}
+.lead{font-size:18px;max-width:46ch}
+.rules{list-style:none;padding:0;margin:18px 0 0}
+.rules li{padding:10px 0;border-top:1px solid var(--line);margin:0}
+.rules b{display:block}
+/* calculadora */
+.calc{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,26px)}
+.calc h2{font-size:24px;margin-bottom:4px}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:14px 0 18px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+input,select{font:16px var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--lila)}
+:focus-visible{outline:2px solid var(--lila);outline-offset:2px}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big strong{font-family:var(--serif);font-size:clamp(40px,6vw,60px);line-height:1;font-weight:600}
+.zone{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.z-ok{background:var(--ok-bg);color:var(--ok)}.z-warn{background:var(--warn-bg);color:var(--warn)}.z-bad{background:var(--bad-bg);color:var(--bad)}
+.track{position:relative;height:16px;border-radius:9px;display:flex;overflow:hidden;margin:26px 0 8px}
+.track i{display:block;height:100%}
+.pin{position:absolute;top:8px;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap}
+.pin::after{content:"";display:block;width:3px;height:30px;background:var(--ink);margin:2px auto 0;border-radius:2px}
+.barwrap{position:relative;padding-top:14px}
+.ticks{position:relative;height:18px;font-size:12px;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:14px}
+.fig1{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fig1 span{display:block;font-size:12.5px;color:var(--muted)}
+.fig1 b{font-size:19px;white-space:nowrap}
+.say{margin:14px 0 0;font-size:15px}
+/* navegación */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;padding:12px 10px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+@media(max-width:900px){.nav{position:static}}
+/* tablas */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:6px 0 16px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--soft)}
+td.n{text-align:right;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.checks{list-style:none;padding:0}
+.checks li{padding-left:30px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:6px;border:2px solid var(--lila)}
+.formula{font-family:ui-monospace,Consolas,monospace;font-size:14.5px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;overflow-wrap:anywhere}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;padding-left:42px;position:relative;margin-bottom:12px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--lila);color:var(--on-lila);display:grid;place-items:center;font-size:13px;font-weight:700}
+/* embudo */
+.fun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,36px);align-items:start}
+.st{font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+tr.first-bad td{background:var(--bad-bg)}
+.btn{font:600 15px var(--sans);border:0;border-radius:999px;padding:11px 20px;min-height:44px;background:var(--lila);color:var(--on-lila);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--lila-ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+pre{white-space:pre-wrap;font:14.5px/1.55 ui-monospace,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px}
+footer{padding-block:28px;font-size:14px;color:var(--muted)}
+@media(max-width:900px){.first,.fun{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .cols{grid-template-columns:1fr}
+  .inputs{grid-template-columns:1fr 1fr}
+  table{font-size:13.5px}th,td{padding:8px 6px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+  .stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+  .stack td::before{content:attr(data-l);font-weight:600;color:var(--muted);text-align:left}
+  .stack td:empty{display:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="wrap first">
+  <div>
+    <h1>Manual de criterios: anuncios, landings y escalado</h1>
+    <div class="meta"><span class="chip">26/10/2026</span><span class="chip">@Mica</span></div>
+    <p class="lead">La primera métrica que se mira siempre es el <b>CPA</b>, junto con el <b>ROAS</b>. Las demás sirven para diagnosticar cuando el CPA está alto o no hay ventas.</p>
+    <p class="small">Fuente: clase «Ser rentable y escalar» de Matías Bonardo (Escala MB), sus kits de métricas y embudo, «La estructura que vende» y «Palabras clave para encontrar productos digitales».</p>
+    <ul class="rules">
+      <li><b>Si vendés y el CPA está bien, no mires nada más.</b> Seguí y escalá. CTR, CPC y CPM sirven para mejorar el próximo anuncio, no para apagar este.</li>
+      <li><b>Si el CPA está alto o no vendés, ahí sí mirás todo:</b> CTR, CPC, CPM, agregados al carrito, pagos iniciados, importe gastado y distancia al break even.</li>
+      <li><b>Se decide por importe gastado, no por horas.</b> Con poco gasto, cualquier decisión es al aire.</li>
+    </ul>
+  </div>
+
+  <section class="calc" aria-labelledby="calc-t">
+    <h2 id="calc-t">Tu break even y la zona de tu CPA</h2>
+    <p class="small">Cargá tu producto y el CPA de tu anuncio. Vienen cargados los números del ejemplo de la clase.</p>
+    <div class="inputs">
+      <label>Precio del producto (USD)<input id="c-precio" type="number" inputmode="decimal" step="0.01" value="20"></label>
+      <label>Comisiones (%)<input id="c-com" type="number" inputmode="decimal" step="0.1" value="7"></label>
+      <label>Order bump (USD)<input id="c-bump" type="number" inputmode="decimal" step="0.01" value="0"></label>
+      <label>% que toma el bump<input id="c-bumpp" type="number" inputmode="decimal" step="1" value="0"></label>
+      <label>Post-compra (USD)<input id="c-oto" type="number" inputmode="decimal" step="0.01" value="0"></label>
+      <label>% que toma el post-compra<input id="c-otop" type="number" inputmode="decimal" step="1" value="0"></label>
+      <label style="grid-column:1/-1">CPA de tu anuncio (USD, últimos 4 días)<input id="c-cpa" type="number" inputmode="decimal" step="0.01" value="15"></label>
+    </div>
+    <div class="big"><strong id="o-cpa">15,00</strong><span class="zone" id="o-zone">Optimizar</span></div>
+    <div class="barwrap">
+      <div class="track" aria-hidden="true"><i id="b-ok" style="background:var(--ok)"></i><i id="b-warn" style="background:var(--warn)"></i><i id="b-bad" style="background:var(--bad)"></i></div>
+      <div class="pin" id="o-pin">tu CPA</div>
+      <div class="ticks" id="o-ticks"></div>
+    </div>
+    <div class="figs">
+      <div class="fig1"><span>Ticket promedio</span><b id="f-ticket"></b></div>
+      <div class="fig1"><span>CPA break even</span><b id="f-be"></b></div>
+      <div class="fig1"><span>CPA para escalar (50-60 %)</span><b id="f-esc"></b></div>
+      <div class="fig1"><span>ROAS break even</span><b id="f-roasbe"></b></div>
+      <div class="fig1"><span>ROAS con tu CPA</span><b id="f-roas"></b></div>
+    </div>
+    <p class="say" id="o-say"></p>
+  </section>
+</header>
+
+<nav class="nav" aria-label="Secciones"><div class="wrap">
+  <a href="#reglas">Reglas</a><a href="#rentabilidad">Rentabilidad</a><a href="#testeo">Testeo</a><a href="#escalar">Escalar</a><a href="#surfear">Seguir escalando</a><a href="#embudo">Embudo</a><a href="#creativos">Creativos</a><a href="#landing">Landing</a><a href="#biblioteca">Biblioteca</a><a href="#claude">Con Claude</a>
+</div></nav>
+
+<section class="band" id="reglas"><div class="wrap cols">
+  <div>
+    <h2>Reglas generales</h2>
+    <ul>
+      <li><b>Ventana de análisis: de hoy 4 días para atrás.</b> Si hoy es 26, mirás del 22 al 26.</li>
+      <li><b>Macro, no micro.</b> Un día malo no es una tendencia. No se cambia nada por un solo día.</li>
+      <li><b>Frente a cada anuncio hay 3 opciones:</b> apagar, mantener (optimizar) o escalar. Las métricas deciden, no el miedo ni la esperanza.</li>
+      <li><b>Antes de tocar algo, encontrá el cuello de botella.</b> Se arregla lo que está roto, no todo a la vez.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>El orden de las etapas</h2>
+    <ol class="steps">
+      <li><b>Testeo:</b> ¿este anuncio sirve? Regla 6-8-10.</li>
+      <li><b>Escalar:</b> ¿le meto más plata? CPA contra break even, ROAS, ventas diarias.</li>
+      <li><b>Seguir escalando o surfear:</b> ¿aguanta más? Frecuencia y conversión de la landing del día.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band tint" id="rentabilidad"><div class="wrap">
+  <h2>Rentabilidad: tu break even</h2>
+  <p>Sin saber tu break even no podés escalar. Es el CPA máximo que podés pagar por venta sin perder plata.</p>
+  <div class="cols">
+    <div>
+      <p class="formula">Margen neto = 1 − comisiones (pasarela + plataforma)</p>
+      <p class="formula">CPA break even = Ticket promedio × Margen neto</p>
+      <p class="formula">ROAS break even = 1 ÷ Margen neto</p>
+      <p class="formula">CPA para escalar = 50–60 % del CPA break even</p>
+      <p><b>Ticket promedio</b> = precio del producto + (precio del order bump × % que lo toma) + (precio del post-compra × % que lo toma).</p>
+      <p>«CPA al 50-60 % del break even» y «ROAS mayor a 1,8» son la misma regla vista de dos lados.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Ejemplo de la clase: ticket 20 USD, comisiones 7 %, margen 0,93</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Concepto</th><th style="text-align:right">Valor</th></tr></thead>
+        <tbody>
+          <tr><td>CPA break even</td><td class="n">18,60 USD</td></tr>
+          <tr><td>ROAS break even</td><td class="n">1,07</td></tr>
+          <tr><td>CPA para escalar (60 %)</td><td class="n">11,16 USD</td></tr>
+          <tr><td>ROAS con CPA de 11,16</td><td class="n">20 ÷ 11,16 = 1,79</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+  <h3>Las tres zonas del CPA</h3>
+  <table class="stack">
+    <thead><tr><th>CPA del anuncio</th><th>Zona</th><th>Qué hacés</th></tr></thead>
+    <tbody>
+      <tr><td>Hasta 60 % del break even</td><td><span class="zone z-ok">Escalar</span></td><td>Si cumple las otras condiciones, le subís presupuesto</td></tr>
+      <tr><td>Entre 60 % y el break even</td><td><span class="zone z-warn">Optimizar</span></td><td>Lo dejás y le das tiempo</td></tr>
+      <tr><td>En el break even o más</td><td><span class="zone z-bad">Apagar</span></td><td>Llegó al break even</td></tr>
+    </tbody></table>
+  <p>Ejemplo: break even 18. Anuncio con CPA 9 y 3 ventas en 3 días → escalar. Anuncio con CPA 15 → optimizar. Anuncio con CPA 18 → apagar.</p>
+  <h3>Si estás en break even: subí el ticket promedio</h3>
+  <ul>
+    <li>Te compren 1, 2 o 3 productos, el CPA es el mismo. Lo que cambia es cuánto te deja cada cliente.</li>
+    <li>Mismo CPA de 13 USD: con ticket de 12 perdés en cada venta; con producto + upsell y ticket de 15, ganás.</li>
+    <li>Más ticket → más CPA de break even → más margen para escalar.</li>
+    <li>Herramientas: order bump, upsell y post-compra. Referencia de la clase: alrededor del 30 % de los compradores se lleva el post-compra.</li>
+    <li>Lo que cuesta no saber esto: aguantar campañas que pierden 5, 10 o 15 USD por día suma 2.000 o 3.000 USD al mes.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="testeo"><div class="wrap">
+  <h2>Etapa 1 · Testeo: regla 6-8-10</h2>
+  <p>Un anuncio en testeo se evalúa en tres escalones de importe gastado. Si no cumple el escalón, se apaga. Si vendió, queda prendido hasta el break even.</p>
+  <table class="stack">
+    <thead><tr><th>Gasto (Argentina)</th><th>Gasto (fuera de Argentina)</th><th>Qué buscás</th><th>Si no cumple</th></tr></thead>
+    <tbody>
+      <tr><td class="nowrap">6 USD</td><td class="nowrap">8 USD</td><td>CTR de enlace de 1,5 % o más en video (1 % en imagen)</td><td>Apagás</td></tr>
+      <tr><td class="nowrap">8 USD</td><td class="nowrap">10 USD</td><td>2 agregados al carrito o 2 pagos iniciados</td><td>Con 0 o 1, apagás</td></tr>
+      <tr><td class="nowrap">10 USD</td><td class="nowrap">12 USD</td><td>Una venta</td><td>Apagás</td></tr>
+      <tr><td>Vendió</td><td>Vendió</td><td>Lo dejás prendido hasta el break even</td><td>Decidís optimizar o escalar</td></tr>
+    </tbody></table>
+  <div class="cols">
+    <div>
+      <h3>Qué te dice cada métrica en testeo</h3>
+      <ul>
+        <li><b>Importe gastado:</b> si ya hay información suficiente para decidir. Antes de 6 USD no se toca nada.</li>
+        <li><b>CTR de enlace:</b> la atención, si el anuncio frena el scroll. Siempre el CTR de enlace, nunca el CTR «todos».</li>
+        <li><b>Pagos iniciados / agregados al carrito:</b> la intención de compra. Uno puede ser suerte; dos significan que llegás a una audiencia con intención.</li>
+        <li><b>Ventas:</b> lo único de lo que vivís. No vivís del CTR ni de los carritos.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Por qué el CTR condiciona todo</h3>
+      <p>Si la gente no hace clic, baja el CTR, sube el CPC y sube el CPM (Meta castiga los anuncios que no enganchan). Por consecuencia sube el CPA, baja el ROAS y baja la conversión. Con buen CTR pasa lo contrario: CPC y CPM bajan, entra más gente a la página por el mismo dinero, baja el CPA y sube el ROAS.</p>
+      <p><b>Chequeo extra a los 8 USD:</b> de los clics en el enlace, al menos el 70 % tiene que llegar a la página (visitas ÷ clics). Si no, la página carga lento.</p>
+      <p><b>CPM alto en una cuenta nueva</b> o que estuvo mucho tiempo sin usarse es normal y se acomoda con el tiempo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band tint" id="escalar"><div class="wrap cols">
+  <div>
+    <h2>Etapa 2 · Escalar</h2>
+    <p>Se escala solo cuando se cumplen las tres condiciones al mismo tiempo.</p>
+    <ul class="checks">
+      <li><b>Vendés todos los días</b>, con mínimo 3 ventas en total, para que sea un número real. Ejemplo: venta el lunes, el martes y el miércoles.</li>
+      <li><b>CPA al 50-60 % del break even.</b></li>
+      <li><b>ROAS mayor a 1,8.</b></li>
+    </ul>
+    <p>Si cumple las tres, escalás. Si el CPA está entre el 60 % y el break even, lo dejás optimizarse. Si llegó al break even, lo apagás (ver la tabla de zonas en Rentabilidad).</p>
+    <p><b>Qué mirás en esta etapa:</b> ventas, CPA, CPA break even y ROAS break even. Nada más.</p>
+  </div>
+  <div id="surfear">
+    <h2>Etapa 3 · Seguir escalando y surfear</h2>
+    <p>Para seguir escalando, la frecuencia tiene que estar en 1,2 (1,3 todavía se acepta) y la conversión de la landing de hoy tiene que estar igual que la habitual.</p>
+    <table>
+      <thead><tr><th>Tipo de campaña</th><th>Frecuencia normal</th></tr></thead>
+      <tbody><tr><td>Escala</td><td>Hasta 1,2 (1,3 aceptable)</td></tr><tr><td>Retargeting</td><td>Hasta 2</td></tr></tbody></table>
+    <p>La frecuencia sube cuando la gente ve el anuncio y no entra, y se le vuelve a mostrar. El anuncio se satura.</p>
+    <p><b>Cadena de un anuncio cansado:</b> baja el CTR → sube el CPC y el CPM → la frecuencia se dispara → sube el CPA → cae el ROAS.</p>
+    <p>Se combate con anuncios nuevos y renovaciones, sí o sí. Sacá más anuncios del ángulo que ya funciona: si hablar de inflamación vende, hacé más sobre inflamación; si vende hablar de ingresos extra, más de eso.</p>
+    <h3>Antes de subir presupuesto: la tasa de hoy</h3>
+    <p>Mirá la conversión de la landing de hoy contra la que venías teniendo.</p>
+    <ul>
+      <li><b>Luz verde:</b> venías con 2,5 % y hoy tenés 2,5 % → subís.</li>
+      <li><b>Luz roja:</b> venías con 2,5 % y hoy amaneciste con 1,8 % → no subís.</li>
+    </ul>
+    <h3>Para surfear (subir en el día) necesitás las tres</h3>
+    <ul class="checks">
+      <li>Al menos 3 ventas tempranas</li>
+      <li>Buena tasa de conversión ese día</li>
+      <li>Estar antes de tu hora pico. No surfees a las 19 h: la hora pico de tu mercado quizás ya pasó.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="embudo"><div class="wrap">
+  <h2>El embudo: valores normales y dónde se rompe</h2>
+  <p>Una landing sana convierte el 2 % o más de las visitas en compras. Si no llega, se busca el paso del embudo que está fuera de rango y se toca solo ese. Valores normales: con datos de los últimos 4 días, nunca de un solo día.</p>
+  <div class="fun">
+    <div class="card">
+      <h3 style="margin-top:0">Revisá tu embudo</h3>
+      <p class="small">Cargá los totales de los últimos 4 días. Vienen números de ejemplo.</p>
+      <div class="inputs">
+        <label>Importe gastado (USD)<input id="e-gasto" type="number" inputmode="decimal" value="40"></label>
+        <label>Impresiones<input id="e-imp" type="number" inputmode="numeric" value="5000"></label>
+        <label>Clics en el enlace<input id="e-clics" type="number" inputmode="numeric" value="100"></label>
+        <label>Visitas a la página<input id="e-vis" type="number" inputmode="numeric" value="65"></label>
+        <label>Pagos iniciados<input id="e-pagos" type="number" inputmode="numeric" value="7"></label>
+        <label>Compras<input id="e-compras" type="number" inputmode="numeric" value="2"></label>
+        <label style="grid-column:1/-1">Formato del anuncio<select id="e-fmt"><option value="video">Video</option><option value="imagen">Imagen</option></select></label>
+      </div>
+      <p class="say" id="e-say"></p>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Paso</th><th>Métrica</th><th>Cálculo</th><th>Sano</th><th>Revisá si</th><th style="text-align:right">Tu número</th></tr></thead>
+        <tbody id="e-rows"></tbody></table>
+    </div>
+  </div>
+  <h3>Los 4 cuellos de botella</h3>
+  <table class="stack">
+    <thead><tr><th>Síntoma</th><th>Qué se rompió</th><th>Qué tocás</th></tr></thead>
+    <tbody>
+      <tr><td>CTR bajo (menos de 1,5 %)</td><td>El anuncio no llama la atención</td><td>El hook: los primeros 3 segundos. Si en el segundo 1 no pasa nada, se fue</td></tr>
+      <tr><td>Muchos clics, pocas visitas (menos del 70 %)</td><td>La página carga lento</td><td>Imágenes en WebP y página liviana. Es lo más fácil de arreglar</td></tr>
+      <tr><td>Buen CTR y CPC, cero carritos o pagos iniciados</td><td>No hay congruencia entre anuncio y página</td><td>Lo que promete el anuncio tiene que estar en el primer pantallazo</td></tr>
+      <tr><td>Pagos iniciados que no se completan (30 % o menos)</td><td>El checkout no cierra</td><td>La pasarela (hacé una compra vos), el botón de compra muy arriba o poco valor percibido</td></tr>
+    </tbody></table>
+  <p><b>El cuello más común: la congruencia.</b> Buen CTR, buen CPC y ni un agregado al carrito significa que la persona entró buscando algo y no lo encontró. Si la conversión es baja, tocá el primer pantallazo: portada, promesa y mockup. No le sumes otro bonus ni otra reseña.</p>
+</div></section>
+
+<section class="band tint" id="creativos"><div class="wrap cols">
+  <div>
+    <h2>Creativos: cómo mejorar el próximo anuncio</h2>
+    <p>Estas métricas no deciden si apagás un anuncio; deciden qué cambiás en el siguiente.</p>
+    <table>
+      <thead><tr><th>Métrica</th><th>Objetivo</th><th>Si está baja, cambiás</th></tr></thead>
+      <tbody>
+        <tr><td>Tasa de hook (hook rate)</td><td class="nowrap">30 %</td><td>El hook: los primeros 3 segundos</td></tr>
+        <tr><td>Tasa de retención</td><td class="nowrap">10 %</td><td>El cuerpo del video</td></tr>
+        <tr><td>CTR de enlace</td><td>1,5 % en video, 1 % en imagen</td><td>Hook y promesa</td></tr>
+      </tbody></table>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Cómo leerlas</h3>
+    <ul>
+      <li>Buen hook y mala retención → mantené el hook, cambiá el cuerpo. Mal hook y buena retención → al revés.</li>
+      <li>En el cuerpo del video, nutrí al usuario: que entienda qué se lleva antes de hacer clic.</li>
+      <li>Para combatir la frecuencia, sacá variaciones del ángulo que ya vende en lugar de ángulos nuevos al azar.</li>
+      <li>La promesa del anuncio tiene que coincidir con el primer pantallazo de la landing (congruencia).</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="landing"><div class="wrap">
+  <h2>Landing que vende: los 15 bloques</h2>
+  <p>Una landing que convierte sigue este orden, que es el orden en que una persona decide comprar: entiende su problema, ve la salida, se convence de que le sirve y recién ahí mira el precio.</p>
+  <div class="cols">
+    <ol class="steps">
+      <li><b>Barra superior:</b> franja fina que corre sola con descuento, cantidad de bonus, acceso inmediato, garantía y pago seguro.</li>
+      <li><b>Promesa:</b> la transformación concreta, siempre con un número adentro. Sin número es slogan, no promesa.</li>
+      <li><b>Descripción breve:</b> dos líneas, qué es y qué resuelve.</li>
+      <li><b>Imagen principal:</b> mockup del producto o una persona usándolo.</li>
+      <li><b>4 ítems de confianza:</b> acceso inmediato, pago seguro, incluye bonus, garantía. Pastillas redondeadas, mismo texto en toda la página.</li>
+      <li><b>5 dolores:</b> específicos del nicho, con las palabras del cliente. Borde rojo, sin emojis.</li>
+      <li><b>Galería en movimiento:</b> dos hileras opuestas, arriba el resultado, abajo el producto por dentro.</li>
+      <li><b>5 beneficios:</b> uno por cada dolor, la vida después de comprar. Borde verde, separados de los dolores.</li>
+    </ol>
+    <ol class="steps" start="9" style="counter-reset:s 8">
+      <li><b>Qué incluye:</b> cada pieza con miniatura real por dentro, número, título y una línea. Que se vea abundante.</li>
+      <li><b>Oferta:</b> ficha con imagen, estrellas, precio ancla tachado en rojo, precio final, urgencia y botón.</li>
+      <li><b>Garantía y pago seguro:</b> días, condición y medios de pago.</li>
+      <li><b>Bonus:</b> frase grande que justifica el regalo (nunca «Bonus incluidos»). 5 bonus con mockups alternados, precio tachado y «HOY GRATIS», y el valor total.</li>
+      <li><b>Reseñas:</b> debajo de los bonus. Carrusel con foto grande arriba; cada una toca un dolor distinto.</li>
+      <li><b>Preguntas frecuentes:</b> 6 a 8 en acordeón, mezclando logística y objeciones de compra.</li>
+      <li><b>Cierre:</b> recordatorio de la promesa + ficha del producto + botón final.</li>
+    </ol>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Reglas de la oferta</h3>
+      <ul>
+        <li>Nombre simple y descriptivo en español. Nada de «Academy», «Pro», «Master», «Studio».</li>
+        <li>Precio ancla nunca más de 3 veces el precio final: un ancla inflada se huele y mata la venta.</li>
+        <li>5 bonus simples y ligados al resultado. Nada de comunidad, mentorías, clases en vivo ni certificados.</li>
+        <li>Un solo mecanismo de urgencia creíble, no todos juntos.</li>
+        <li>Precios en la moneda del país donde se vende, con montos realistas.</li>
+      </ul>
+      <h3>Reglas de diseño</h3>
+      <ul>
+        <li>Mobile primero: casi todo el tráfico es de celular. Una columna, cero scroll horizontal.</li>
+        <li>Titulares en serif con carácter; cuerpo en sans-serif limpia.</li>
+        <li>Una tonalidad base con 3-4 variaciones para distinguir secciones. Esquinas redondeadas en todo.</li>
+        <li>Página liviana e imágenes en WebP: si menos del 70 % de los clics llega a la página, el problema es la velocidad.</li>
+        <li>Una página sin mockup ni reseñas no vende, aunque la estructura sea perfecta.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Detalles de la oferta, reseñas y pago</h3>
+      <ul>
+        <li>Contador regresivo de 15 minutos que arranca al entrar y sigue corriendo mientras la persona navega.</li>
+        <li>Contador «X personas están viendo esto ahora» que sube cada 8-10 segundos.</li>
+        <li>Entre 4 y 6 reseñas con nombre de pila y ciudad, cada una tocando un dolor o beneficio distinto, escritas como habla una persona real (frases cortas, tono coloquial). Nada de «excelente producto, lo recomiendo».</li>
+        <li>Una reseña puede ser de 4 estrellas con un pero menor que termine bien: un muro de cinco estrellas se lee como falso.</li>
+        <li>Arriba del carrusel, el rating general grande con la cantidad de valoraciones.</li>
+        <li>Medios de pago: Visa, Mastercard y Mercado Pago.</li>
+        <li>Garantía en días con su condición, y el mismo texto en toda la página.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band tint" id="biblioteca"><div class="wrap">
+  <h2>Encontrar productos en la Biblioteca de anuncios</h2>
+  <p>Primero mirás qué ya se vende con tráfico pago; después elegís.</p>
+  <ol class="steps">
+    <li><b>Buscá:</b> Biblioteca de anuncios de Meta, «Todos los países» y «Todos los anuncios». Frase exacta entre comillas.</li>
+    <li><b>Filtrá:</b> anunciantes con 20 o más anuncios activos hoy que pautan hace 14 días o más. No hace falta que cada anuncio tenga 14 días: los que escalan rotan creativos todo el tiempo.</li>
+    <li><b>Decidí:</b> pasalo por las 6 preguntas de validación antes de invertir. Si no las pasa, no se testea.</li>
+  </ol>
+  <p><b>El truco:</b> combiná una palabra de formato con una de nicho («guía PDF» + «dolor de espalda»). Así aparecen packs digitales y no productos físicos.</p>
+  <p><b>Se descarta:</b> lo que puede ser físico, webinars y clases gratis, cursos caros de lanzamiento. Ante la duda, afuera.</p>
+  <h3>Palabras clave</h3>
+  <table class="stack">
+    <thead><tr><th>Tipo</th><th>Español (Latam y España)</th><th>Portugués (Brasil)</th><th>Inglés (EE. UU.)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Formato</b></td><td>Guía en PDF, ebook, descarga inmediata, pack +300 / +1000, bonos de regalo, plan de 21 días, reto de 30 días, recetario, imprimible, plantillas, método paso a paso, acceso de por vida, te llega al correo</td><td>Guia em PDF, e-book, acesso imediato, pack com +300, bônus exclusivos, plano de 21 dias, desafio de 30 dias, receitas, material para imprimir, passo a passo, acesso vitalício, receba no seu e-mail</td><td>PDF guide, eBook, instant download, 300+ bundle, free bonuses, 21-day plan, 30-day challenge, meal plan, printable, templates, step-by-step, lifetime access, sent to your inbox</td></tr>
+      <tr><td><b>Salud</b></td><td>Moverse sin dolor, ejercicios para mayores de 60, glucosa, insulina, ejercicios en casa, dolor de espalda, ciática, recetas sin azúcar, dormir mejor, desinflamar, menopausia, postura</td><td>Dor nas costas, exercícios para idosos, glicose, treino em casa, receitas sem açúcar, dormir melhor, desinflamar, menopausa, postura, mobilidade</td><td>Move without pain, exercises for seniors, blood sugar, home workout, back pain, sugar-free, sleep better, anti-inflammatory, menopause, chair exercises</td></tr>
+      <tr><td><b>Hogar, hobbies y familia</b></td><td>Recetas fáciles, postres sin horno, adiestramiento de perros, rabietas, crianza respetuosa, Montessori, manualidades, velas, jabones artesanales, huerta, oraciones, organización del hogar, archivos STL</td><td>Receitas fáceis, doces caseiros, adestramento de cães, birras, Montessori, artesanato, velas, sabonetes artesanais, horta, orações, organização da casa</td><td>Easy recipes, air fryer, dog training, gentle parenting, Montessori, DIY crafts, candle making, soap making, gardening, devotional, home organization, STL files</td></tr>
+    </tbody></table>
+  <p>Según el autor, salud es el nicho que más le facturó.</p>
+</div></section>
+
+<section class="band" id="claude"><div class="wrap">
+  <h2>Checklists para revisar con Claude</h2>
+  <p>Qué datos pasar en cada caso y cómo tiene que responder Claude.</p>
+  <div class="cols">
+    <div class="card">
+      <h3 style="margin-top:0">Revisar anuncios (captura del administrador, últimos 4 días)</h3>
+      <p><b>Datos:</b> producto, país, ticket promedio y comisiones; por anuncio: importe gastado, impresiones, CPM, CTR de enlace, CPC, agregados al carrito, pagos iniciados, compras, CPA, ROAS y frecuencia.</p>
+      <p><b>Claude responde en este orden:</b></p>
+      <ol>
+        <li>Break even y CPA para escalar de ese producto.</li>
+        <li>Por anuncio, una decisión: apagar, mantener u optimizar, o escalar, con la regla que la justifica (6-8-10, zonas del CPA, tres condiciones, frecuencia).</li>
+        <li>Si el CPA está alto o no hay ventas: el cuello de botella, con el número que lo delata.</li>
+        <li>Qué hacer primero, una sola acción.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Revisar una landing (link o capturas en celular)</h3>
+      <ol>
+        <li>Primer pantallazo: ¿la promesa tiene un número? ¿coincide con lo que promete el anuncio? ¿se ve el mockup?</li>
+        <li>¿Están los 15 bloques en orden? ¿Cuáles faltan?</li>
+        <li>Dolores y beneficios: ¿son 5 y 5, específicos, uno respondiendo a cada uno?</li>
+        <li>Oferta: ancla de hasta 3x, bonus ligados al resultado, una sola urgencia creíble, precio en moneda local.</li>
+        <li>Confianza: reseñas reales con foto, garantía clara, medios de pago visibles.</li>
+        <li>Técnica: velocidad, imágenes en WebP, una columna en celular, botones al checkout correcto.</li>
+        <li>Cierre: los 3 cambios con más impacto, ordenados.</li>
+      </ol>
+    </div>
+  </div>
+  <h3>Revisar el embudo completo</h3>
+  <p><b>Datos de 4 días:</b> gasto, impresiones, clics en el enlace, visitas, agregados al carrito, pagos iniciados, compras, ticket y comisiones. Claude calcula cada paso contra la tabla de valores normales y marca el primer paso fuera de rango.</p>
+  <h3>Instrucción sugerida para el proyecto</h3>
+  <pre id="prompt">Sos mi socio en un negocio de infoproductos digitales que vende con anuncios de Meta. Antes de opinar sobre un anuncio, una landing o un embudo, evaluá contra el Manual de criterios. Mirá primero CPA y ROAS contra mi break even. Respondé con decisión concreta (apagar, optimizar o escalar), la regla que la justifica y una sola acción prioritaria. Si falta un dato para decidir, pedilo. Usá datos de los últimos 4 días, nunca de un solo día. Sé directo: si algo no es rentable, decilo.</pre>
+  <button class="btn" type="button" id="copy">Copiar instrucción</button>
+</div></section>
+
+<footer class="wrap">Manual de criterios — Anuncios, landings y escalado · @Mica · 26/10/2026</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:0};
+const f2=n=>n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+' %';
+const KEY='manual-criterios-v1';
+const ids=['c-precio','c-com','c-bump','c-bumpp','c-oto','c-otop','c-cpa','e-gasto','e-imp','e-clics','e-vis','e-pagos','e-compras','e-fmt'];
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
+const guardar=()=>{try{const s={};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+
+function calc(){
+  const ticket=num('c-precio')+num('c-bump')*num('c-bumpp')/100+num('c-oto')*num('c-otop')/100;
+  const margen=1-num('c-com')/100;
+  const be=ticket*margen, cpa=num('c-cpa');
+  const roasbe=margen>0?1/margen:0, roas=cpa>0?ticket/cpa:0;
+  $('f-ticket').textContent=f2(ticket)+' USD';
+  $('f-be').textContent=f2(be)+' USD';
+  $('f-esc').textContent=f2(be*.5)+' a '+f2(be*.6);
+  $('f-roasbe').textContent=f2(roasbe);
+  $('f-roas').textContent=cpa>0?f2(roas):'—';
+  $('o-cpa').textContent=f2(cpa)+' USD';
+  let z,c,txt;
+  if(be<=0){z='Faltan datos';c='z-warn';txt='Cargá el precio y las comisiones para ver tu break even.'}
+  else if(cpa<=be*.6){z='Escalar';c='z-ok';txt='Tu CPA está en el '+pct(cpa/be*100)+' de tu break even. Si además vendés todos los días (mínimo 3 ventas) y el ROAS pasa 1,8, escalás.'}
+  else if(cpa<be){z='Optimizar';c='z-warn';txt='Tu CPA está en el '+pct(cpa/be*100)+' de tu break even: lo dejás y le das tiempo. Para escalar tiene que bajar a '+f2(be*.6)+' USD o menos.'}
+  else{z='Apagar';c='z-bad';txt='Tu CPA llegó al break even ('+f2(be)+' USD): cada venta no te deja plata. Se apaga, o subís el ticket promedio con bump y post-compra.'}
+  $('o-zone').textContent=z;$('o-zone').className='zone '+c;$('o-say').textContent=txt;
+  const max=Math.max(be*1.3,cpa*1.08,1);
+  $('b-ok').style.width=(be*.6/max*100)+'%';$('b-warn').style.width=(be*.4/max*100)+'%';$('b-bad').style.width=(100-be/max*100)+'%';
+  $('o-pin').style.left=Math.min(98,Math.max(2,cpa/max*100))+'%';
+  $('o-ticks').innerHTML='<span style="left:'+(be*.6/max*100)+'%">60 % · '+f2(be*.6)+'</span><span style="left:'+(be/max*100)+'%">BE '+f2(be)+'</span>';
+}
+
+function embudo(){
+  const g=num('e-gasto'),im=num('e-imp'),cl=num('e-clics'),vi=num('e-vis'),pi=num('e-pagos'),co=num('e-compras'),video=$('e-fmt').value==='video';
+  const d=(a,b)=>b>0?a/b:null;
+  const R=[
+    ['Ven tu anuncio','CPM','gasto ÷ impresiones × 1000','5 a 12 USD (ideal menos de 5)','Pasa de 15 USD',d(g,im)&&d(g,im)*1000,v=>v<=12?0:v<=15?1:2,v=>f2(v)+' USD'],
+    ['Hacen clic','CTR de enlace','clics ÷ impresiones','1,5 % a 3 % en video, 1 % en imagen','Baja de 1,5 % en video',d(cl,im)&&d(cl,im)*100,v=>v>=(video?1.5:1)?0:2,pct],
+    ['Hacen clic','CPC','gasto ÷ clics','Hasta 0,40 USD','Pasa de 0,50 USD',d(g,cl),v=>v<=.4?0:v<=.5?1:2,v=>f2(v)+' USD'],
+    ['Llegan a la página','Clics → visitas','visitas ÷ clics','70 % o más','Menos del 70 %',d(vi,cl)&&d(vi,cl)*100,v=>v>=70?0:2,pct],
+    ['Inician el pago','Visitas → pago iniciado','pagos iniciados ÷ visitas','Alrededor del 10 %','Muy por debajo del 10 %',d(pi,vi)&&d(pi,vi)*100,v=>v>=10?0:1,pct],
+    ['Te compran','Pago iniciado → compra','compras ÷ pagos iniciados','50 % (excelente)','20-30 % por 3-4 días',d(co,pi)&&d(co,pi)*100,v=>v>30?0:2,pct],
+    ['Toda la página','Visitas → compras','compras ÷ visitas','2 % o más','Menos del 2 % por 2-3 días',d(co,vi)&&d(co,vi)*100,v=>v>=2?0:2,pct]
+  ];
+  const lab=['Sano','Ojo','Revisá'],cls=['z-ok','z-warn','z-bad'];let primero=-1;
+  const filas=R.map((r,i)=>{const v=r[5];const s=v==null?null:r[6](v);if(s>0&&primero<0)primero=i;return {r,v,s}});
+  $('e-rows').innerHTML=filas.map((x,i)=>'<tr'+(i===primero?' class="first-bad"':'')+'><td>'+x.r[0]+'</td><td>'+x.r[1]+'</td><td>'+x.r[2]+'</td><td>'+x.r[3]+'</td><td>'+x.r[4]+'</td><td class="n">'+(x.v==null?'—':x.r[7](x.v)+' <span class="st '+cls[x.s]+'">'+lab[x.s]+'</span>')+'</td></tr>').join('');
+  $('e-say').textContent=primero<0?'Todos los pasos están dentro de rango con estos números.':'Primer paso fuera de rango: «'+R[primero][1]+'». Tocá solo ese (ver «Los 4 cuellos de botella»).';
+  document.querySelectorAll('#e-rows td').forEach(c=>c.removeAttribute('data-l'));
+}
+
+document.addEventListener('input',e=>{if(ids.includes(e.target.id)){calc();embudo();guardar()}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('copy').textContent='Copiada'}catch(e){$('copy').textContent='Seleccioná el texto y copialo'}setTimeout(()=>$('copy').textContent='Copiar instrucción',2000)});
+calc();embudo();
+}
+</script>
+</body>
+</html>
