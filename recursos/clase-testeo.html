@@ -43,7 +43,7 @@ p{margin:0 0 12px;max-width:68ch}
 .who small{display:block;font-weight:600;color:var(--soft);font-size:14px}
 .meter{position:relative;height:16px;border-radius:999px;background:var(--lila2);overflow:hidden}
 .meter i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:var(--violet);transition:width 2.6s cubic-bezier(.3,.7,.3,1),background .4s}
-.meter .cut{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--no);left:80%}
+.meter .cut{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--no);left:83.33%}
 .state{font-weight:800;font-size:15px;border-radius:12px;padding:6px 10px;text-align:center;line-height:1.25}
 .s-no{background:var(--nobg);color:var(--no)}
 .s-mid{background:var(--midbg);color:var(--mid)}
@@ -125,13 +125,13 @@ td b{white-space:nowrap}
 <h1>La campaña de testeo: encontrá tu anuncio ganador gastando poco</h1>
 <p class="lead">Probás varios anuncios con poca plata cada uno, apagás los que no venden y te quedás con el que vende barato. Ese es el que después escalás con más presupuesto.</p>
 <nav class="nav" aria-label="Secciones">
-<a href="#estructura">La estructura</a><a href="#regla">La regla de los 8</a><a href="#semaforo">Semáforo de tu anuncio</a><a href="#ganador">Cuándo es ganador</a><a href="#numeros">Tus números</a><a href="#metricas">Las métricas</a><a href="#roto">Dónde se rompe</a><a href="#errores">Errores</a><a href="#rutina">Rutina diaria</a>
+<a href="#estructura">La estructura</a><a href="#regla">La regla 6-8-10</a><a href="#semaforo">Semáforo de tu anuncio</a><a href="#ganador">Cuándo es ganador</a><a href="#numeros">Tus números</a><a href="#metricas">Las métricas</a><a href="#roto">Dónde se rompe</a><a href="#errores">Errores</a><a href="#rutina">Rutina diaria</a>
 </nav>
 
 <div class="board" aria-label="Ejemplo de una tanda de testeo">
 <div class="camp"><b>Campaña de testeo · objetivo Ventas</b><span class="pill">5 conjuntos · USD 5 por día cada uno</span></div>
 <div id="cast"></div>
-<p class="legend">Ejemplo de una tanda. La barra es la plata que gastó cada anuncio; la rayita roja marca USD 8, el corte sin venta.</p>
+<p class="legend">Ejemplo de una tanda. La barra es la plata que gastó cada anuncio; la rayita roja marca USD 10, el corte final sin venta en Argentina.</p>
 </div>
 </div>
 </header>
@@ -171,18 +171,18 @@ td b{white-space:nowrap}
 
 <section class="band lila" id="regla">
 <div class="wrap">
-<h2>La regla de los 8 dólares</h2>
+<h2>La regla 6-8-10</h2>
 <p>Un anuncio se juzga por <b>la plata que gastó</b>, no por las horas ni por los días. Con poca plata gastada cualquier decisión es al azar.</p>
 <div class="rule">
-<div class="step"><div class="big">USD 0 a 5</div><h3>No tocás nada</h3><p>Todavía no hay información. Ni lo mires con ansiedad: dejalo gastar.</p></div>
-<div class="step r"><div class="big">USD 8</div><h3>Sin venta, lo apagás</h3><p>Si llegó a 8 dólares y no vendió nada, se apaga. Sin pena: ese anuncio no era.</p></div>
-<div class="step g"><div class="big">Vendió</div><h3>Lo dejás prendido</h3><p>Si vendió, sigue. Ahora mirás cuánto te costó cada venta (más abajo, en «Tus números»).</p></div>
+<div class="step r"><div class="big">USD 6</div><h3>Mirás el CTR de enlace</h3><p>Menos de 1,5 % en video, o de 1 % en imagen: se apaga. El anuncio no frena el scroll. Si está bien, sigue.</p></div>
+<div class="step r"><div class="big">USD 8</div><h3>Mirás los carritos y los pagos</h3><p>Si no tiene 2 carritos ni 2 pagos iniciados, se apaga. Si tiene 2 o más de alguno, hay ganas de comprar: sigue.</p></div>
+<div class="step r"><div class="big">USD 10</div><h3>Sin venta, lo apagás</h3><p>Si llegó a 10 dólares y no vendió nada, se apaga. Sin pena: ese anuncio no era.</p></div>
 </div>
 <div class="grid2">
-<div class="box"><h3>Si vendés fuera de Argentina</h3><p>Sumale 2 dólares: el corte pasa a <b>USD 10</b> sin venta. Los clientes de afuera tardan un poco más y el clic cuesta distinto.</p></div>
-<div class="box"><h3>Si querés cuidar todavía más la plata</h3><p>Entre los USD 5 y 8 podés mirar el <b>CTR de enlace</b>. Si está por debajo de 1,5 % en video (1 % en imagen), el anuncio no frena el scroll y lo podés apagar antes. Si hay <b>2 pagos iniciados o más</b>, hay gente con ganas de comprar: esperá a los 8.</p></div>
+<div class="box"><h3>Si vendés fuera de Argentina</h3><p>Sumale 2 dólares a cada escalón: la regla pasa a ser <b>8-10-12</b>. A los 8 mirás el CTR, a los 10 los carritos y pagos, y a los 12 la venta.</p></div>
+<div class="box"><h3>¿Y si vendió?</h3><p>Lo dejás prendido: lo que vendió no se corta con esta regla. Ahora mirás cuánto te costó cada venta (más abajo, en «Tus números»). Y con menos de 6 dólares gastados no tocás nada: todavía no hay información.</p></div>
 </div>
-<p class="note" style="margin-top:14px">De dónde sale: Matías Bonardo usa la regla 6-8-10 (a los 6 mira el CTR, a los 8 los carritos, a los 10 la venta). Para arrancar, esta mentoría la simplifica: hasta 8 dólares sin venta, se apaga. Los montos están en dólares; si tu cuenta está en pesos, pasalos al cambio del día.</p>
+<p class="note" style="margin-top:14px">De dónde sale: Matías Bonardo usa la regla 6-8-10 y es la que usamos en esta mentoría. Los montos están en dólares; si tu cuenta está en pesos, pasalos al cambio del día.</p>
 </div>
 </section>
 
@@ -199,6 +199,7 @@ td b{white-space:nowrap}
 <label>Importe gastado (USD)<input id="g" type="number" min="0" step="0.1" value="6.4" inputmode="decimal"></label>
 <label>Compras<input id="v" type="number" min="0" step="1" value="1" inputmode="numeric"></label>
 <label>CTR de enlace (%)<input id="ctr" type="number" min="0" step="0.1" value="2.1" inputmode="decimal"></label>
+<label>Carritos<input id="ca" type="number" min="0" step="1" value="3" inputmode="numeric"></label>
 <label>Pagos iniciados<input id="pi" type="number" min="0" step="1" value="3" inputmode="numeric"></label>
 <label>Días seguidos con venta<input id="d" type="number" min="0" step="1" value="1" inputmode="numeric"></label>
 <label>Ticket (USD) <small class="note">lo cobrás por venta</small><input id="t2" type="number" min="0" step="0.5" value="13" inputmode="decimal"></label>
@@ -292,7 +293,7 @@ td b{white-space:nowrap}
 </div>
 <div>
 <h2>Las 3 opciones frente a cada anuncio</h2>
-<div class="box s-no" style="margin-bottom:10px;border:0"><h3>Apagar</h3><p>Llegó a 8 dólares sin vender, o cada venta te cuesta más que tu break even.</p></div>
+<div class="box s-no" style="margin-bottom:10px;border:0"><h3>Apagar</h3><p>No pasó un escalón de la regla 6-8-10, o cada venta te cuesta más que tu break even.</p></div>
 <div class="box s-mid" style="margin-bottom:10px;border:0"><h3>Dejar que se optimice</h3><p>Vende, pero el costo por venta está entre la mitad del precio y tu break even. No lo tocás y le das tiempo.</p></div>
 <div class="box s-ok" style="border:0"><h3>Escalar</h3><p>3 días seguidos con venta, costo por venta de la mitad del precio o menos y ROAS de 2 o más.</p></div>
 <p class="note" style="margin-top:12px">Deciden los números, no el miedo ni la esperanza.</p>
@@ -313,12 +314,12 @@ const usd=n=>'USD '+(Math.round(n*100)/100).toLocaleString('es-AR',{minimumFract
 const pct=n=>(Math.round(n*10)/10).toLocaleString('es-AR')+' %';
 
 const cast=[
-{n:'Conjunto 1',a:'Anuncio A · video',g:8,s:'no',t:'Apagado: USD 8 sin venta'},
-{n:'Conjunto 2',a:'Anuncio B · video',g:6.2,s:'mid',t:'Vendió 1: sigue'},
-{n:'Conjunto 3',a:'Anuncio C · imagen',g:5.4,s:'no',t:'Apagado: CTR 0,6 %'},
+{n:'Conjunto 1',a:'Anuncio A · video',g:10,s:'no',t:'Apagado: USD 10 sin venta'},
+{n:'Conjunto 2',a:'Anuncio B · video',g:7.2,s:'mid',t:'Vendió 1: sigue'},
+{n:'Conjunto 3',a:'Anuncio C · imagen',g:6,s:'no',t:'Apagado: CTR 0,6 %'},
 {n:'Conjunto 4',a:'Anuncio D · video',g:10,s:'ok',t:'Ganador: 3 días con venta'},
-{n:'Conjunto 5',a:'Anuncio E · imagen',g:8,s:'no',t:'Apagado: USD 8 sin venta'}];
-const max=10;
+{n:'Conjunto 5',a:'Anuncio E · imagen',g:8,s:'no',t:'Apagado: 0 carritos, 0 pagos'}];
+const max=12;
 $('cast').innerHTML=cast.map((c,i)=>`<div class="row"><div class="who">${c.n}<small>${c.a}</small></div><div class="meter" aria-hidden="true"><i data-w="${c.g/max*100}"></i><span class="cut"></span></div><div class="state s-${c.s}">${c.t}</div></div>`).join('');
 requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('#cast .meter i').forEach((el,i)=>{el.style.width=el.dataset.w+'%';const s=cast[i].s;el.style.background=s==='no'?'var(--no)':s==='ok'?'var(--ok)':'var(--violet)'})}));
 
@@ -366,7 +367,7 @@ const bad=[
 ['Quedarte con un solo ganador','Todo anuncio se cansa. Siempre tené anuncios nuevos probándose en el testeo.']];
 $('bad').innerHTML=bad.map(b=>`<div class="box"><b>${b[0]}</b><p style="margin:4px 0 0">${b[1]}</p></div>`).join('');
 
-const rt=['Abrí el Administrador de anuncios con los últimos 4 días.','Anotá las ventas reales de Winnerfy de esos días.','Apagá todo anuncio que llegó a USD 8 sin venta (10 si vendés afuera).','Lo que vendió: calculá su costo por venta contra tu break even.','Marcá los que ya llevan 3 días seguidos con venta: candidatos a escalar.','Si no vende nada en ningún lado: buscá el paso roto en la tabla.','Cargá anuncios nuevos para reemplazar a los que apagaste.'];
+const rt=['Abrí el Administrador de anuncios con los últimos 4 días.','Anotá las ventas reales de Winnerfy de esos días.','Apagá lo que no pasó su escalón: 6-8-10 en Argentina, 8-10-12 afuera.','Lo que vendió: calculá su costo por venta contra tu break even.','Marcá los que ya llevan 3 días seguidos con venta: candidatos a escalar.','Si no vende nada en ningún lado: buscá el paso roto en la tabla.','Cargá anuncios nuevos para reemplazar a los que apagaste.'];
 let saved={};try{saved=JSON.parse(localStorage.getItem('rutinaTesteo')||'{}')}catch(e){}
 $('rt').innerHTML=rt.map((r,i)=>`<li><input type="checkbox" id="r${i}" ${saved[i]?'checked':''}><label for="r${i}">${r}</label></li>`).join('');
 $('rt').addEventListener('change',e=>{saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem('rutinaTesteo',JSON.stringify(saved))}catch(x){}});
@@ -394,19 +395,20 @@ judge();
 
 const st={mk:'ar',fm:'video'};
 ['mk','fm'].forEach(g=>$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[g]=b.dataset.v;$(g).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));judge()}));
-['g','v','ctr','pi','d','t2'].forEach(id=>$(id).addEventListener('input',judge));
+['g','v','ctr','ca','pi','d','t2'].forEach(id=>$(id).addEventListener('input',judge));
 
 function judge(){
-const g=num('g'),v=Math.floor(num('v')),ctr=num('ctr'),pi=Math.floor(num('pi')),d=Math.floor(num('d')),t=num('t2');
-const cut=st.mk==='ar'?8:10,early=cut-3,minctr=st.fm==='video'?1.5:1;
+const g=num('g'),v=Math.floor(num('v')),ctr=num('ctr'),pi=Math.floor(num('pi')),ca=Math.floor(num('ca')),d=Math.floor(num('d')),t=num('t2');
+const cut=st.mk==='ar'?10:12,early=cut-4,mid=cut-2,minctr=st.fm==='video'?1.5:1;
 const c=Math.min(num('c'),99)/100,be=t*(1-c),sc=t/2;
 let k,title,why=[];
 if(v===0){
  if(g>=cut){k='no';title='Apagalo';why.push(`Gastó ${usd(g)} sin vender y el corte es ${usd(cut)}.`,'Pasalo a la lista de apagados y cargá un anuncio nuevo en su lugar.')}
  else if(g<early){k='mid';title='Esperá, no lo toques';why.push(`Gastó ${usd(g)}. Con menos de ${usd(early)} todavía no hay información para decidir.`)}
- else if(ctr<minctr){k='no';title='Podés apagarlo ya';why.push(`El CTR de enlace es ${pct(ctr)} y en ${st.fm==='video'?'video':'imagen'} el mínimo es ${pct(minctr)}: el anuncio no frena el scroll.`,`Si preferís esperar, el corte final es a los ${usd(cut)}.`)}
- else if(pi>=2){k='mid';title='Esperá: hay gente con ganas';why.push(`${pi} pagos iniciados: hay intención de compra.`,`Dejalo llegar a ${usd(cut)}. Si no vende, se apaga.`)}
- else{k='mid';title='Esperá hasta los '+cut;why.push(`Va ${usd(g)} sin venta. El clic está bien (${pct(ctr)}).`,`Si llega a ${usd(cut)} sin vender, se apaga.`)}
+ else if(ctr<minctr){k='no';title='Apagalo';why.push(`El CTR de enlace es ${pct(ctr)} y en ${st.fm==='video'?'video':'imagen'} el mínimo es ${pct(minctr)}: el anuncio no frena el scroll.`,`Es el primer escalón: a los ${usd(early)} se mira el clic.`)}
+ else if(g>=mid&&pi<2&&ca<2){k='no';title='Apagalo';why.push(`Pasó los ${usd(mid)} y no tiene 2 carritos ni 2 pagos iniciados (${ca} y ${pi}).`,'Es el segundo escalón: el clic está bien, pero nadie avanza a comprar.')}
+ else if(pi>=2||ca>=2){k='mid';title='Esperá: hay gente con ganas';why.push(`${ca} carritos y ${pi} pagos iniciados: hay intención de compra.`,`Dejalo llegar a ${usd(cut)}. Si no vende, se apaga.`)}
+ else{k='mid';title='Esperá hasta los '+mid;why.push(`Va ${usd(g)} sin venta. El clic está bien (${pct(ctr)}).`,`A los ${usd(mid)} mirá si tiene 2 carritos o 2 pagos iniciados. Si no, se apaga.`)}
 }else{
  const cpa=g/v,roas=t>0?v*t/g:0;
  why.push(`Cada venta te costó ${usd(cpa)} y el ROAS es ${roas.toFixed(2).replace('.',',')}.`);

@@ -301,6 +301,9 @@ var CONFIG = {
 };
 
 var AVISOS = [
+  {id:'aviso-cerebro', etiqueta:'Clase nueva', t:'Ya podés instalar tu cerebro',
+   d:'Una carpeta con las reglas, los pasos y las habilidades de la mentoría. Tu Claude o tu ChatGPT la lee y te guía paso a paso.',
+   ir:'ia-cerebro', boton:'Instalar mi cerebro'},
   {id:'aviso-impultienda', etiqueta:'Módulo nuevo', t:'Sumamos Impultienda, otra plataforma para tu tienda',
    d:'Yo también la empecé a usar, así que te la voy a mostrar paso a paso. Podés seguir con Winnerfy o pasarte a Impultienda: elegí la que más te guste usar. Las dos te sirven para vender.',
    ir:'imp-registro', boton:'Ir a la clase nueva'}
@@ -379,12 +382,15 @@ var MODULOS = [
     {id:'escala-metricas', t:'Métricas para escalar anuncios en Meta', d:'Qué métricas mirar para saber si un anuncio está listo para escalar y cómo leerlas antes de subir el presupuesto. Tené abierta la clase interactiva.', video:'https://www.loom.com/share/a1333d917c7a499c9e5ee075adab7cdd', min:23, material:[{t:'Clase interactiva: testeo y métricas', link:'recursos/clase-testeo.html'}]},
     {id:'escala-funciona', t:'Escalar lo que funciona', d:'Qué hacer cuando un anuncio vende, para vender más.', video:''}
   ]},
-  {t:'Cómo usar la IA', d:'ChatGPT y Claude en el día a día de tu negocio.', clases:[
+  {t:'Cómo usar la IA', nuevo:true, d:'Tu cerebro para instalar, y ChatGPT y Claude en el día a día de tu negocio.', clases:[
+    {id:'ia-cerebro', t:'Instalá tu cerebro: la IA que te guía paso a paso', d:'Bajá la carpeta mi-cerebro, instalala en tu computadora y escribí «empezar». Necesitás un plan pago de Claude (desde Pro) o de ChatGPT (desde Plus): con uno alcanza. Tené abierta la guía para ir tildando.', video:'recursos/video-instala-tu-cerebro.mp4', min:5, material:[{t:'Descargar mi cerebro (ZIP)', link:'recursos/mi-cerebro.zip'}, {t:'Guía escrita: instalá tu cerebro', link:'recursos/guia-cerebro.html'}]},
     {id:'ia-uso', t:'Cómo usar ChatGPT y Claude', d:'Cómo trabajar con ChatGPT y Claude en el día a día de tu negocio, paso a paso.', video:'https://www.loom.com/share/383766c501654240a91bebc5145141f5', min:6, material:[{t:'Clase interactiva: ChatGPT y Claude', link:'recursos/clase-ia.html'}]}
   ]}
 ];
 
 var RECURSOS = [
+  {tipo:'Descargable · Cómo usar la IA', t:'Mi cerebro', d:'La carpeta con las reglas, los pasos y las habilidades de la mentoría para usar con Claude o ChatGPT.', link:'recursos/mi-cerebro.zip'},
+  {tipo:'Interactiva · Cómo usar la IA', t:'Guía para instalar tu cerebro', d:'Los 6 pasos para ir tildando, las frases de todos los días, la copia en GitHub y qué hacer si algo no sale.', link:'recursos/guia-cerebro.html'},
   // {tipo:'Planilla', t:'Nombre del recurso', d:'Para qué sirve', link:'https://...'}
   {tipo:'PDF · Módulo 1', t:'Tus metas y tu plan de acción', d:'Tu destino, tu plan paso a paso, tu porqué y el diario de avances.', link:'recursos/metas.pdf'},
   {tipo:'PDF · Módulo 1', t:'Tu rutina y tus hábitos', d:'Tus bloques de trabajo, tu semana armada y tus hábitos de energía.', link:'recursos/rutina.pdf'},
@@ -400,7 +406,7 @@ var RECURSOS = [
   {tipo:'Interactiva · Tu tienda en Winnerfy', t:'De la oferta a la tienda', d:'Analizá la oferta elegida, armá producto, bonos y marca con ChatGPT, adaptá el molde HTML de la landing, sus imágenes y publicala en Winnerfy.', link:'recursos/clase-oferta-a-tienda.html'},
   {tipo:'Interactiva · Cómo crear anuncios', t:'El laboratorio de creativos', d:'Los 20 formatos, 10 enfoques de venta, niveles de consciencia, estructuras de guion, herramientas de IA, prompt maestro, constructor de brief y checklist.', link:'recursos/clase-creativos.html'},
   {tipo:'Interactiva · Métricas', t:'Manual de criterios: anuncios, landings y escalado', d:'Tu break even y las zonas del CPA, la regla 6-8-10, cuándo escalar y surfear, el embudo con sus valores normales, los 15 bloques de la landing y las palabras clave para la Biblioteca.', link:'recursos/manual-criterios.html'},
-  {tipo:'Interactiva · Campañas de testeo', t:'Testeo y métricas', d:'La estructura de testeo, la regla de los 8 dólares, el semáforo para cada anuncio, la calculadora de break even, cuándo un anuncio es ganador y tu rutina diaria.', link:'recursos/clase-testeo.html'}
+  {tipo:'Interactiva · Campañas de testeo', t:'Testeo y métricas', d:'La estructura de testeo, la regla 6-8-10, el semáforo para cada anuncio, la calculadora de break even, cuándo un anuncio es ganador y tu rutina diaria.', link:'recursos/clase-testeo.html'}
 ];
 
 var BONOS = [

@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instalá tu cerebro</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#F8F6FC;--s:#fff;--ink:#26222E;--m:#6E6780;--l:#E9E4F2;--a:#6A55A6;--soft:#EFEAF9;--ok:#3E7F62;--w:#8A4B12;--wb:#FDF1E3}
+@media(prefers-color-scheme:dark){:root{--bg:#16131C;--s:#201C28;--ink:#F2EFF7;--m:#B4ADC4;--l:#332D3F;--a:#C6B6EE;--soft:#2A2435;--ok:#7CC6A2;--w:#F3C48F;--wb:#33271A}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,"Segoe UI",sans-serif}
+main{max-width:720px;margin:auto;padding:40px 20px 80px}h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.2;text-wrap:balance}h1{font-size:clamp(32px,7vw,46px);margin:0 0 12px}h2{font-size:26px;margin:52px 0 14px}
+p{margin:0 0 14px}.lead{color:var(--m);font-size:19px}a{color:var(--a)}
+.need{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--l)}.need li{padding:12px 0;border-bottom:1px solid var(--l)}
+.tabs{display:flex;gap:8px;margin:0 0 20px}.tabs button{flex:1;font:inherit;font-weight:600;padding:12px;border-radius:12px;border:1px solid var(--l);background:var(--s);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--bg)}
+ol.p{list-style:none;counter-reset:n;padding:0;margin:0}ol.p>li{counter-increment:n;position:relative;padding:0 0 26px 54px}ol.p>li:before{content:counter(n);position:absolute;left:0;top:-3px;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--a);font-weight:600;display:grid;place-items:center}ol.p>li:not(:last-child):after{content:"";position:absolute;left:18px;top:38px;bottom:6px;width:1px;background:var(--l)}
+label.h{display:inline-flex;gap:8px;align-items:center;color:var(--ok);font-size:15px;cursor:pointer;padding:6px 0}input{width:18px;height:18px;accent-color:var(--ok)}
+.copy{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--s);border:1px solid var(--l);border-radius:12px;padding:10px 10px 10px 16px;margin:8px 0;font-weight:600}.copy small{display:block;font-weight:400;color:var(--m)}.copy button{font:inherit;font-size:14px;border:0;background:var(--soft);color:var(--a);border-radius:8px;padding:9px 12px;cursor:pointer;flex:none}
+.warn{background:var(--wb);color:var(--w);border-radius:12px;padding:14px 16px}details{border-bottom:1px solid var(--l);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+</style></head><body><main>
+<h1>Instalá tu cerebro</h1><p class="lead">Una carpeta con las reglas y los pasos de la mentoría. Tu IA la lee y te guía de a una cosa por vez.</p>
+<ul class="need"><li>Una computadora con Windows o Mac</li><li>Un plan <b>pago</b> de Claude (desde Pro) <b>o</b> de ChatGPT (desde Plus). Con uno alcanza.</li><li>Visual Studio Code, que es gratis</li></ul>
+<h2>¿Cuál vas a usar?</h2><div class="tabs"><button data-t="c" aria-pressed="true">Claude</button><button data-t="g" aria-pressed="false">ChatGPT</button></div>
+<ol class="p">
+<li><b>Descomprimí la carpeta.</b><p>Bajá <a href="mi-cerebro.zip" download><b>mi-cerebro.zip</b></a>, descomprimilo (en Windows: clic derecho → <b>Extraer todo</b>) y pasá la carpeta <b>mi-cerebro</b> a Documentos. No la dejes en Descargas.</p><label class="h"><input type="checkbox">Hecho</label></li>
+<li><b>Instalá Visual Studio Code.</b><p>Entrá a <a href="https://code.visualstudio.com">code.visualstudio.com</a>, bajalo e instalalo.</p><label class="h"><input type="checkbox">Hecho</label></li>
+<li><b>Agregale tu IA.</b><p>A la izquierda tocá <b>Extensiones</b>, los cuadraditos. <span data-s="c">Buscá <b>Claude Code</b> y fijate que diga <b>Anthropic</b>.</span><span data-s="g" hidden>Buscá <b>Codex</b> y fijate que diga <b>OpenAI</b>. Es la de ChatGPT.</span> Tocá <b>Instalar</b> (Install).</p><label class="h"><input type="checkbox">Hecho</label></li>
+<li><b>Abrí la carpeta.</b><p><b>Archivo → Abrir carpeta</b> (File → Open Folder) y elegí <b>mi-cerebro</b>. Si adentro hay otra con el mismo nombre, abrí la de adentro. Está bien si a la izquierda ves <b>EMPEZA-ACA.md</b>. Si pregunta si confiás en los autores, decí que sí.</p><label class="h"><input type="checkbox">Hecho</label></li>
+<li><b>Iniciá sesión.</b><p>Abrí el chat <span data-s="c">con el ícono de Claude</span><span data-s="g" hidden>con el ícono de Codex</span> y entrá con tu cuenta paga. Se abre el navegador, aceptás y volvés.</p><label class="h"><input type="checkbox">Hecho</label></li>
+<li><b>Escribí la palabra mágica.</b><div class="copy"><span>empezar</span><button>Copiar</button></div><p>Te hace unas preguntas, de a una, y arma tu plan de 4 semanas.</p><label class="h"><input type="checkbox">Hecho</label></li>
+</ol>
+<h2>Las frases de todos los días</h2>
+<div class="copy"><span>¿Qué hago hoy?<small>Te dice una sola cosa para hoy</small></span><button>Copiar</button></div>
+<div class="copy"><span>Buscar oferta<small>Encontrar un producto que ya se vende</small></span><button>Copiar</button></div>
+<div class="copy"><span>Revisá mi página<small>Te dice si está lista</small></span><button>Copiar</button></div>
+<div class="copy"><span>Mirá estos números<small>Qué apagar, qué dejar, qué escalar</small></span><button>Copiar</button></div>
+<div class="copy"><span>Guardar<small>Guarda lo de hoy antes de cerrar</small></span><button>Copiar</button></div>
+<h2>Tu copia de respaldo en GitHub</h2><p>No hace falta el primer día. Sirve para no perder nada si se rompe la compu.</p>
+<ol class="p"><li>Creá una cuenta gratis en <a href="https://github.com">github.com</a>.</li><li>Instalá Git desde <a href="https://git-scm.com">git-scm.com</a> y volvé a abrir Visual Studio Code.</li><li>Pedíselo a tu cerebro:<div class="copy"><span>Ayudame a hacer la copia en GitHub, paso a paso, en un repositorio privado</span><button>Copiar</button></div></li></ol>
+<p class="warn">Tiene que decir <b>Private</b>. Si dice Public, frená: lo vería cualquiera.</p>
+<h2>Si algo no sale</h2>
+<details><summary>No arranca con la entrevista</summary><p>Fijate que abriste la carpeta <b>mi-cerebro</b> y no la de afuera. Después escribile: «leé AGENTS.md y seguilo».</p></details>
+<details><summary>Me dice que mi plan no alcanza</summary><p>El plan gratis de Claude no incluye Claude Code. Hace falta un plan pago.</p></details>
+<details><summary>Me pide permiso para hacer algo</summary><p>Es normal: te pregunta antes de tocar archivos. Leé qué quiere hacer y aceptá si lo entendés. Si no, preguntale «¿para qué es esto?».</p></details>
+<details><summary>Contesta cualquier cosa</summary><p>Escribile: «usá la habilidad que corresponde».</p></details>
+<h2>Cuidate</h2><p>No pegues claves, contraseñas ni tarjetas en el chat. Nada se prende ni se paga si vos no lo apretás. La IA se puede equivocar: lo que tenga que ver con plata, salud o leyes, revisalo.</p>
+</main><script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-s]').forEach(s=>s.hidden=s.dataset.s!==b.dataset.t)});
+document.querySelectorAll('.copy button').forEach(b=>b.onclick=async()=>{const t=b.previousElementSibling.firstChild.textContent.trim();try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Copialo a mano'}setTimeout(()=>b.textContent='Copiar',1600)});
+</script></body></html>
