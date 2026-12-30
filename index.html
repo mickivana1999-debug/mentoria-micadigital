@@ -135,6 +135,9 @@ main{padding-block:28px 64px}
 .dl{margin:0 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .dl h3{margin:0 0 8px;font-family:var(--sans);font-size:14px;font-weight:600}
 .dl a{display:block;font-size:15px;padding:4px 0}
+.promo{margin:0 0 22px;padding:18px;border:1px solid var(--pastel);border-radius:14px;background:var(--soft)}
+.promo .btn{display:block;width:100%;text-align:center;white-space:normal;line-height:1.35}
+.promo p{margin:10px 0 0;font-size:14.5px;color:var(--muted);text-align:center}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 
 /* Recursos y ayuda */
@@ -237,6 +240,7 @@ main{padding-block:28px 64px}
           <div class="meta">
             <div class="eyebrow" id="l-eyebrow"></div>
             <h1 id="l-title"></h1>
+            <div class="promo" id="l-promo" hidden><a class="btn" id="l-promo-a" target="_blank" rel="noopener"></a><p id="l-promo-n"></p></div>
             <p class="desc" id="l-desc"></p>
             <div class="dl" id="l-dl" hidden><h3>Material de esta clase</h3><div id="l-dl-list"></div></div>
             <div class="actions">
@@ -299,7 +303,7 @@ var CONFIG = {
 var AVISOS = [
   {id:'aviso-impultienda', etiqueta:'Módulo nuevo', t:'Sumamos Impultienda, otra plataforma para tu tienda',
    d:'Yo también la empecé a usar, así que te la voy a mostrar paso a paso. Podés seguir con Winnerfy o pasarte a Impultienda: elegí la que más te guste usar. Las dos te sirven para vender.',
-   ir:'imp-que-es', boton:'Ir a la clase nueva'}
+   ir:'imp-registro', boton:'Ir a la clase nueva'}
 ];
 
 var MODULOS = [
@@ -329,6 +333,8 @@ var MODULOS = [
     {id:'w-carritos', t:'Carritos abandonados y recuperación por email', d:'Cómo recuperar las ventas de quienes llegaron al checkout y no terminaron de pagar.', video:'https://www.loom.com/share/42ea9f5f9d9249e3831a402af716b529', min:3}
   ]},
   {t:'Tu tienda en Impultienda', nuevo:true, d:'La otra plataforma para armar tu tienda. Usá la que más te guste: las dos te sirven para vender.', clases:[
+    {id:'imp-registro', t:'Cómo registrarte en Impultienda y activar tu plan', d:'Cómo crear tu cuenta con el código, qué plan elegir para empezar y cómo hacer la verificación de identidad.', video:'https://www.loom.com/share/c70cd357e5194e7eb6b634618a13c01c', min:8,
+     promo:{t:'Registrate con este código: 45 días gratis y 50% OFF', link:'https://impultienda.ar/register?ref=80569D76', nota:'Código de referido: 80569D76 (ya viene cargado en el link). Usá un mail que nunca hayas registrado en Impultienda.'}},
     {id:'imp-que-es', t:'Qué es Impultienda y cuál elegir', d:'Qué es Impultienda, en qué se diferencia de Winnerfy y cómo elegir la plataforma que más te guste usar.', video:''},
     {id:'imp-tienda', t:'Cómo crear tu tienda en Impultienda', d:'Tu cuenta, tu tienda y tu primer producto con su precio.', video:''},
     {id:'imp-cobros', t:'Cómo conectar tus cobros', d:'Conectar el medio de pago para empezar a cobrar.', video:''},
@@ -508,6 +514,8 @@ var BONOS = [
     $('l-eyebrow').textContent = 'Módulo ' + c.mod.n + ' · Clase ' + c.n;
     $('l-title').textContent = c.t;
     $('l-desc').textContent = c.d || '';
+    $('l-promo').hidden = !c.promo;
+    if (c.promo){ $('l-promo-a').href = c.promo.link; $('l-promo-a').textContent = c.promo.t; $('l-promo-n').textContent = c.promo.nota || ''; }
     var mat = c.material || [];
     $('l-dl').hidden = !mat.length;
     $('l-dl-list').innerHTML = mat.map(function(x){ return '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.t) + ' ↗</a>'; }).join('');
